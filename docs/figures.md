@@ -21,7 +21,7 @@ A scene lists its figures (a single-scene skit puts `figures` at the top level):
 | Field | Meaning |
 |---|---|
 | `id` | Cues and anchors name it |
-| `kind` | `plot`, `axes`, `vector`, `wave`, `orbit`, `particles`, `label`, `callout`, `numberline`, `scale`, `histogram`, `equation`, `image`, `progress`, `galaxy`, `burst`, `fineprint`, `molecule`, `globe`, `clock`, `growth`, `earthmoon`, `decay`, `deeptime`, `modclock`, `factor`, `lattice`, `primes`, `padlock`, `sudoku` (and the explainer kinds below) |
+| `kind` | `plot`, `axes`, `vector`, `wave`, `orbit`, `particles`, `label`, `callout`, `numberline`, `scale`, `histogram`, `equation`, `image`, `progress`, `galaxy`, `burst`, `fineprint`, `molecule`, `globe`, `clock`, `growth`, `earthmoon`, `decay`, `deeptime`, `modclock`, `factor`, `lattice`, `primes`, `padlock`, `sudoku`, `calendar`, `fishing`, `city`, `doors` (and the explainer kinds below) |
 | `at` | Centre `x`, `y` and size `w`, `h`, fractions of the frame |
 | `params` | Per kind (below). Checked at compile with a path to the bad field |
 | `states`, `state` | Named param sets (`myth`, `truth`), merged over `params`; a state may set `label` |
@@ -87,8 +87,12 @@ orbit adds `star`, `perihelion`, `aphelion`; a plot `origin`; an equation each t
 | `primes` | `mode: "sieve"`: 1…`upto` on a 10-wide grid, multiples crossed out as `fill` runs, primes glow amber. `mode: "stairs"`: the prime-counting staircase to `x` (tween it up to 100,000 to zoom out) under the smooth Li(x) curve (`curve` 0…1, `curveLabel`) |
 | `padlock` | The browser padlock built of glowing digits: `open` (0…1), `rattle` (tween 0 → 1 for a shake), `primes` (0…1: the digits resolve into 2 3 5 7 11…), `digits` (0…1, else a solid body), `color` |
 | `sudoku` | A valid 9×9 grid: `fill` (0…1 cells appear), `check` (0…1: rows, then columns, then boxes tint green), `seed` |
+| `calendar` | A desk calendar for a news week: `days: [{ day, date, month, note, color }]` (a strip; notes appear under days reached, in the hand voice), `at` (tween it: the big page tears off day by day) |
+| `fishing` | Fishing for a prime: rows of huge numbers drift; `casts` (tween it: each whole number is one drop, pull and verdict), `prime` (the cast that lands a prime), `digits`, `seed` |
+| `city` | A night city: `districts` (head counts glowing over the skyline), `zoom` (0…1 into one street: windows go dark and `house` shows "?"): you know the count per district, not who lives where |
+| `doors` | Two doors (`left`, `right`, `leftBehind`, `rightBehind`), `open` (−1 left … 1 right), `middle` (0…1 a lit corridor between them with `middleLabel`) |
 | `line` | Explainers. `series: [{ data, color, label, dashed }]` (data `[[key, value], …]` or `"@dataset.column"`), `draw` (animate it), `y`, `zero`, `unit: { prefix, suffix, decimals }`, `span: { from, to, label }`, `events: [{ at, label }]`, `points: [{ at, label }]`, `variant`: `clean` / `bold` |
-| `bars` | Explainers. `series` (up to 3, grouped), `orientation`, `sort`: `none` / `asc` / `desc`, `highlight: [keys]`, `grow`, `max` (fixed scale for `set` cues), `values`, `unit`, `limit`, `variant` |
+| `bars` | Explainers. Under `lettering: "modern"`: fat round-ended bars, values on the bar, the highlighted bar glows, no axis line. `series` (up to 3, grouped), `orientation`, `sort`: `none` / `asc` / `desc`, `highlight: [keys]`, `grow`, `max` (fixed scale for `set` cues), `values`, `unit`, `limit`, `variant` |
 | `counter` | Explainers. A big number: `value` (a `set` cue ticks it), `from` (where the reveal ticks from), `unit`, `caption`, `group` (thousands commas; off for years), `delta: { value, unit, good: up / down }`, `color`, `variant` |
 | `map` | Explainers. A world map (Natural Earth, baked in): `data` by ISO alpha-3 (`[["USA", 3.2]]` or `"@dataset.column"`) for a choropleth, `highlight: [codes]`, `points: [{ lon, lat, label }]`, `routes: [{ from, to }]` + `draw`, `bands: [{ points: [[lon, lat]…], width, color, label }]` (wide tracks, an eclipse path) slid by `bandShift` (° of longitude, tween it), `zoom`: `"world"`, a code, codes or `[lon0, lat0, lon1, lat1]` (a `set` cue on `zoom` flies there), `legend`, `unit`, `variant` |
 

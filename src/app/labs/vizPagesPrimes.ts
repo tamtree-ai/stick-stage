@@ -47,4 +47,20 @@ export const PRIME_PAGES: VizPage[] = [
       cue(30, { do: "set", id: "br", params: { split: 1 }, durationMs: 900 }),
     ],
   },
+  {
+    note: "calendar flips through the rumour week; fishing casts until a prime; city zooms to a dark street; doors open on either side of factoring",
+    figures: [
+      { id: "cal", kind: "calendar", at: LEFT, params: { days: [{ day: "SUN", date: "29", month: "NOV", note: "rumour" }, { day: "MON", date: "30", month: "NOV", note: "4 papers" }, { day: "SAT", date: "5", month: "DEC", note: "something else", color: "myth" }], at: 0 } },
+      { id: "fish", kind: "fishing", at: RIGHT, params: { casts: 0, prime: 3 } },
+    ],
+    cues: [cue(10, { do: "set", id: "cal", params: { at: 2 }, durationMs: 3000 }), cue(10, { do: "set", id: "fish", params: { casts: 3 }, durationMs: 4000 })],
+  },
+  {
+    note: "city: counts per district, then zoom into one dark street; doors: P = NP / P ≠ NP with factoring between",
+    figures: [
+      { id: "city", kind: "city", at: LEFT, params: { zoom: 0 } },
+      { id: "doors", kind: "doors", at: RIGHT, params: { leftBehind: "every lock opens", rightBehind: "hard stays hard" } },
+    ],
+    cues: [cue(40, { do: "set", id: "city", params: { zoom: 1 }, durationMs: 2000 }), cue(20, { do: "set", id: "doors", params: { middle: 1 }, durationMs: 800 }), cue(70, { do: "set", id: "doors", params: { open: -1 }, durationMs: 900 }), cue(110, { do: "set", id: "doors", params: { open: 1 }, durationMs: 900 })],
+  },
 ];

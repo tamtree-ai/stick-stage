@@ -19,7 +19,9 @@ import { ModClock, Padlock } from "./draw/locks";
 import { Factor, Sudoku } from "./draw/factor";
 import { PrimesFig } from "./draw/sieve";
 import { Lattice } from "./draw/lattice";
-import type { FactorP, LatticeP, ModClockP, PadlockP, PrimesP, SudokuP } from "./paramsPrimes";
+import { Calendar, Doors } from "./draw/scenes";
+import { City, Fishing } from "./draw/sea";
+import type { CalendarP, CityP, DoorsP, FactorP, FishingP, LatticeP, ModClockP, PadlockP, PrimesP, SudokuP } from "./paramsPrimes";
 import type { ClockP, DecayP, DeepTimeP, EarthMoonP, GlobeP, GrowthP } from "./paramsTime";
 import { Crowd, Flap, Phrase, Stamp } from "./draw/night/board";
 import { Evidence, Phone } from "./draw/night/evidence";
@@ -167,6 +169,14 @@ const Body: React.FC<{
       return <Padlock {...as<PadlockP>()} />;
     case "sudoku":
       return <Sudoku {...as<SudokuP>()} />;
+    case "calendar":
+      return <Calendar {...as<CalendarP>()} />;
+    case "fishing":
+      return <Fishing {...as<FishingP>()} fs={fs} />;
+    case "city":
+      return <City {...as<CityP>()} fs={fs} />;
+    case "doors":
+      return <Doors {...as<DoorsP>()} fs={fs} />;
     case "equation":
       return <Equation {...as<EquationP>()} typeset={f.typeset} />;
     case "image": {

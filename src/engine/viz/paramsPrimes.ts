@@ -1,4 +1,4 @@
-/** Params for the number-lock kinds (series 007): `modclock`, `factor`, `lattice`, `primes`, `padlock`, `sudoku`. */
+/** Params for the number-lock kinds (series 007): `modclock`, `factor`, `lattice`, `primes`, `padlock`, `sudoku`, `calendar`, `fishing`, `city`, `doors`. */
 import { z } from "zod";
 import { color, text } from "./paramsBase";
 
@@ -87,9 +87,52 @@ export const SudokuParams = z.strictObject({
   seed: z.string().min(1).max(40).default("sudoku"),
 });
 
+export const CalendarParams = z.strictObject({
+  /** The days on the strip, in order ("SUN", "29", "NOV"); a note under a day appears once it is reached. */
+  days: z.array(z.strictObject({ day: z.string().min(1).max(4), date: z.string().min(1).max(3), month: z.string().min(1).max(4).default(""), note: text.optional(), color: color.default("highlight") })).min(1).max(9),
+  /** Which day is torn off to (tween it: the big page flips day by day). */
+  at: z.number().min(0).max(8).default(0),
+});
+
+export const FishingParams = z.strictObject({
+  /** Casts made (tween it: each whole number is one drop and pull). The cast numbered `prime` lands a prime. */
+  casts: z.number().min(0).max(20).default(0),
+  prime: z.number().int().min(1).max(20).default(4),
+  /** Digits in the numbers fished up (shown as a long digit string). */
+  digits: z.number().int().min(6).max(40).default(24),
+  seed: z.string().min(1).max(40).default("sea"),
+});
+
+export const CityParams = z.strictObject({
+  /** District counts across the skyline ("12,000"). */
+  districts: z.array(text).min(2).max(6).default(["12,000", "8,400", "15,100", "9,800"]),
+  /** 0…1: zoom into one street; the windows go dark and the asked house shows "?". */
+  zoom: z.number().min(0).max(1).default(0),
+  /** The house asked about. */
+  house: text.default("No. 42"),
+  seed: z.string().min(1).max(40).default("city"),
+});
+
+export const DoorsParams = z.strictObject({
+  left: text.default("P = NP"),
+  right: text.default("P ≠ NP"),
+  /** What waits behind each door, shown as it opens. */
+  leftBehind: text.optional(),
+  rightBehind: text.optional(),
+  /** −1…1: −1 opens the left door, 1 the right; 0 both shut. */
+  open: z.number().min(-1).max(1).default(0),
+  /** The lit corridor between the doors and its label (0…1). */
+  middle: z.number().min(0).max(1).default(0),
+  middleLabel: text.default("factoring"),
+});
+
 export type ModClockP = z.infer<typeof ModClockParams>;
 export type FactorP = z.infer<typeof FactorParams>;
 export type LatticeP = z.infer<typeof LatticeParams>;
 export type PrimesP = z.infer<typeof PrimesParams>;
 export type PadlockP = z.infer<typeof PadlockParams>;
 export type SudokuP = z.infer<typeof SudokuParams>;
+export type CalendarP = z.infer<typeof CalendarParams>;
+export type FishingP = z.infer<typeof FishingParams>;
+export type CityP = z.infer<typeof CityParams>;
+export type DoorsP = z.infer<typeof DoorsParams>;

@@ -143,7 +143,11 @@
               "lattice",
               "primes",
               "padlock",
-              "sudoku"
+              "sudoku",
+              "calendar",
+              "fishing",
+              "city",
+              "doors"
             ]
           },
           "at": {
@@ -873,7 +877,11 @@
                     "lattice",
                     "primes",
                     "padlock",
-                    "sudoku"
+                    "sudoku",
+                    "calendar",
+                    "fishing",
+                    "city",
+                    "doors"
                   ]
                 },
                 "at": {

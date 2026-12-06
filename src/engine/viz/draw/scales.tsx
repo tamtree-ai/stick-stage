@@ -15,6 +15,15 @@ export const Label: React.FC<DrawProps<LabelP>> = ({ p, w, h, theme, reveal, fon
   const px = p.align === "start" ? 0 : p.align === "end" ? w - tw : (w - tw) / 2;
   return (
     <g opacity={phase(reveal, 0, 1)}>
+      {p.swipe ? (
+        <path
+          d={`M ${f2(px + size * 0.1)} ${f2(h / 2 + size * 0.05)} L ${f2(px + size * 0.1 + (tw - size * 0.2) * p.swipe)} ${f2(h / 2 - size * 0.02)}`}
+          stroke={theme.highlight}
+          strokeWidth={f2(size * 0.62)}
+          strokeLinecap="round"
+          opacity={0.38}
+        />
+      ) : null}
       {p.pill ? (
         <rect
           x={f2(px)}

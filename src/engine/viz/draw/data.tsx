@@ -124,13 +124,16 @@ export const BarChart: React.FC<DrawProps<BarsP> & Fs> = ({ p, w, h, theme, reve
   const horizontal = p.orientation === "horizontal";
   const n = keys.length;
   const groups = p.series.length;
-  const bold = p.variant === "bold";
+  // Look 2.0: hero bars (fat, round-ended, value on the bar, the lit bar glows, no axis line).
+  const modern = theme.modern === true;
+  const bold = p.variant === "bold" || modern;
   const colorOf = (si: number, k: Key) => (lit.size ? (lit.has(String(k)) ? theme.highlight : theme.muted) : seriesColor(theme, p.series[si]!.color, si));
   const keyRoom = horizontal ? Math.min(w * 0.32, Math.max(...keys.map((k) => labelWidth(String(k), fs * 0.85))) + fs) : fs * 1.8;
   const valRoom = p.values ? (horizontal ? Math.max(...all.map((v) => labelWidth(formatValue(v, p.unit), fs * 0.85))) + fs * 0.6 : fs * 1.4) : fs * 0.4;
   const len = horizontal ? w - keyRoom - valRoom : h - keyRoom - valRoom;
   const band = (horizontal ? h : w) / n;
-  const barW = (band * (bold ? 0.78 : 0.62)) / groups;
+  // Look 2.0: bars stay bar-shaped when there are only a few (a capped thickness, not a blob).
+  const barW = Math.min((band * (bold ? 0.78 : 0.62)) / groups, modern ? (horizontal ? h : w) * 0.11 : Infinity);
   const scale = (v: number) => (v / (top - bottom || 1)) * len;
   const base = horizontal ? keyRoom + scale(-bottom) : h - keyRoom - scale(-bottom);
   return (
@@ -142,7 +145,7 @@ export const BarChart: React.FC<DrawProps<BarsP> & Fs> = ({ p, w, h, theme, reve
         y2={f2(horizontal ? h : base)}
         stroke={theme.ink}
         strokeWidth={unit * 2.5}
-        opacity={phase(reveal, 0, 0.15)}
+        opacity={modern ? 0 : phase(reveal, 0, 0.15)}
       />
       {keys.map((k, i) => {
         const g = Math.min(p.grow, phase(reveal, 0.1 + (0.4 * i) / n, 0.6 + (0.4 * i) / n));
@@ -153,22 +156,25 @@ export const BarChart: React.FC<DrawProps<BarsP> & Fs> = ({ p, w, h, theme, reve
               const v = valueOf(si, k) * g;
               const off = (si - (groups - 1) / 2) * barW;
               const l = scale(Math.abs(v));
-              const r = bold ? Math.min(barW * 0.2, l / 2) : 0;
+              const r = modern ? Math.min(barW / 2, l / 2) : bold ? Math.min(barW * 0.2, l / 2) : 0;
+              const glow = modern && lit.has(String(k)) && g > 0.05;
+              const inside = modern && horizontal && v >= 0 && l > labelWidth(formatValue(valueOf(si, k), p.unit), fs * 0.85) + fs * 1.2;
               const rect = horizontal
                 ? { x: v >= 0 ? base : base - l, y: mid + off - barW / 2, width: l, height: barW }
                 : { x: mid + off - barW / 2, y: v >= 0 ? base - l : base, width: barW, height: l };
               const txt = formatValue(valueOf(si, k) * (g < 1 ? g : 1), p.unit);
               return (
                 <g key={`s${si}`}>
-                  <rect x={f2(rect.x)} y={f2(rect.y)} width={f2(rect.width)} height={f2(rect.height)} rx={f2(r)} fill={colorOf(si, k)} />
+                  {glow ? <rect x={f2(rect.x - barW * 0.18)} y={f2(rect.y - barW * 0.18)} width={f2(rect.width + barW * 0.36)} height={f2(rect.height + barW * 0.36)} rx={f2(r + barW * 0.18)} fill={colorOf(si, k)} opacity={0.18} /> : null}
+                  <rect x={f2(rect.x)} y={f2(rect.y)} width={f2(rect.width)} height={f2(rect.height)} rx={f2(r)} fill={colorOf(si, k)} opacity={modern && lit.size && !lit.has(String(k)) ? 0.55 : 1} />
                   {p.values && g > 0.05 ? (
                     <Txt
-                      x={horizontal ? (v >= 0 ? base + l + fs * 0.3 : base - l - fs * 0.3) : mid + off}
+                      x={inside ? base + l - fs * 0.5 : horizontal ? (v >= 0 ? base + l + fs * 0.3 : base - l - fs * 0.3) : mid + off}
                       y={horizontal ? mid + off : v >= 0 ? base - l - fs * 0.6 : base + l + fs * 0.6}
                       size={fs * (groups > 1 ? 0.7 : 0.85)}
-                      color={theme.ink}
+                      color={inside ? "#0B1D26" : theme.ink}
                       halo={theme.paper}
-                      anchor={horizontal ? (v >= 0 ? "start" : "end") : "middle"}
+                      anchor={inside ? "end" : horizontal ? (v >= 0 ? "start" : "end") : "middle"}
                       weight={800}
                       fontFamily={fontFamily}
                     >
