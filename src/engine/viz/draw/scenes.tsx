@@ -6,7 +6,7 @@ import type { CalendarP, DoorsP } from "../paramsPrimes";
 import { resolveColor } from "../theme";
 import { phase, Txt, type DrawProps } from "./common";
 
-/** A big desk-calendar page for the current day, the week as a strip under it, notes under the days reached. */
+/** A big desk-calendar page for the current day, the week as a strip under it, the current day's note under the strip (dots mark earlier notes). */
 export const Calendar: React.FC<DrawProps<CalendarP>> = ({ p, w, h, theme, reveal, fontFamily, unit }) => {
   const sw = theme.stroke * unit;
   const n = p.days.length;
@@ -45,12 +45,14 @@ export const Calendar: React.FC<DrawProps<CalendarP>> = ({ p, w, h, theme, revea
             <rect x={f2(x - cell * 0.42)} y={f2(stripY)} width={f2(cell * 0.84)} height={f2(cell * 0.84)} rx={f2(cell * 0.14)} fill={i === cur ? col : mix(theme.paper, theme.ink, reached ? 0.12 : 0.05)} opacity={reached ? 1 : 0.6} />
             <Txt x={x} y={stripY + cell * 0.28} size={cell * 0.2} color={i === cur ? "#0B1D26" : theme.muted} halo={theme.paper} role="digits" fontFamily={fontFamily}>{d.day}</Txt>
             <Txt x={x} y={stripY + cell * 0.58} size={cell * 0.3} color={i === cur ? "#0B1D26" : theme.ink} halo={theme.paper} role="digits" fontFamily={fontFamily}>{d.date}</Txt>
-            {d.note && reached ? (
-              <Txt x={x} y={stripY + cell * 1.12} size={cell * 0.24} color={col} halo={theme.paper} role="hand" fontFamily={fontFamily} opacity={i === cur ? clamp(at - i + 1, 0, 1) : 0.8}>{d.note}</Txt>
-            ) : null}
+            {d.note && reached && i !== cur ? <circle cx={f2(x)} cy={f2(stripY + cell * 0.98)} r={f2(cell * 0.05)} fill={col} opacity={0.8} /> : null}
           </g>
         );
       })}
+      {/* One note at a time, the current day's, centred under the strip: seven notes side by side overlapped (owner 2026-12-06). */}
+      {day.note ? (
+        <Txt x={w / 2} y={stripY + cell * 1.22} size={Math.min(cell * 0.36, (w * 0.9 * 1.8) / Math.max(8, day.note.length))} color={amber} halo={theme.paper} role="hand" fontFamily={fontFamily} opacity={clamp(1 - Math.abs(at - cur) * 2, 0, 1)}>{day.note}</Txt>
+      ) : null}
     </g>
   );
 };

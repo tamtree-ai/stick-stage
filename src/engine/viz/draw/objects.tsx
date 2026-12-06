@@ -29,17 +29,17 @@ const Key: React.FC<{ x: number; y: number; s: number; col: string; o?: number }
 
 export const Mail: React.FC<Props<MailP>> = ({ p, w, h, theme, reveal, unit, fontFamily, fs, t }) => {
   const sw = theme.stroke * unit;
-  const s = Math.min(w * 0.2, h * 0.42);
+  const s = Math.min(w * 0.26, h * 0.5); // owner 2026-12-06: the scene read as empty at 0.2
   const gy = h * 0.82;
-  const ax = w * 0.14;
-  const bx = w * 0.86;
+  const ax = w * 0.16;
+  const bx = w * 0.84;
   const top = h * 0.18;
   // The route: a high arc from house to house.
   const at = (u: number) => ({ x: ax + (bx - ax) * u, y: gy - s * 0.9 - Math.sin(Math.PI * u) * (gy - s - top) });
   const route = Array.from({ length: 41 }, (_, i) => at(i / 40)).map((q, i) => `${i ? "L" : "M"} ${f2(q.x)} ${f2(q.y)}`).join(" ");
   const pos = at(p.go);
   const bob = Math.sin(t * 6) * s * 0.02;
-  const bs = s * 0.42;
+  const bs = s * 0.56;
   const col = theme.highlight;
   const mid = at(0.5);
   return (

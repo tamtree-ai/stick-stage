@@ -46,9 +46,10 @@ export type SkitProps = {
 export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fontFamily, showLabels, audio = true, finish, lettering, views }) => {
   const frame = useCurrentFrame();
   const titleFont = letteringFont(lettering, fontFamily);
-  // Look 2.0: subtitles and body text move to the display face; nothing carries an outline.
+  // Look 2.0: body text moves to the display face, subtitles to the reading face; nothing carries an outline.
   const modern = lettering === "modern";
   const bodyFont = modern ? roleFont("display", fontFamily) : fontFamily;
+  const captionFont = modern ? roleFont("text", fontFamily) : fontFamily;
   const { width: W, height: H, fps } = tl;
   const actors = stageActorsAt(lib, tl.cast, set, frame, fps, W);
   const camera = cameraAt(tl, frame);
@@ -100,7 +101,7 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
       {/* Black under the overlays: title cards and series views are meant to sit on black. */}
       <Blackout tl={tl} frame={frame} />
       <Overlays events={tl.overlays} views={views} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} fontFamily={fontFamily} titleFont={titleFont} picture={{ top: bar, height: H - 2 * bar }} />
-      <Subtitles hidden={slamUp} {...subtitleSpec(tl.directing)} {...(modern ? { look: "modern" as const } : {})} {...tl.captionSpot} pages={tl.pages} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} style={{ fontFamily: bodyFont }} narratorStyle={tl.narratorCaption} direction={tl.direction} />
+      <Subtitles hidden={slamUp} {...subtitleSpec(tl.directing)} {...(modern ? { look: "modern" as const } : {})} {...tl.captionSpot} pages={tl.pages} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} style={{ fontFamily: captionFont }} narratorStyle={tl.narratorCaption} direction={tl.direction} />
       {tl.slams.map((s, i) => (
         <SlamText key={i} seed={`${tl.title}-${i}`} text={s.text} frame={frame} from={s.from} to={s.to} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} modern={modern} />
       ))}

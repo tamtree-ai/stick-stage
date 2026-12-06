@@ -16,7 +16,7 @@ load(TEXT_FAMILY, "fonts/Montserrat-Variable.ttf", "100 900");
 for (const font of SYMBOL_FALLBACKS) load(font.family, font.file, font.weight);
 for (const font of FONT_STACK) load(font.family, font.file);
 load(HAND_FONT.family, HAND_FONT.file, HAND_FONT.weight);
-// Look 2.0 (`lettering: "modern"`): Fraunces titles (+ italic), Bricolage body, Plex Mono numbers.
+// Look 2.0 (`lettering: "modern"`): Fraunces titles (+ italic), Bricolage display, Inter subtitles, Plex Mono numbers.
 for (const font of Object.values(MODERN_FONTS)) load(font.family, font.file, font.weight);
 load(MODERN_FONTS.title.family, MODERN_FONTS.title.italic, MODERN_FONTS.title.weight, "italic");
 

@@ -32,7 +32,7 @@ export type SubtitlesProps = {
   direction?: "ltr" | "rtl";
   /** `plain`: film subtitles. White, medium weight, a soft shadow; no outline, highlight or pop.
    * `modern` (Look 2.0): word-timed like `bold`, but cream on a soft shadow, no outline or pop; the
-   * spoken word changes colour only. Pass the display face (Bricolage) as `style.fontFamily`. */
+   * spoken word changes colour only. Pass the reading face (Inter) as `style.fontFamily`. */
   look?: "bold" | "plain" | "modern";
 };
 
@@ -156,28 +156,32 @@ const PlainSubtitle: React.FC<{ text: string; italic?: boolean; y: number; fontS
 );
 
 /** Look 2.0 colours for subtitles: cream words, the spoken one in amber. */
-export const MODERN_SUBTITLE = { fill: "#F4EEE1", highlight: "#FFB000" } as const;
+/** `wideY`: caption centre on 16:9, below the figures (they end by ~0.84). */
+export const MODERN_SUBTITLE = { fill: "#F4EEE1", highlight: "#FFB000", wideY: 0.905 } as const;
 
 /**
- * Look 2.0 subtitles: the page's words, cream, weight 650, a soft blurred shadow for contrast (no
+ * Look 2.0 subtitles: the page's words in Inter, cream, weight 650, a soft blurred shadow for contrast (no
  * stroke). The spoken word turns amber and gains a little weight; nothing moves or pops. Voice-over
  * stays upright (the narrator carries these videos, so italics would be most of the film).
  */
 const ModernSubtitle: React.FC<{ page: CaptionPage; ms: number; y: number; fontSize: number; width: number; height: number; safeArea: SafeArea; fontFamily: string; direction: "ltr" | "rtl" }> = ({ page, ms, y, fontSize, width, height, safeArea, fontFamily, direction }) => {
   const safe = safeRect(safeArea, width, height);
-  const cy = clamp(y * height, safe.y + fontSize * 1.3, safe.y + safe.h - fontSize * 1.3);
+  // Landscape: the 9:16 bottom margin (platform UI) doesn't apply, so the caption sits low, under the
+  // pictures (owner 2026-12-06: it was cutting through the figures). Portrait keeps the safe area.
+  const wide = width > height;
+  const cy = wide ? clamp(MODERN_SUBTITLE.wideY * height, fontSize * 1.3, height - fontSize * 1.1) : clamp(y * height, safe.y + fontSize * 1.3, safe.y + safe.h - fontSize * 1.3);
   return (
     <div
       style={{
         position: "absolute",
-        left: safe.x,
-        width: safe.w,
+        left: wide ? width * 0.08 : safe.x,
+        width: wide ? width * 0.84 : safe.w,
         top: cy,
         transform: "translateY(-50%)",
         textAlign: "center",
         direction,
         fontFamily,
-        fontWeight: 650,
+        fontWeight: 600,
         fontSize,
         lineHeight: 1.2,
         letterSpacing: "-0.01em",
@@ -191,7 +195,7 @@ const ModernSubtitle: React.FC<{ page: CaptionPage; ms: number; y: number; fontS
         return (
           <React.Fragment key={i}>
             {i > 0 ? " " : null}
-            <span style={active ? { color: MODERN_SUBTITLE.highlight, fontWeight: 750 } : undefined}>{t.text.trimStart()}</span>
+            <span style={active ? { color: MODERN_SUBTITLE.highlight, fontWeight: 700 } : undefined}>{t.text.trimStart()}</span>
           </React.Fragment>
         );
       })}
