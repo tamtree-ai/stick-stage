@@ -16,6 +16,8 @@ const BAND = { x: 0.5, y: 0.285, w: 0.88, h: 0.22 };
 const LEFT = { x: 0.27, y: 0.285, w: 0.42, h: 0.2 };
 const RIGHT = { x: 0.73, y: 0.285, w: 0.42, h: 0.2 };
 
+import { PRIME_PAGES } from "./vizPagesPrimes";
+
 const cue = (at: number, c: Record<string, unknown>) => ({ at, cue: c as FigureCue });
 
 export const VIZ_TEX = [
@@ -315,4 +317,5 @@ export const PAGES: VizPage[] = [
     figures: [{ id: "track", kind: "map", at: BAND, params: { zoom: [-15, 20, 60, 50], points: [{ lon: 44.4, lat: 32.5, label: "Babylon" }], variant: "bold", bands: [{ points: [[30, 24], [44.4, 32.5], [51.7, 39.6], [60, 46]], label: "totality" }] } }],
     cues: [cue(40, { do: "set", id: "track", params: { bandShift: -48.8 }, durationMs: 2500 })],
   },
+  ...PRIME_PAGES,
 ];

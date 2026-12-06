@@ -6,7 +6,8 @@ import { resolveColor } from "../theme";
 import { Arrow, lin, numText, phase, sup, Txt, type DrawProps } from "./common";
 
 export const Label: React.FC<DrawProps<LabelP>> = ({ p, w, h, theme, reveal, fontFamily }) => {
-  const size = p.size * h;
+  // Look 2.0: long text shrinks to its box instead of running off the frame (older looks unchanged).
+  const size = theme.modern ? Math.min(p.size * h, (w * 0.96) / (p.text.length * (p.font === "digits" ? 0.68 : 0.56) + 0.8)) : p.size * h;
   const x = p.align === "start" ? 0 : p.align === "end" ? w : w / 2;
   const col = resolveColor(theme, p.color);
   // Width estimate for the pill (Montserrat bold ≈ 0.62 em per character).

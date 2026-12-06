@@ -441,6 +441,61 @@
       "source": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_NP_Hopi_Point_Sunrise_0022_(5446230117).jpg",
       "fetched": "2026-12-05",
       "description": "Sunrise over the layered rock of the Grand Canyon from Hopi Point (National Park Service)."
+    },
+    {
+      "id": "pl-riemann",
+      "file": "images/pl-riemann.jpg",
+      "width": 1172,
+      "height": 1280,
+      "credit": "Bernhard Riemann, 1863 (public domain)",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Georg_Friedrich_Bernhard_Riemann.jpeg",
+      "fetched": "2026-12-06",
+      "description": "Bernhard Riemann (1826-1866), portrait engraving after an 1863 photograph. Public domain."
+    },
+    {
+      "id": "pl-euclid-papyrus",
+      "file": "images/pl-euclid-papyrus.jpg",
+      "width": 1280,
+      "height": 780,
+      "credit": "Oxyrhynchus Papyrus I 29, about AD 100 (public domain)",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:P._Oxy._I_29.jpg",
+      "fetched": "2026-12-06",
+      "description": "One of the oldest surviving fragments of Euclid's Elements (Book II), Oxyrhynchus papyrus, about AD 75-125, with a diagram. Public domain."
+    },
+    {
+      "id": "pl-fermat",
+      "file": "images/pl-fermat.jpg",
+      "width": 1097,
+      "height": 1280,
+      "credit": "François de Poilly, engraving (public domain)",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Pierre_de_Fermat_(F._Poilly).jpg",
+      "fetched": "2026-12-06",
+      "description": "Pierre de Fermat (1601-1665), 17th-century engraving by François de Poilly, in an oval mount. Public domain."
+    },
+    {
+      "id": "pl-euler",
+      "file": "images/pl-euler.jpg",
+      "width": 990,
+      "height": 1280,
+      "credit": "Jakob Emanuel Handmann, 1753, Kunstmuseum Basel (public domain)",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Leonhard_Euler.jpg",
+      "fetched": "2026-12-06",
+      "description": "Leonhard Euler (1707-1783), pastel portrait by Jakob Emanuel Handmann, 1753. Public domain."
+    },
+    {
+      "id": "pl-shor",
+      "file": "images/pl-shor.jpg",
+      "width": 994,
+      "height": 1280,
+      "credit": "International Centre for Theoretical Physics, CC BY 3.0",
+      "licence": "cc-by-3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Peter_Shor_2017_Dirac_Medal_Award_Ceremony.png",
+      "fetched": "2026-12-06",
+      "description": "Peter Shor speaking at the 2017 Dirac Medal ceremony, ICTP, in front of a blackboard. A partial ICTP logo sits at the lower left; frame on the face."
     }
   ]
 }

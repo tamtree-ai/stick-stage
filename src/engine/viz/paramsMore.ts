@@ -73,8 +73,15 @@ export const ImageParams = z.strictObject({
       zoom: z.number().min(1).max(4).default(1.12),
     })
     .default({ x: 0.5, y: 0.5, zoom: 1.12 }),
-  /** Drawn frame: a plain border, a telescope eyepiece (circle), or a monitor bezel. */
-  frame: z.enum(["border", "eyepiece", "monitor", "none"]).default("border"),
+  /** Drawn frame: a plain border, a telescope eyepiece (circle), a monitor bezel, or Look 2.0's `bleed` (no mount: graded, edges feathered into the ground). */
+  frame: z.enum(["border", "eyepiece", "monitor", "none", "bleed"]).default("border"),
+  /** bleed: the side that fades fully into the ground (where the text goes). */
+  fade: z.enum(["left", "right", "bottom", "none"]).optional(),
+  /** bleed: 0…1 duotone grade into the ink-teal and cream palette (0 = the photo's own colours; default 0.85). */
+  grade: z.number().min(0).max(1).optional(),
+  /** bleed: a lower-third name block, a small mono kicker over a big name, with an amber rule. */
+  name: z.string().min(1).max(48).optional(),
+  kicker: z.string().min(1).max(48).optional(),
 });
 
 

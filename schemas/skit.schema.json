@@ -3009,7 +3009,13 @@
               "growth",
               "earthmoon",
               "decay",
-              "deeptime"
+              "deeptime",
+              "modclock",
+              "factor",
+              "lattice",
+              "primes",
+              "padlock",
+              "sudoku"
             ]
           },
           "at": {
@@ -6372,7 +6378,13 @@
                     "growth",
                     "earthmoon",
                     "decay",
-                    "deeptime"
+                    "deeptime",
+                    "modclock",
+                    "factor",
+                    "lattice",
+                    "primes",
+                    "padlock",
+                    "sudoku"
                   ]
                 },
                 "at": {
