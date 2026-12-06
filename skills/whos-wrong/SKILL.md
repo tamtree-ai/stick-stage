@@ -5,6 +5,12 @@ description: Make or fix a "Who's Wrong?" episode: a petty everyday argument whe
 
 # Who's Wrong?
 
+> **Screen rules (every video):** before staging, read `skills/screen-rules/SKILL.md`: no blank frame
+> ever, pictures up at the start of their line (never on the word), nothing overlapping, Inter
+> subtitles below the pictures, the busiest frame in the first 2 s. Before any hand-back,
+> `pnpm check:fill <id>` must print `blank frames: 0` and `collisions: 0`, and a whole-video frame
+> sheet must be checked by eye.
+
 An episode is an 18–28 s argument about something small that everyone has an opinion on: the
 bill, the armrest, the last fry, the group chat. Both sides have a real point. The verdict meter
 (`overlay.verdict`) stamps WHO'S WRONG? on frame 0 and tips toward whoever sounds worse as the

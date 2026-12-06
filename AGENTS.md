@@ -25,6 +25,7 @@ New test and work output never goes loose in `out/`. One flat folder per piece o
 - `pnpm story prompt|draft|assets|prop|promote`: story episodes (shape cast): writer prompt, reply → skit, missing-asset report, draw a prop, promote a prop (`docs/stories.md`)
 - `pnpm render <skitId> [out.mp4] [--debug] [--frames=a-b]`: prep → compile → `out/<date>_<kind>_<skitId>/<skitId>.mp4` for `public/skits/<id>/skit.json` (`--kind=` overrides); a full series episode (`format: "series"`) goes to `out/episodes/<show>/s01e01-<title>.mp4` (a `--frames` range goes to the work folder as `<id>-f<a>-<b>.mp4`)
 - `pnpm render <Comp> [out.mp4] [--frames=a-b]`: any other composition (labs) passes through to `remotion render`; no path → `out/<date>_lab_<comp>/<Comp>.mp4`. **Motion is reviewed as video, not stills.**
+- `pnpm check:fill <skitId>`: after a compile, counts blank frames (no picture ≥ 15% of the frame, outside cast scenes) and box collisions (picture/picture, text/text, off-frame, 16:9 subtitle band); both must be 0 (`skills/screen-rules/SKILL.md`)
 - `pnpm compile <skitId>`: validate a skit, print diagnostics or the director's choices (beats, cuts and why, punch-ins, SFX), write `generated/timeline.json`
 - `pnpm sfx`: regenerate the synthesized SFX library (`public/sfx/`, `src/data/sfx.json`); `pnpm render SfxLab` plays them all
 - `pnpm still SetLab "$(npx tsx scripts/out.ts SetLab)/SetLab.png" [--props='{"kits":["park"],"tileWidth":200}']`: every set part × 3 palettes × 3 seeds
@@ -47,8 +48,9 @@ New test and work output never goes loose in `out/`. One flat folder per piece o
 - `whos-wrong` (`skills/whos-wrong/SKILL.md`): a "Who's Wrong?" episode: a petty two-sided argument with Bram and Tess, the verdict meter, the `argument` style's fast pace; the team writes the twist.
 - `drama-series` (`skills/drama-series/SKILL.md`): a scene or episode of any serialized drama (`format: "series"`, show facts from its bible): the stranger test, stakes in 10 s, names and roles, subtext, over-the-shoulder coverage, blocking, light, pacing; the team approves the dialogue.
 - `crew-episode` (`skills/crew-episode/SKILL.md`): an episode of the relatable three-person channel (Mitch, Ollie, Maya on the train): 2-second hook, laugh, Maya's closing thought as the train stops, packaging and multi-part rules; the team approves the jokes.
+- `screen-rules` (`skills/screen-rules/SKILL.md`): the rules every video must pass (no blank frame, pictures before the words, no overlaps, Inter subtitles low, busiest first 2 s, colour per chapter) and `pnpm check:fill <id>` (blank frames + collisions, both must be 0). Every staging skill above follows it; read it before staging or reviewing any video.
 
-Path-scoped rules live in `.claude/rules/` (`toon-rig.md` for the rig, characters and poses; `shape-rig.md` for the shape tier, story kit and places; `science-skits.md` for skits, figures and approval).
+Path-scoped rules live in `.claude/rules/` (`toon-rig.md` for the rig, characters and poses; `shape-rig.md` for the shape tier, story kit and places; `science-skits.md` for skits, figures and approval; `screen-rules.md` for every skit's screen).
 
 ## Voice
 The **engine and the render service never call a TTS or an LLM.** In production the tamtree agent harness generates audio (+ optional word timings) and writes `voice.json`; see `docs/voice-contract.md`. Dev scripts in `scripts/` may (standalone mode, D1): `voice:tts` (Kokoro), `voice:say`, `write --model` / `try` (the user's own `LOCAL_LLM_*`). Never put provider keys in the repo.

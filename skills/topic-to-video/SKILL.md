@@ -5,6 +5,12 @@ description: Turn a topic into a finished ~30 second StickStage comedy video, en
 
 # Topic → 30 s video
 
+> **Screen rules (every video):** before staging, read `skills/screen-rules/SKILL.md`: no blank frame
+> ever, pictures up at the start of their line (never on the word), nothing overlapping, Inter
+> subtitles below the pictures, the busiest frame in the first 2 s. Before any hand-back,
+> `pnpm check:fill <id>` must print `blank frames: 0` and `collisions: 0`, and a whole-video frame
+> sheet must be checked by eye.
+
 The person gives you a **topic**. You deliver a **~30 s two-person skit** as a postable MP4, without
 asking questions along the way. You own every step: premise, script, staging, render and packaging.
 

@@ -5,6 +5,12 @@ description: Turn a "The Catch" script into a storyboard and StickStage explaine
 
 # The Catch: staging
 
+> **Screen rules (every video):** before staging, read `skills/screen-rules/SKILL.md`: no blank frame
+> ever, pictures up at the start of their line (never on the word), nothing overlapping, Inter
+> subtitles below the pictures, the busiest frame in the first 2 s. Before any hand-back,
+> `pnpm check:fill <id>` must print `blank frames: 0` and `collisions: 0`, and a whole-video frame
+> sheet must be checked by eye.
+
 Look bible: `../planning/2026-10-30-the-catch/frames/` (01–05 world, nickel-01..04 host) and
 plan §4–§6. Engine reference: `skills/explainer/SKILL.md`, `docs/explainer.md`, `docs/figures.md`.
 Renders run on **local Tamtree** (no Lambda 15 min limit), so long cases are fine.

@@ -5,6 +5,12 @@ description: Write and stage a scene or episode of a serialized drama (`format: 
 
 # Drama series: write and stage
 
+> **Screen rules (every video):** before staging, read `skills/screen-rules/SKILL.md`: no blank frame
+> ever, pictures up at the start of their line (never on the word), nothing overlapping, Inter
+> subtitles below the pictures, the busiest frame in the first 2 s. Before any hand-back,
+> `pnpm check:fill <id>` must print `blank frames: 0` and `collisions: 0`, and a whole-video frame
+> sheet must be checked by eye.
+
 One skill for every drama show and every episode. What a show *is* (cast, world, season arc, what
 each episode must set up) lives in its bible: `../planning/content/<show>/bible.md`. Read it first.
 No bible → stop and ask; never invent a show's canon. Labs (`serieslab`) use placeholder people

@@ -5,6 +5,12 @@ description: Make a narrated 16:9 data-story explainer with StickStage (`format:
 
 # Explainers
 
+> **Screen rules (every video):** before staging, read `skills/screen-rules/SKILL.md`: no blank frame
+> ever, pictures up at the start of their line (never on the word), nothing overlapping, Inter
+> subtitles below the pictures, the busiest frame in the first 2 s. Before any hand-back,
+> `pnpm check:fill <id>` must print `blank frames: 0` and `collisions: 0`, and a whole-video frame
+> sheet must be checked by eye.
+
 Guide: `docs/explainer.md` (format, slots, data binding, focus, chapters, variety rules). Figure
 params: `docs/figures.md` (kinds `line`, `bars`, `counter`, `map`, plus `label`, `callout`,
 `progress`, `image`…). Worked example: `public/skits/costco-margins/skit.json`. Plan:

@@ -5,6 +5,12 @@ description: Make or fix a science/maths short for the science channel: a myth-f
 
 # Science short
 
+> **Screen rules (every video):** before staging, read `skills/screen-rules/SKILL.md`: no blank frame
+> ever, pictures up at the start of their line (never on the word), nothing overlapping, Inter
+> subtitles below the pictures, the busiest frame in the first 2 s. Before any hand-back,
+> `pnpm check:fill <id>` must print `blank frames: 0` and `collisions: 0`, and a whole-video frame
+> sheet must be checked by eye.
+
 A science short is a ~30 s **myth-flip**: Gus states something most people believe, Vera shows
 what really happens with a figure or prop, says why, says why the myth felt true, and lands a
 takeaway the viewer can repeat. Read these first:
@@ -67,7 +73,8 @@ The owner then checks the sources, runs `pnpm approve <id> --by=<name>`, and pos
 ## Staging: one visual event per beat
 
 Every line gets one change on screen, anchored on the word it illustrates
-(`"at": { "word": "matter" }`). Tools, all used in `fine-print`:
+(`"at": { "word": "matter" }`). That change is a `state` / `set` / `focus` / small label; a new **picture**
+enters at the start of its line and stays until the next replaces it (`screen-rules`). Tools, all used in `fine-print`:
 
 | Need | Use |
 |---|---|
