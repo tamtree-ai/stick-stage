@@ -2,7 +2,10 @@
 import React from "react";
 import type { CalendarP, CityP, DoorsP, FactorP, FishingP, LatticeP, ModClockP, PadlockP, PrimesP, SudokuP } from "../paramsPrimes";
 import type { DrawProps } from "./common";
+import type { CryostatP, DocP, EnvelopesP, MailP } from "../paramsObjects";
+import { Doc } from "./doc";
 import { Factor, Sudoku } from "./factor";
+import { Cryostat, Envelopes, Mail } from "./objects";
 import { Lattice } from "./lattice";
 import { ModClock, Padlock } from "./locks";
 import { Calendar, Doors } from "./scenes";
@@ -32,6 +35,14 @@ export const PrimeKind: React.FC<{ kind: string; props: Omit<DrawProps<unknown>,
       return <City {...as<CityP>()} fs={fs} />;
     case "doors":
       return <Doors {...as<DoorsP>()} fs={fs} />;
+    case "doc":
+      return <Doc {...as<DocP>()} />;
+    case "mail":
+      return <Mail {...as<MailP>()} fs={fs} />;
+    case "cryostat":
+      return <Cryostat {...as<CryostatP>()} fs={fs} />;
+    case "envelopes":
+      return <Envelopes {...as<EnvelopesP>()} fs={fs} />;
     default:
       return null;
   }

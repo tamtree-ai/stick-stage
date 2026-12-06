@@ -212,6 +212,7 @@ export const CalloutParams = z.strictObject({
 import { BarsParams, CounterParams, LineParams, MapParams } from "./paramsData";
 import { CrowdParams, EvidenceParams, FlapParams, MayaParams, NickelParams, PhoneParams, PhraseParams, PropParams, StampParams } from "./paramsNight";
 import { ClockParams, DecayParams, DeepTimeParams, EarthMoonParams, GlobeParams, GrowthParams } from "./paramsTime";
+import { CryostatParams, DocParams, EnvelopesParams, MailParams } from "./paramsObjects";
 import { CalendarParams, CityParams, DoorsParams, FactorParams, FishingParams, LatticeParams, ModClockParams, PadlockParams, PrimesParams, SudokuParams } from "./paramsPrimes";
 import { BurstParams, EquationParams, FinePrintParams, GalaxyParams, HistogramParams, ImageParams, MoleculeParams, NumberLineParams, ProgressParams } from "./paramsMore";
 
@@ -263,6 +264,10 @@ export const FIGURE_PARAMS = {
   fishing: FishingParams,
   city: CityParams,
   doors: DoorsParams,
+  doc: DocParams,
+  mail: MailParams,
+  cryostat: CryostatParams,
+  envelopes: EnvelopesParams,
 } as const;
 export type FigureKind = keyof typeof FIGURE_PARAMS;
 export const FIGURE_KINDS = Object.keys(FIGURE_PARAMS) as FigureKind[];

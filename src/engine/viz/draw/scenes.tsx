@@ -29,7 +29,7 @@ export const Calendar: React.FC<DrawProps<CalendarP>> = ({ p, w, h, theme, revea
     <g opacity={on}>
       <rect x={f2(px)} y={f2(py)} width={f2(pw)} height={f2(ph)} rx={f2(pw * 0.06)} fill={mix(theme.paper, "#ffffff", 0.06)} stroke={mix(theme.ink, theme.paper, 0.7)} strokeWidth={f2(sw * 0.4)} />
       <rect x={f2(px)} y={f2(py)} width={f2(pw)} height={f2(ph * 0.24)} rx={f2(pw * 0.06)} fill={amber} opacity={0.9} />
-      <Txt x={w / 2} y={py + ph * 0.12} size={ph * 0.12} color="#0B1D26" halo={theme.paper} role="digits" fontFamily={fontFamily}>{`${day.day} · ${day.month}`}</Txt>
+      <Txt x={w / 2} y={py + ph * 0.12} size={ph * 0.12} color="#0B1D26" halo={theme.paper} role="digits" fontFamily={fontFamily}>{day.month ? `${day.day} · ${day.month}` : day.day}</Txt>
       <Txt x={w / 2} y={py + ph * 0.6} size={ph * 0.46} color={theme.ink} halo={theme.paper} role="title" fontFamily={fontFamily}>{day.date}</Txt>
       {tear > 0 ? (
         <g opacity={1 - tear} transform={`translate(${f2(w / 2)} ${f2(py)}) rotate(${f2(-tear * 25)}) translate(${f2(-w / 2)} ${f2(-py - tear * ph * 0.6)})`}>

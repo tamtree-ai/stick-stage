@@ -135,6 +135,10 @@ import explainerTide from "./sets/explainer-tide.json";
 import explainerCosmos from "./sets/explainer-cosmos.json";
 import explainerLab from "./sets/explainer-lab.json";
 import explainerCipher from "./sets/explainer-cipher.json";
+import explainerCipherEmber from "./sets/explainer-cipher-ember.json";
+import explainerCipherForest from "./sets/explainer-cipher-forest.json";
+import explainerCipherOcean from "./sets/explainer-cipher-ocean.json";
+import explainerCipherPlum from "./sets/explainer-cipher-plum.json";
 import crewTrainBay from "./sets/crew-train-bay.json";
 import crewTrainStation from "./sets/crew-train-station.json";
 import crewTrainStationCarts from "./sets/crew-train-station-carts.json";
@@ -181,7 +185,7 @@ export const sets: Record<string, SetDef> = createSets([
   kitchenNight, cardVault, ledgerRoom, cafeNight, lostAndFound, evidenceBoard, bookshopMorning,
   void1, blueprint1, space1, space2, lab1,
   scienceDawn, scienceTide, scienceCosmos, scienceLab,
-  explainerDawn, explainerTide, explainerCosmos, explainerLab, explainerCipher,
+  explainerDawn, explainerTide, explainerCosmos, explainerLab, explainerCipher, explainerCipherEmber, explainerCipherForest, explainerCipherOcean, explainerCipherPlum,
   crewTrainBay, crewTrainStation, crewTrainStationCarts, crewMeetingRoom, crewBackyardBbq,
   ...STORY_SETS,
 ]);

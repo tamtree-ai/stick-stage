@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "explainer-cipher-ocean",
+  "aspect": "16:9",
+  "kit": "abstract",
+  "palette": "explainer-cipher-ocean",
+  "description": "Look 2.0 ground, deep blue with sky and mint light: clocks, the sea, cool maths. Same wash as explainer-cipher (pools, grain, vignette, digit rain). Pair with lettering \"modern\".",
+  "tags": [
+    "explainer",
+    "widescreen",
+    "dark",
+    "modern",
+    "maths",
+    "numbers",
+    "codes",
+    "cryptography",
+    "internet",
+    "ocean"
+  ],
+  "groundY": 1080,
+  "figureHeightPx": 560,
+  "layers": [
+    {
+      "part": "cipher-wash"
+    }
+  ],
+  "marks": {
+    "left": 0.25,
+    "center": 0.5,
+    "right": 0.75
+  }
+}

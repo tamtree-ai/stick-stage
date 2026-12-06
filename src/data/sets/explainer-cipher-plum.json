@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "explainer-cipher-plum",
+  "aspect": "16:9",
+  "kit": "abstract",
+  "palette": "explainer-cipher-plum",
+  "description": "Look 2.0 ground, deep violet with lilac and coral light: records, history, big numbers. Same wash as explainer-cipher (pools, grain, vignette, digit rain). Pair with lettering \"modern\".",
+  "tags": [
+    "explainer",
+    "widescreen",
+    "dark",
+    "modern",
+    "maths",
+    "numbers",
+    "codes",
+    "cryptography",
+    "internet",
+    "plum"
+  ],
+  "groundY": 1080,
+  "figureHeightPx": 560,
+  "layers": [
+    {
+      "part": "cipher-wash"
+    }
+  ],
+  "marks": {
+    "left": 0.25,
+    "center": 0.5,
+    "right": 0.75
+  }
+}

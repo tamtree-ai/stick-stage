@@ -89,7 +89,7 @@ export const SudokuParams = z.strictObject({
 
 export const CalendarParams = z.strictObject({
   /** The days on the strip, in order ("SUN", "29", "NOV"); a note under a day appears once it is reached. */
-  days: z.array(z.strictObject({ day: z.string().min(1).max(4), date: z.string().min(1).max(3), month: z.string().min(1).max(4).default(""), note: text.optional(), color: color.default("highlight") })).min(1).max(9),
+  days: z.array(z.strictObject({ day: z.string().min(1).max(4), date: z.string().min(1).max(3), month: z.string().max(4).default(""), note: text.optional(), color: color.default("highlight") })).min(1).max(9),
   /** Which day is torn off to (tween it: the big page flips day by day). */
   at: z.number().min(0).max(8).default(0),
 });

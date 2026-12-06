@@ -41,7 +41,8 @@ export const themeFor = (palette: Palette, modern = false): VizTheme => {
       muted: "rgba(244,238,225,0.55)",
       paper: mix(palette.wallA, "#000000", 0.35),
       accent: MODERN_ACCENTS[0],
-      highlight: "#FFB000",
+      // The ground's accent leads (amber on explainer-cipher; coral, mint, sky, lilac on its chapter variants).
+      highlight: palette.accent,
       myth: "#FF5A5F",
       truth: "#3DDC97",
       a: MODERN_ACCENTS,
