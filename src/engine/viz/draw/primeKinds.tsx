@@ -11,6 +11,8 @@ import { ModClock, Padlock } from "./locks";
 import { Calendar, Doors } from "./scenes";
 import { City, Fishing } from "./sea";
 import { PrimesFig } from "./sieve";
+import type { AirburstP, TaigaP } from "../paramsTunguska";
+import { Airburst, Taiga } from "./tunguska";
 
 export const PrimeKind: React.FC<{ kind: string; props: Omit<DrawProps<unknown>, "p">; params: unknown; fs: number }> = ({ kind, props, params, fs }) => {
   const as = <P,>(): DrawProps<P> => ({ ...props, p: params as P });
@@ -43,6 +45,10 @@ export const PrimeKind: React.FC<{ kind: string; props: Omit<DrawProps<unknown>,
       return <Cryostat {...as<CryostatP>()} fs={fs} />;
     case "envelopes":
       return <Envelopes {...as<EnvelopesP>()} fs={fs} />;
+    case "taiga":
+      return <Taiga {...as<TaigaP>()} />;
+    case "airburst":
+      return <Airburst {...as<AirburstP>()} fs={fs} />;
     default:
       return null;
   }
