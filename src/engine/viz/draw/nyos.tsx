@@ -29,6 +29,7 @@ const HOUSE = "#0c1118";
 const CLOUD = "#cfe3d6";
 const FOAM = "#e8f6ff";
 const BUBBLE = "#bfe6ff";
+const GLOW = "#9fe3b0";
 
 export const Lake: React.FC<DrawProps<LakeP> & { fs: number }> = (props) =>
   props.p.view === "section" ? <Section {...props} /> : <Valley {...props} />;
@@ -104,12 +105,37 @@ const Valley: React.FC<DrawProps<LakeP> & { fs: number }> = ({ p, w, h, t, unit,
         <clipPath id={clip}>
           <path d={`M${f2(rimL.x)},${f2(rimL.y)} ${bowl} Z`} />
         </clipPath>
+        <radialGradient id={`moonhalo-${p.seed}`}>
+          <stop offset="0" stopColor="#f3ead2" stopOpacity={0.35} />
+          <stop offset="1" stopColor="#f3ead2" stopOpacity={0} />
+        </radialGradient>
       </defs>
+      {p.moon > 0 ? (
+        <g opacity={p.moon}>
+          <circle cx={f2(w * 0.8)} cy={f2(h * 0.27)} r={f2(w * 0.18)} fill={`url(#moonhalo-${p.seed})`} />
+          <circle cx={f2(w * 0.8)} cy={f2(h * 0.27)} r={f2(w * 0.075)} fill="#f3ead2" />
+          <circle cx={f2(w * 0.775)} cy={f2(h * 0.26)} r={f2(w * 0.018)} fill="#ddd2b6" />
+          <circle cx={f2(w * 0.825)} cy={f2(h * 0.28)} r={f2(w * 0.026)} fill="#ddd2b6" />
+          <circle cx={f2(w * 0.81)} cy={f2(h * 0.245)} r={f2(w * 0.011)} fill="#ddd2b6" />
+        </g>
+      ) : null}
       <path d={hill} fill={HILL} stroke={HILL_EDGE} strokeWidth={f2(1.4 * s)} />
       <g clipPath={`url(#${clip})`}>
         <rect x={0} y={f2(surf)} width={f2(w)} height={f2(h)} fill={WATER} />
-        <line x1={0} y1={f2(surf)} x2={f2(w)} y2={f2(surf)} stroke={WATER_TOP} strokeWidth={f2(1.6 * s)} />
+        {p.glow > 0 ? <rect x={0} y={f2(surf)} width={f2(w)} height={f2(h)} fill={GLOW} opacity={0.55 * p.glow * (0.85 + 0.15 * Math.sin(t * 3))} /> : null}
+        {p.moon > 0 ? <ellipse cx={f2(lakeX + w * 0.05)} cy={f2(surf + h * 0.012)} rx={f2(w * 0.05)} ry={f2(h * 0.006)} fill="#f3ead2" opacity={0.5 * p.moon} /> : null}
+        <line x1={0} y1={f2(surf)} x2={f2(w)} y2={f2(surf)} stroke={p.glow > 0 ? GLOW : WATER_TOP} strokeWidth={f2(1.6 * s)} />
       </g>
+      {p.mist > 0
+        ? [0, 1, 2].map((k) => (
+            <ellipse key={`m${k}`} cx={f2(lakeX + Math.sin(t * 0.4 + k * 2.1) * w * 0.05 + (k - 1) * w * 0.09)} cy={f2(surf - h * (0.012 + k * 0.01))} rx={f2(w * (0.16 - k * 0.03))} ry={f2(h * 0.014)} fill={CLOUD} opacity={p.mist * (0.32 - k * 0.07)} />
+          ))
+        : null}
+      {p.name ? (
+        <Txt x={lakeX} y={rimL.y - h * 0.045} size={fs * 1.25} color="#f3ead2" halo={HILL} anchor="middle" fontFamily={fontFamily}>
+          {p.name}
+        </Txt>
+      ) : null}
       {fountainOf(p, lakeX, surf, h * 0.2, w * 0.05, t, s, fs, theme, fontFamily)}
       {houses}
       {cloud.length ? <path d={cloud[0]} fill={CLOUD} opacity={0.62} /> : null}

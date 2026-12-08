@@ -27,6 +27,14 @@ export const LakeParams = z.strictObject({
   rulerLabel: text.optional(),
   /** 0…1: the degassing pipe grows up from the deep water, with a small steady fountain (section). */
   pipe: z.number().min(0).max(1).default(0),
+  /** 0…1: a big pale moon over the crater (valley), so the night sky is a picture, not an empty wash. */
+  moon: z.number().min(0).max(1).default(0),
+  /** 0…1: a faint mist drifting on the lake (valley): something is wrong before anything happens. */
+  mist: z.number().min(0).max(1).default(0),
+  /** 0…1: the lake glows a sick green-white (valley); tween it on "this lake". */
+  glow: z.number().min(0).max(1).default(0),
+  /** The lake's name, written over the sky above it (valley), e.g. "LAKE NYOS · CAMEROON". */
+  name: text.optional(),
   /** Village house size (1 = small, far away). Raise it for a hook, where the frame must read at once. */
   houses: z.number().min(0.6).max(3).default(1),
   seed: z.string().min(1).max(40).default("nyos"),
