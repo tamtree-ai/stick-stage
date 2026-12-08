@@ -145,7 +145,8 @@ export type Timeline = {
   focus?: FocusKey[];
   audio: AudioClip[];
   sfx: SfxEvent[];
-  pov?: { text: string; from: number; to: number };
+  /** `held`: on screen at full size from `from` (no pop-in): narrated shorts, so frame 0 carries the card. */
+  pov?: { text: string; from: number; to: number; held?: boolean };
   slams: SlamEvent[];
   lists: ListEvent[];
   card?: CardEvent;

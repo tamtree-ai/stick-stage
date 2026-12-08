@@ -72,11 +72,14 @@ const Valley: React.FC<DrawProps<LakeP> & { fs: number }> = ({ p, w, h, t, unit,
   }
   // Village: houses along the lower slope and the floor; each has a window with a seeded switch-off rank.
   const houses: React.ReactNode[] = [];
-  const n = 15;
+  // Bigger houses, fewer of them, spread evenly from the upper slope to the right edge so none overlap.
+  const n = Math.max(5, Math.round(15 / p.houses));
+  const x0 = p.houses > 1 ? 0.5 : 0.52;
+  const span = p.houses > 1 ? 0.47 : 0.45;
   for (let i = 0; i < n; i++) {
-    const x = w * (0.52 + (0.45 * (i + rand(p.seed, `hx${i}`) * 0.8)) / n);
+    const x = w * (x0 + (span * (i + (p.houses > 1 ? 0.5 : rand(p.seed, `hx${i}`) * 0.8))) / n);
     const gy = ground(x);
-    const hw = (16 + rand(p.seed, `hw${i}`) * 8) * s;
+    const hw = (16 + rand(p.seed, `hw${i}`) * 8) * s * p.houses;
     const hh = hw * 0.7;
     const lit = rand(p.seed, `rank${i}`) < p.lights && x > front;
     houses.push(

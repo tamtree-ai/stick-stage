@@ -15,6 +15,8 @@ export type PovCardProps = {
   from?: number;
   /** Frame it leaves on (omit to hold to the end). */
   to?: number;
+  /** Already at full size on `from` (no pop-in): the frame-0 card of a narrated short. */
+  held?: boolean;
   fontSize?: number;
   direction?: "ltr" | "rtl";
 };
@@ -23,10 +25,10 @@ const IN_FRAMES = 5;
 const OUT_FRAMES = 3;
 
 /** Top "POV:" card: dark text on a white rounded card, just inside the top safe edge. */
-export const PovCard: React.FC<PovCardProps> = ({ text, frame, width, height, safeArea, fontFamily, from = 0, to, fontSize = POV.fontSize, direction = "ltr" }) => {
+export const PovCard: React.FC<PovCardProps> = ({ text, frame, width, height, safeArea, fontFamily, from = 0, to, fontSize = POV.fontSize, direction = "ltr", held = false }) => {
   if (frame < from || (to !== undefined && frame >= to)) return null;
   const safe = safeRect(safeArea, width, height);
-  const inT = easeOutBack((frame - from + 1) / IN_FRAMES, 1.6);
+  const inT = held ? 1 : easeOutBack((frame - from + 1) / IN_FRAMES, 1.6);
   const outT = to === undefined ? 1 : clamp((to - frame) / OUT_FRAMES, 0, 1);
   const s = Math.max(0, inT) * outT;
   const [lead, ...rest] = text.split(/(?<=^POV:)/);

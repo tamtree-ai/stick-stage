@@ -27,6 +27,8 @@ export const LakeParams = z.strictObject({
   rulerLabel: text.optional(),
   /** 0…1: the degassing pipe grows up from the deep water, with a small steady fountain (section). */
   pipe: z.number().min(0).max(1).default(0),
+  /** Village house size (1 = small, far away). Raise it for a hook, where the frame must read at once. */
+  houses: z.number().min(0.6).max(3).default(1),
   seed: z.string().min(1).max(40).default("nyos"),
 });
 

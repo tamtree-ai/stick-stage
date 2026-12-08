@@ -91,7 +91,7 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
         minY={safeArea.top * H}
         fontFamily={fontFamily}
       />
-      {tl.pov && !faceShot ? <PovCard text={tl.pov.text} frame={frame} from={tl.pov.from} to={tl.pov.to} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} /> : null}
+      {tl.pov && !faceShot ? <PovCard text={tl.pov.text} frame={frame} from={tl.pov.from} to={tl.pov.to} held={tl.pov.held} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} /> : null}
       {tl.card ? <CardText card={tl.card} title={tl.card.lines.join("\n")} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} modern={modern} /> : null}
       {tl.lists.map((l, i) => (
         <ListText key={`list-${i}`} list={l} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} modern={modern} />

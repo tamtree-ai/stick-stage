@@ -292,7 +292,10 @@ export const compileScene = (skitIn: Skit, input: CompileInput): { timeline: Tim
     pov: !topCard
       ? undefined
       : skit.overlay.pov
-        ? { text: topCard, from: 4, to: durationInFrames }
+        ? skit.meta.length === "short"
+          ? // Narrated shorts: the top card is the hook, so it is up, full size, on frame 0 (packaging rule).
+            { text: topCard, from: 0, to: durationInFrames, held: true }
+          : { text: topCard, from: 4, to: durationInFrames }
         : { text: topCard, from: 0, to: spoken[0] ? msToFrame(spoken[0].zeroMs + spoken[0].line!.durationMs, fps) : durationInFrames },
     // A slam belongs to its shot: it ends at the next cut.
     slams: slams
