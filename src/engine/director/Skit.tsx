@@ -55,6 +55,10 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
   const camera = cameraAt(tl, frame);
   const shot = shotAt(tl, frame);
   const slamUp = tl.slams.some((s) => frame >= s.from - 4 && frame < s.to);
+  // A kinetic `headline` is the caption while it is up (series 009 hook): subtitles step aside so no word shows twice.
+  // A narrated short's held top card is the only text while it is up.
+  const povHeld = !!tl.pov?.held && frame >= tl.pov.from && frame < tl.pov.to;
+  const headlineUp = (tl.figures ?? []).some((f) => f.kind === "headline" && f.spans.some((s) => frame >= s.show.frame && (!s.hide || frame < s.hide.frame)));
   // The POV card sits where a face close-up puts the head, so it steps aside on face shots.
   const faceShot = FACE_FRAMINGS.includes(shot.framing);
   // Over the shoulder: the listener leaves the stage and comes back as the foreground shoulder.
@@ -101,7 +105,7 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
       {/* Black under the overlays: title cards and series views are meant to sit on black. */}
       <Blackout tl={tl} frame={frame} />
       <Overlays events={tl.overlays} views={views} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} fontFamily={fontFamily} titleFont={titleFont} picture={{ top: bar, height: H - 2 * bar }} />
-      <Subtitles hidden={slamUp} {...subtitleSpec(tl.directing)} {...(modern ? { look: "modern" as const } : {})} {...tl.captionSpot} pages={tl.pages} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} style={{ fontFamily: captionFont }} narratorStyle={tl.narratorCaption} direction={tl.direction} />
+      <Subtitles hidden={slamUp || headlineUp || povHeld} {...subtitleSpec(tl.directing)} {...(modern ? { look: "modern" as const } : {})} {...tl.captionSpot} pages={tl.pages} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} style={{ fontFamily: captionFont }} narratorStyle={tl.narratorCaption} direction={tl.direction} />
       {tl.slams.map((s, i) => (
         <SlamText key={i} seed={`${tl.title}-${i}`} text={s.text} frame={frame} from={s.from} to={s.to} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} modern={modern} />
       ))}

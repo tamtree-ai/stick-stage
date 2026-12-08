@@ -238,6 +238,11 @@ export const SkitSchema = z
       .strictObject({
         pov: z.string().max(80).optional(),
         /**
+         * Narrated shorts (`meta.length: "short"`): the top card leaves at this time (ms from the start),
+         * when the hook's kinetic titles take over, so only one text is on screen at a time.
+         */
+        povUntilMs: z.number().int().min(300).max(15000).optional(),
+        /**
          * A hook card on frame 0 for muted viewers ("He read the whole universe."). Drawn like the
          * POV card, no "POV:" lead; it leaves when the first spoken line ends. First scene only.
          */
