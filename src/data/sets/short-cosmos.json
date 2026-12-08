@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "short-cosmos",
+  "kit": "abstract",
+  "palette": "science-cosmos",
+  "description": "Magenta-to-indigo ground with a turning ringed planet and twinkling sparkles. No floor: for narrated 9:16 shorts where figures fill the frame (the stage floor covered the bottom half of the Tunguska pilot). Dark, so the cast gets a light rim. For the science aside on space, stars and satellites.",
+  "tags": [
+    "space",
+    "stars",
+    "planets",
+    "satellites",
+    "science",
+    "short",
+    "no-floor"
+  ],
+  "groundY": 1480,
+  "figureHeightPx": 640,
+  "layers": [
+    {
+      "part": "science-wash",
+      "variant": "cosmos"
+    }
+  ],
+  "marks": {
+    "left": 0.25,
+    "center": 0.5,
+    "right": 0.75
+  }
+}

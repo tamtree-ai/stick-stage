@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "short-dawn",
+  "kit": "abstract",
+  "palette": "science-dawn",
+  "description": "Warm amber-to-coral ground with a slowly orbiting sun and planets. No floor: for narrated 9:16 shorts where figures fill the frame (the stage floor covered the bottom half of the Tunguska pilot). For the science aside on time, days, the Earth's spin and the solar system.",
+  "tags": [
+    "time",
+    "earth",
+    "sun",
+    "days",
+    "science",
+    "short",
+    "no-floor"
+  ],
+  "groundY": 1480,
+  "figureHeightPx": 640,
+  "layers": [
+    {
+      "part": "science-wash",
+      "variant": "dawn"
+    }
+  ],
+  "marks": {
+    "left": 0.25,
+    "center": 0.5,
+    "right": 0.75
+  }
+}

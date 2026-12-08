@@ -216,6 +216,8 @@ export type Program = {
   cover?: { scene: number; frame: number; title: string; badge?: string };
   /** `explainer`: long-form rules apply in QA (`qa/variety.ts`). */
   format?: "explainer";
+  /** `meta.length: "short"`: the 30–50 s band, enforced as an error (`qa/story.ts`). */
+  length?: "short";
   /** YouTube chapters (explainers): a title per scene start, the first at frame 0. */
   chapters?: { title: string; frame: number }[];
   /** Sets composed from described places (`place`), by id. The renderer looks here before the catalog. */

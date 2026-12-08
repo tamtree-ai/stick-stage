@@ -30,6 +30,9 @@ const oneThingOf = (tl: Timeline) => tl.directing?.oneThingFrames ?? 8;
 
 /** Above this share of the spoken time, voice-over turns the skit into a slideshow. */
 export const NARRATOR_MAX_SHARE = 0.6;
+/** `meta.length: "short"` band. Over the top is an error (results of the 2026-12-07 Tunguska pilot). */
+export const SHORT_MIN_S = 30;
+export const SHORT_MAX_S = 50;
 
 const CONTACT_POSES = ["high-five"];
 
@@ -184,10 +187,13 @@ export const programChecks = (p: Program): Finding[] => {
   const narrated = time(spoken.filter((b) => b.narrator));
   // A skit with a narrator is an explainer: it may run longer.
   const styled = tl.directing?.length;
-  const long = p.format === "explainer";
-  const [lo, hi, kind] = long ? [styled?.[0] ?? 300, styled?.[1] ?? 900, "long-form explainers"] : narrated > 0 ? [30, 60, "explainers"] : [styled?.[0] ?? 15, styled?.[1] ?? 30, "two-person skits"];
+  const short = p.length === "short";
+  const long = p.format === "explainer" && !short;
+  const [lo, hi, kind] = short ? [SHORT_MIN_S, SHORT_MAX_S, "narrated shorts"] : long ? [styled?.[0] ?? 300, styled?.[1] ?? 900, "long-form explainers"] : narrated > 0 ? [30, 60, "explainers"] : [styled?.[0] ?? 15, styled?.[1] ?? 30, "two-person skits"];
   const len = p.durationInFrames / p.fps;
-  if (len < lo || len > hi) out.push({ check: "length", level: "info", message: `${len.toFixed(1)} s long (${kind} target ${lo}–${hi} s)` });
+  if (short && len > hi)
+    out.push({ check: "length", level: "error", message: `${len.toFixed(1)} s long: a narrated short must end by ${hi} s (cut lines, with the owner's OK, or tighten the voice)` });
+  else if (len < lo || len > hi) out.push({ check: "length", level: "info", message: `${len.toFixed(1)} s long (${kind} target ${lo}–${hi} s)` });
   const share = narrated / (time(spoken) || 1);
   if (!long && share > NARRATOR_MAX_SHARE)
     out.push({ check: "narrator-dominant", level: "warning", message: `${Math.round(share * 100)}% of the spoken time is voice-over (max ${NARRATOR_MAX_SHARE * 100}%); give the characters more of it or it plays like a slideshow` });

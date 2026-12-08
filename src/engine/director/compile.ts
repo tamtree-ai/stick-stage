@@ -211,6 +211,7 @@ export const compileSkit = (input: CompileInput): CompileResult => {
     durationInFrames,
     scenes: programScenes,
     ...(doc.format === "explainer" ? { format: "explainer" as const } : {}),
+    ...(doc.meta.length === "short" ? { length: "short" as const } : {}),
     ...(chapters.length ? { chapters } : {}),
     ...(whoosh ? { whooshVolume: sfxVolume(whoosh, 0.75) } : {}),
     ...(score ? { score } : {}),

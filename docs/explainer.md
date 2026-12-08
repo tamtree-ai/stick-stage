@@ -21,6 +21,16 @@ theme drifts slowly and keeps its shapes to the frame's edges, faded behind the 
 figures sit. Pick the theme that fits the chapter and alternate across a long video. No furniture:
 the frame is for figures.
 
+**Narrated 9:16 shorts** use `short-dawn`, `short-tide`, `short-cosmos` and `short-lab`: the same
+themes, upright, with **no floor**. The `science-*` sets are stages for a cast and draw a tiled floor
+across the bottom of the frame; in a narrated short with no cast that floor took up the bottom half
+of every shot (series 008, Tunguska). Use a `science-*` set only for a scene where a character
+stands on stage.
+
+Set `meta.length: "short"` on a narrated short. QA then holds it to 30–50 s, and **over 50 s is an
+error**, so `pnpm check` fails. It is not an info line: the Tunguska pilot shipped at 84 s past its
+plan's 70 s cap and lost its viewers before the payoff.
+
 The blueprint grounds (`explainer-grid`, `explainer-drafting`, `explainer-drafting-indigo`, and
 `blueprint-1` for shorts) are **retired**: they still draw, so old videos re-render unchanged, but
 `GET /sets` hides them and the compiler warns (`set-retired`) a skit that picks one.

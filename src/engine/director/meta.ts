@@ -9,6 +9,12 @@ export const MetaSchema = z
     fps: z.number().int().min(12).max(60).default(30),
     /** `9:16` short or `16:9` widescreen. Omitted with no size: a short. Size must match. */
     aspect: z.enum(ASPECTS).optional(),
+    /**
+     * `short`: a narrated short for the feed. QA holds it to 30–50 s and running over 50 s is an
+     * **error**, not info: the 2026-12-07 pilot shipped at 84 s, past its plan's cap, and lost its
+     * viewers before the payoff.
+     */
+    length: z.enum(["short"]).optional(),
     /** Pixel size. Omit both and set `aspect`, or set both to 1080×1920 or 1920×1080. */
     width: z.number().int().min(360).optional(),
     height: z.number().int().min(360).optional(),
