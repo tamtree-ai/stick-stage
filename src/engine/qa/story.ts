@@ -195,7 +195,7 @@ export const programChecks = (p: Program): Finding[] => {
     out.push({ check: "length", level: "error", message: `${len.toFixed(1)} s long: a narrated short must end by ${hi} s (cut lines, with the owner's OK, or tighten the voice)` });
   else if (len < lo || len > hi) out.push({ check: "length", level: "info", message: `${len.toFixed(1)} s long (${kind} target ${lo}–${hi} s)` });
   const share = narrated / (time(spoken) || 1);
-  if (!long && share > NARRATOR_MAX_SHARE)
+  if (p.format !== "explainer" && share > NARRATOR_MAX_SHARE)
     out.push({ check: "narrator-dominant", level: "warning", message: `${Math.round(share * 100)}% of the spoken time is voice-over (max ${NARRATOR_MAX_SHARE * 100}%); give the characters more of it or it plays like a slideshow` });
   if (p.cover && contrastRatio(SLAM.fill, SLAM.outline) < 4.5)
     out.push({ check: "cover-contrast", level: "error", message: "the cover title does not clear the contrast floor" });
