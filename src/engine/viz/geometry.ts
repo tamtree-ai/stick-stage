@@ -72,6 +72,17 @@ export const localAnchors = (
     const oy = fr.y0 + ((clamp(0, yr[0], yr[1]) - yr[0]) / (yr[1] - yr[0])) * (fr.y1 - fr.y0);
     out.origin = { x: ox, y: oy };
   }
+  if (f.kind === "lake") {
+    // Camera targets for `focus` (series 009): the crater lake, the village and the rim (valley); magma and surface (section).
+    if (p.view === "section") {
+      out.magma = { x: w * 0.5, y: h * 0.9 };
+      out.surface = { x: w * 0.5, y: h * 0.22 };
+    } else {
+      out.lake = { x: w * 0.25, y: h * 0.34 };
+      out.village = { x: w * 0.72, y: h * 0.66 };
+      out.rim = { x: w * 0.44, y: h * 0.3 };
+    }
+  }
   if (f.kind === "equation" && f.typeset) {
     const fit = equationFit(f.typeset, w, h);
     for (const part of f.typeset.parts) {

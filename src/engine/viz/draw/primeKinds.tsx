@@ -13,7 +13,8 @@ import { City, Fishing } from "./sea";
 import { PrimesFig } from "./sieve";
 import type { AirburstP, TaigaP } from "../paramsTunguska";
 import { Airburst, Taiga } from "./tunguska";
-import type { LakeP } from "../paramsNyos";
+import type { HeadlineP, LakeP } from "../paramsNyos";
+import { Headline } from "./headline";
 import { Lake } from "./nyos";
 
 export const PrimeKind: React.FC<{ kind: string; props: Omit<DrawProps<unknown>, "p">; params: unknown; fs: number }> = ({ kind, props, params, fs }) => {
@@ -53,6 +54,8 @@ export const PrimeKind: React.FC<{ kind: string; props: Omit<DrawProps<unknown>,
       return <Airburst {...as<AirburstP>()} fs={fs} />;
     case "lake":
       return <Lake {...as<LakeP>()} fs={fs} />;
+    case "headline":
+      return <Headline {...as<HeadlineP>()} />;
     default:
       return null;
   }

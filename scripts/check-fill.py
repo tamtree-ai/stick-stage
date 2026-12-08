@@ -16,7 +16,7 @@ if not SKIT:
     sys.exit("usage: pnpm check:fill <skitId> [--min=0.15]")
 TL = os.path.normpath(os.path.join(HERE, f"../public/skits/{SKIT}/generated/timeline.json"))
 MIN_AREA = next((float(a.split("=")[1]) for a in sys.argv[1:] if a.startswith("--min=")), 0.15)
-TEXT_KINDS = {"label"}
+TEXT_KINDS = {"label", "headline"}
 CAPTION_TOP = 0.86
 
 

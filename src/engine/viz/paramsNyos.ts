@@ -41,3 +41,25 @@ export const LakeParams = z.strictObject({
 });
 
 export type LakeP = z.infer<typeof LakeParams>;
+
+/**
+ * `headline`: huge kinetic title text that flies in from off screen (series 009 hook). Tween `fly`
+ * 0 → 1 to bring it in (a small overshoot), `out` 0 → 1 to send it off the opposite side.
+ */
+export const HeadlineParams = z.strictObject({
+  text: text,
+  /** Where it comes in from. It leaves through the opposite side. */
+  from: z.enum(["left", "right", "top", "bottom"]).default("left"),
+  /** 0…1: 0 is off screen, 1 is in place. */
+  fly: z.number().min(0).max(1.2).default(1),
+  /** 0…1: flies out through the opposite side. */
+  out: z.number().min(0).max(1).default(0),
+  /** Text height as a fraction of the box height. */
+  size: z.number().min(0.2).max(1).default(0.8),
+  color: z.string().regex(/^#[0-9a-fA-F]{3,8}$/).default("#ffffff"),
+  /** A solid bar behind the word (kinetic-type look); omit for none. */
+  bar: z.string().regex(/^#[0-9a-fA-F]{3,8}$/).optional(),
+  /** Degrees of tilt. */
+  tilt: z.number().min(-15).max(15).default(0),
+});
+export type HeadlineP = z.infer<typeof HeadlineParams>;
