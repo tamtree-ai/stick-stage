@@ -216,6 +216,7 @@ import { CryostatParams, DocParams, EnvelopesParams, MailParams } from "./params
 import { CalendarParams, CityParams, DoorsParams, FactorParams, FishingParams, LatticeParams, ModClockParams, PadlockParams, PrimesParams, SudokuParams } from "./paramsPrimes";
 import { AirburstParams, TaigaParams } from "./paramsTunguska";
 import { HeadlineParams, LakeParams } from "./paramsNyos";
+import { PlayaParams } from "./paramsStones";
 import { BurstParams, EquationParams, FinePrintParams, GalaxyParams, HistogramParams, ImageParams, MoleculeParams, NumberLineParams, ProgressParams } from "./paramsMore";
 
 export const FIGURE_PARAMS = {
@@ -274,6 +275,7 @@ export const FIGURE_PARAMS = {
   airburst: AirburstParams,
   lake: LakeParams,
   headline: HeadlineParams,
+  playa: PlayaParams,
 } as const;
 export type FigureKind = keyof typeof FIGURE_PARAMS;
 export const FIGURE_KINDS = Object.keys(FIGURE_PARAMS) as FigureKind[];

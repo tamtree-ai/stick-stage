@@ -496,6 +496,28 @@
       "source": "https://commons.wikimedia.org/wiki/File:Peter_Shor_2017_Dirac_Medal_Award_Ceremony.png",
       "fetched": "2026-12-06",
       "description": "Peter Shor speaking at the 2017 Dirac Medal ceremony, ICTP, in front of a blackboard. A partial ICTP logo sits at the lower left; frame on the face."
+    },
+    {
+      "id": "racetrack-stone-track",
+      "file": "images/racetrack-stone-track.jpg",
+      "width": 1052,
+      "height": 1600,
+      "credit": "Romain Guy (CC0)",
+      "licence": "cc0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sailing_Stones_(3992378748).jpg",
+      "fetched": "2026-12-09",
+      "description": "A sailing stone and its long track on Racetrack Playa, Death Valley, with the mountains behind. A photograph."
+    },
+    {
+      "id": "racetrack-gps-rock",
+      "file": "images/racetrack-gps-rock.jpg",
+      "width": 683,
+      "height": 1020,
+      "credit": "Norris R, Norris J, Lorenz R, Ray J, Jackson B (2014), PLOS ONE, CC BY 4.0",
+      "licence": "cc-by-4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sliding-Rocks-on-Racetrack-Playa-Death-Valley-National-Park-First-Observation-of-Rocks-in-Motion-pone.0105948.g004.jpg",
+      "fetched": "2026-12-09",
+      "description": "A GPS-instrumented rock and its fresh trail on Racetrack Playa, winter 2013-14 (Norris et al. 2014, Fig. 4). A photograph."
     }
   ]
 }

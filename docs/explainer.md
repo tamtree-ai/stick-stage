@@ -27,6 +27,17 @@ across the bottom of the frame; in a narrated short with no cast that floor took
 of every shot (series 008, Tunguska). Use a `science-*` set only for a scene where a character
 stands on stage.
 
+**A character in a narrated short** (series 010): `short-playa` is floorless like the others, with `groundY` at
+0.645 of the frame and 600 px figures, so a cast member stands on a figure-drawn ground (`playa`) above the
+captions (`overlay.captions.y` ≈ 0.73). He acts under the narrator with `expression`/`pose`/`look` actions and has no
+lines. Expressions marked `closeup` (shocked, confused, laughing, deadpan …) cut to his face and hide the picture; use
+happy, worried, skeptical or thinking while the picture carries the beat.
+
+The frame-0 card of a narrated short (`overlay.pov`, held from frame 0) is drawn at headline size (`POV.heldFontSize`,
+96 px, two lines), not the 52 px corner label of a skit: on the Nyos short it read as a small box in a corner.
+`pnpm check:fill` fails when two `headline` titles share the screen at any moment, including one flying out while the
+next flies in.
+
 Set `meta.length: "short"` on a narrated short. QA then holds it to 30–50 s, and **over 50 s is an
 error**, so `pnpm check` fails. It is not an info line: the Tunguska pilot shipped at 84 s past its
 plan's 70 s cap and lost its viewers before the payoff.

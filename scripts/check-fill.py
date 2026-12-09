@@ -61,7 +61,8 @@ def inter(a, b):
 
 def collisions(t, step=3):
     """Owner 2026-12-06: "everything is cropping each other". Pairs on screen together whose boxes
-    overlap: picture on picture (> 12% of the smaller), text on text (any), and anything reaching
+    overlap: picture on picture (> 12% of the smaller), text on text (any), two `headline` titles on
+    screen at the same time (anywhere), and anything reaching
     into the subtitle band (below CAPTION_TOP of the frame). Text over a picture is allowed only for
     the picture's own caption, so it's listed as a warning to eyeball."""
     found = set()
@@ -88,6 +89,14 @@ def collisions(t, step=3):
                         found.add((sc["id"], "text/text", a["id"], b["id"]))
                     elif not ta and not tb and "image" not in (a["kind"], b["kind"]) and ov / small > 0.12:  # bleed photos fade into the scene by design
                         found.add((sc["id"], "pic/pic", a["id"], b["id"]))
+        # Owner 2026-12-09 (Nyos day 0): two kinetic titles never share the screen, not even while one flies
+        # out and the next flies in ("N", ")PEOPLE" fragments). Any overlap of their on-screen spans counts.
+        heads = [(f["id"], sp["show"]["frame"], (sp["hide"]["frame"] + sp["hide"].get("durationFrames", 0)) if sp.get("hide") else n)
+                 for f in figs if f["kind"] == "headline" for sp in f["spans"]]
+        for i, (ia, a0, a1) in enumerate(heads):
+            for ib, b0, b1 in heads[i + 1:]:
+                if ia != ib and a0 < b1 and b0 < a1:
+                    found.add((sc["id"], "title/title", ia, ib))
     for c in sorted(found):
         print(f"{c[0]:12} {c[1]:9} {c[2]} {c[3]}")
     print(f"collisions: {len(found)}")

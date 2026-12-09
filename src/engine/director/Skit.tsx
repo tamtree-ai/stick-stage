@@ -1,5 +1,5 @@
 import React from "react";
-import { subtitleSpec } from "../text/layout";
+import { POV, subtitleSpec } from "../text/layout";
 import { AbsoluteFill, Html5Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import type { Library } from "../rig/actorState";
 import type { SetDef } from "../set/schema";
@@ -95,7 +95,7 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
         minY={safeArea.top * H}
         fontFamily={fontFamily}
       />
-      {tl.pov && !faceShot ? <PovCard text={tl.pov.text} frame={frame} from={tl.pov.from} to={tl.pov.to} held={tl.pov.held} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} /> : null}
+      {tl.pov && !faceShot ? <PovCard text={tl.pov.text} frame={frame} from={tl.pov.from} to={tl.pov.to} held={tl.pov.held} {...(tl.pov.held ? { fontSize: POV.heldFontSize } : {})} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} /> : null}
       {tl.card ? <CardText card={tl.card} title={tl.card.lines.join("\n")} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} modern={modern} /> : null}
       {tl.lists.map((l, i) => (
         <ListText key={`list-${i}`} list={l} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} modern={modern} />

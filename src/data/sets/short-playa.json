@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "short-playa",
+  "kit": "abstract",
+  "palette": "science-dawn",
+  "description": "Floorless 9:16 ground for a narrated short with one character standing in a figure-drawn landscape (series 010: Otto on the `playa` figure). groundY sits at 0.645 of the frame so the cast's feet land on the figure's ground plane, with the captions below them.",
+  "tags": [
+    "desert",
+    "short",
+    "no-floor",
+    "cast"
+  ],
+  "groundY": 1238,
+  "figureHeightPx": 600,
+  "layers": [
+    {
+      "part": "science-wash",
+      "variant": "dawn"
+    }
+  ],
+  "marks": {
+    "left": 0.3,
+    "center": 0.5,
+    "right": 0.72
+  }
+}

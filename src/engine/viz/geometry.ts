@@ -5,6 +5,8 @@
 import { clamp } from "../lib/math";
 import type { FigureTrack, PxRect } from "./track";
 import type { Typeset } from "./typeset";
+import { PlayaParams } from "./paramsStones";
+import { playaAnchors } from "./playaGeom";
 
 /** Figure px per px of the 1080 reference: the frame's short side, so 16:9 text isn't 1.8× too big. */
 export const figureUnit = (width: number, height: number) => Math.min(width, height) / 1080;
@@ -82,6 +84,11 @@ export const localAnchors = (
       out.village = { x: w * 0.72, y: h * 0.66 };
       out.rim = { x: w * 0.44, y: h * 0.3 };
     }
+  }
+  if (f.kind === "playa") {
+    // Camera targets for `focus` (series 010): the hero rock, the middle of its trail, the whole bed, the sky.
+    const pp = PlayaParams.safeParse(p);
+    if (pp.success) Object.assign(out, playaAnchors(pp.data, w, h));
   }
   if (f.kind === "equation" && f.typeset) {
     const fit = equationFit(f.typeset, w, h);
