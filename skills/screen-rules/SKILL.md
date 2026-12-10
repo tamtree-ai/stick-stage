@@ -44,11 +44,15 @@ Full case notes: `../planning/content/thin-lines-theory/series/007-prime-locks/l
 - A figure with several notes shows **one at a time** (centred, dots for the earlier ones), never
   all side by side.
 - Watch for figures' own inner labels hitting neighbours: the checker can't see them.
+- Kinetic titles (`headline`) must land fully inside the frame: `check:fill` doesn't test the frame
+  edge, so read every title on the strip (TLT stones, 2026-12-10: "ICE PUSHES ROCK" was clipped).
 
 ## 4. Subtitles
 
 - A plain reading face: Inter (`MODERN_FONTS.text`), weight 600. Display faces (Fraunces,
   Bricolage, Kalam) are for titles only.
+- Readable on every ground: on pale sets (ice, snow, bright sky) white text needs a dark outline or
+  plate. Check the strip at every set change, not only the opening.
 - On 16:9 they sit at about 0.905 of the frame height, and pictures end above 0.86. Don't let a
   9:16 safe-area margin push them up on a 16:9 video.
 
@@ -58,6 +62,9 @@ Full case notes: `../planning/content/thin-lines-theory/series/007-prime-locks/l
   with its headline being highlighted, a stack of papers popping in), then the hook's hero action
   lands on its key word (the padlock slams in on "picked").
 - Never open by fading in from an empty ground.
+- Never open on a still, even under a card that's held for reading: the picture under the card keeps
+  moving, and the hero action (the impossible thing) is already happening at frame 0. A held card
+  over a still scene loses viewers at 0:01 (TLT stones, Facebook retention, 2026-12-11).
 
 ## 6. Colour
 
