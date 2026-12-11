@@ -242,6 +242,10 @@ export const SkitSchema = z
          * when the hook's kinetic titles take over, so only one text is on screen at a time.
          */
         povUntilMs: z.number().int().min(300).max(15000).optional(),
+        /** `poster`: the top card in Big Shoulders Display Black (a heavy condensed sans) instead of the lettering's title face. */
+        povFace: z.enum(["title", "poster"]).optional(),
+        /** 9:16 only: `top` draws image credits just inside the top safe edge instead of the bottom, where narrated shorts' captions sit. */
+        creditAt: z.enum(["bottom", "top"]).optional(),
         /**
          * A hook card on frame 0 for muted viewers ("He read the whole universe."). Drawn like the
          * POV card, no "POV:" lead; it leaves when the first spoken line ends. First scene only.

@@ -59,10 +59,30 @@ def inter(a, b):
     return max(0, w) * max(0, h)
 
 
+# Conservative cap widths (em) of the faces a `headline` can use. The drawer fits a title with smaller ones
+# (0.68 for the title face, 0.52 for the poster face), so a long title can still run past the frame edge
+# (TLT stones, 2026-12-10: "ICE PUSHES ROCK" was clipped). This estimate errs on the wide side.
+REAL_CAP = {"title": 0.78, "poster": 0.56}
+FIT_CAP = {"title": 0.68, "poster": 0.52}
+
+
+def title_bleeds(f, frame_w):
+    """True if a landed `headline` title would reach past the left or right edge of the frame."""
+    p, r = f.get("base", {}), f["rect"]
+    text, face = p.get("text", ""), p.get("face", "title")
+    if not text:
+        return False
+    size = min(r["h"] * p.get("size", 0.8), r["w"] * 0.94 / (max(1, len(text)) * FIT_CAP.get(face, 0.68)))
+    half = size * REAL_CAP.get(face, 0.78) * len(text) / 2
+    cx = r["x"] + r["w"] / 2
+    return cx - half < 0 or cx + half > frame_w
+
+
 def collisions(t, step=3):
     """Owner 2026-12-06: "everything is cropping each other". Pairs on screen together whose boxes
     overlap: picture on picture (> 12% of the smaller), text on text (any), two `headline` titles on
-    screen at the same time (anywhere), and anything reaching
+    screen at the same time (anywhere), a `headline` title whose text would run past the frame edge
+    (`text-edge`), and anything reaching
     into the subtitle band (below CAPTION_TOP of the frame). Text over a picture is allowed only for
     the picture's own caption, so it's listed as a warning to eyeball."""
     found = set()
@@ -78,6 +98,8 @@ def collisions(t, step=3):
                     found.add((sc["id"], "caption", f["id"], ""))
                 if f["kind"] != "image" and (r["x"] < -1 or r["y"] < -1 or r["x"] + r["w"] > Wd + 1 or r["y"] + r["h"] > H + 1):  # bleed photos run off the frame by design
                     found.add((sc["id"], "off-frame", f["id"], ""))
+                if f["kind"] == "headline" and title_bleeds(f, Wd):
+                    found.add((sc["id"], "text-edge", f["id"], f["base"].get("text", "")))
             for i, a in enumerate(on):
                 for b in on[i + 1:]:
                     ov = inter(a["rect"], b["rect"])

@@ -6,7 +6,7 @@ import { safeRect, type SafeArea } from "./safeArea";
  * bottom margin under the captions (the captions own the safe area's bottom band). Vertical: at
  * the bottom of the safe area, above the platform UI.
  */
-export const CreditLine: React.FC<{ text: string; width: number; height: number; safeArea: SafeArea; fontFamily: string; /** Look 2.0: a small mono line, bottom right, upper case. */ modern?: boolean }> = ({ text, width, height, safeArea, fontFamily, modern }) => {
+export const CreditLine: React.FC<{ text: string; /** Vertical: just inside the top safe edge (`overlay.creditAt: "top"`). */ top?: boolean; width: number; height: number; safeArea: SafeArea; fontFamily: string; /** Look 2.0: a small mono line, bottom right, upper case. */ modern?: boolean }> = ({ text, top, width, height, safeArea, fontFamily, modern }) => {
   const safe = safeRect(safeArea, width, height);
   const wide = width > height;
   const size = Math.round(Math.min(width, height) * (wide ? 0.0155 : 0.022));
@@ -21,7 +21,7 @@ export const CreditLine: React.FC<{ text: string; width: number; height: number;
       style={{
         position: "absolute",
         ...(wide ? { left: safe.x, right: width - (safe.x + safe.w), textAlign: "center" } : { left: safe.x, maxWidth: safe.w }),
-        bottom: wide ? Math.round(height * 0.022) : height - (safe.y + safe.h) + size * 0.2,
+        ...(top && !wide ? { top: safe.y + size * 0.2 } : { bottom: wide ? Math.round(height * 0.022) : height - (safe.y + safe.h) + size * 0.2 }),
         fontFamily,
         fontSize: size,
         fontWeight: wide ? 500 : 600,

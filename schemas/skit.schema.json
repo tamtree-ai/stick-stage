@@ -29,6 +29,12 @@
             "16:9"
           ]
         },
+        "length": {
+          "type": "string",
+          "enum": [
+            "short"
+          ]
+        },
         "width": {
           "type": "integer",
           "minimum": 360,
@@ -520,6 +526,25 @@
         "pov": {
           "type": "string",
           "maxLength": 80
+        },
+        "povUntilMs": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 15000
+        },
+        "povFace": {
+          "type": "string",
+          "enum": [
+            "title",
+            "poster"
+          ]
+        },
+        "creditAt": {
+          "type": "string",
+          "enum": [
+            "bottom",
+            "top"
+          ]
         },
         "hook": {
           "type": "string",
@@ -3023,7 +3048,13 @@
               "doc",
               "mail",
               "cryostat",
-              "envelopes"
+              "envelopes",
+              "taiga",
+              "airburst",
+              "lake",
+              "headline",
+              "playa",
+              "glacier"
             ]
           },
           "at": {
@@ -6400,7 +6431,13 @@
                     "doc",
                     "mail",
                     "cryostat",
-                    "envelopes"
+                    "envelopes",
+                    "taiga",
+                    "airburst",
+                    "lake",
+                    "headline",
+                    "playa",
+                    "glacier"
                   ]
                 },
                 "at": {

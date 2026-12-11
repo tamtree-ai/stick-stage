@@ -61,5 +61,7 @@ export const HeadlineParams = z.strictObject({
   bar: z.string().regex(/^#[0-9a-fA-F]{3,8}$/).optional(),
   /** Degrees of tilt. */
   tilt: z.number().min(-15).max(15).default(0),
+  /** `poster`: Big Shoulders Display Black, a heavy condensed sans (opt-in); `title`: the lettering's title face. */
+  face: z.enum(["title", "poster"]).default("title"),
 });
 export type HeadlineP = z.infer<typeof HeadlineParams>;

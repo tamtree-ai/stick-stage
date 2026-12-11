@@ -151,7 +151,13 @@
               "doc",
               "mail",
               "cryostat",
-              "envelopes"
+              "envelopes",
+              "taiga",
+              "airburst",
+              "lake",
+              "headline",
+              "playa",
+              "glacier"
             ]
           },
           "at": {
@@ -889,7 +895,13 @@
                     "doc",
                     "mail",
                     "cryostat",
-                    "envelopes"
+                    "envelopes",
+                    "taiga",
+                    "airburst",
+                    "lake",
+                    "headline",
+                    "playa",
+                    "glacier"
                   ]
                 },
                 "at": {

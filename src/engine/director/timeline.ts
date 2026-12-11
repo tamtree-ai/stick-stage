@@ -146,7 +146,7 @@ export type Timeline = {
   audio: AudioClip[];
   sfx: SfxEvent[];
   /** `held`: on screen at full size from `from` (no pop-in): narrated shorts, so frame 0 carries the card. */
-  pov?: { text: string; from: number; to: number; held?: boolean };
+  pov?: { text: string; from: number; to: number; held?: boolean; face?: "title" | "poster" };
   slams: SlamEvent[];
   lists: ListEvent[];
   card?: CardEvent;
@@ -158,6 +158,8 @@ export type Timeline = {
   figures?: FigureTrack[];
   /** Image credits burned in while a NASA / ESA image is up. */
   credits?: CreditEvent[];
+  /** Where the credit line sits on a vertical frame (default bottom of the safe area). */
+  creditAt?: "bottom" | "top";
   /** The skit's subtitle spot (`overlay.captions`), over the directing style's. */
   captionSpot?: { y?: number; fontSize?: number; look?: "bold" | "plain" };
   /** Picture aspect inside black bars (`overlay.letterbox`). */

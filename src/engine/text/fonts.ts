@@ -53,6 +53,14 @@ export const MODERN_FONTS = {
   text: { family: "StickStage Reading", file: "fonts/Inter-Variable.ttf", weight: "100 900" },
 } as const;
 
+/**
+ * Opt-in poster face for kinetic titles and the held frame-0 card (TLT narrated shorts, 2026-12-11: the owner
+ * asked for a more solid title face than Fraunces). Big Shoulders Display (OFL), a heavy condensed sans, at 900.
+ * Only used where a skit asks for it (`headline` `face: "poster"`, `overlay.povFace: "poster"`); no default changes.
+ */
+export const POSTER_FONT = { family: "StickStage Poster", file: "fonts/BigShouldersDisplay-Variable.ttf", weight: "100 900" } as const;
+export const posterFont = (base: string): string => `"${POSTER_FONT.family}", ${base}`;
+
 /** A text voice under `lettering: "modern"`. */
 export type TypeRole = "title" | "display" | "digits" | "hand" | "text";
 

@@ -518,6 +518,17 @@
       "source": "https://commons.wikimedia.org/wiki/File:Sliding-Rocks-on-Racetrack-Playa-Death-Valley-National-Park-First-Observation-of-Rocks-in-Motion-pone.0105948.g004.jpg",
       "fetched": "2026-12-09",
       "description": "A GPS-instrumented rock and its fresh trail on Racetrack Playa, winter 2013-14 (Norris et al. 2014, Fig. 4). A photograph."
+    },
+    {
+      "id": "blood-falls",
+      "file": "images/blood-falls.jpg",
+      "width": 1200,
+      "height": 1126,
+      "credit": "Peter Rejcek, National Science Foundation (public domain)",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Blood_Falls_by_Peter_Rejcek.jpg",
+      "fetched": "2026-12-11",
+      "description": "Blood Falls: red, iron-rich brine seeping from the end of Taylor Glacier onto frozen Lake Bonney, Antarctica. A photograph (cropped around the falls)."
     }
   ]
 }
