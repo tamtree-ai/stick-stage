@@ -529,6 +529,17 @@
       "source": "https://commons.wikimedia.org/wiki/File:Blood_Falls_by_Peter_Rejcek.jpg",
       "fetched": "2026-12-11",
       "description": "Blood Falls: red, iron-rich brine seeping from the end of Taylor Glacier onto frozen Lake Bonney, Antarctica. A photograph (cropped around the falls)."
+    },
+    {
+      "id": "giants-causeway",
+      "file": "images/giants-causeway.jpg",
+      "width": 1038,
+      "height": 1075,
+      "credit": "Man vyi, Wikimedia Commons (public domain)",
+      "licence": "public-domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Giant%27s_Causeway_2006_08.jpg",
+      "fetched": "2026-12-12",
+      "description": "The Giant's Causeway: hexagonal basalt column tops stepping down into the sea, County Antrim. A photograph (2006)."
     }
   ]
 }

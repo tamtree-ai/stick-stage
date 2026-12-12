@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "short-causeway",
+  "kit": "abstract",
+  "palette": "science-tide",
+  "description": "Floorless 9:16 ground for a narrated short with one character standing on the `causeway` figure (series 012: Otto on the Giant's Causeway columns). groundY sits at 0.70 of the frame, on the near column tops, so the captions fall on dark basalt below.",
+  "tags": [
+    "coast",
+    "basalt",
+    "short",
+    "no-floor",
+    "cast"
+  ],
+  "groundY": 1344,
+  "figureHeightPx": 640,
+  "layers": [
+    {
+      "part": "science-wash",
+      "variant": "tide"
+    }
+  ],
+  "marks": {
+    "left": 0.27,
+    "center": 0.5,
+    "right": 0.72
+  }
+}

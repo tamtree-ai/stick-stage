@@ -20,6 +20,8 @@ import type { PlayaP } from "../paramsStones";
 import { Playa } from "./stones";
 import type { GlacierP } from "../paramsGlacier";
 import { Glacier } from "./glacier";
+import type { CausewayP } from "../paramsCauseway";
+import { Causeway } from "./causeway";
 
 export const PrimeKind: React.FC<{ kind: string; props: Omit<DrawProps<unknown>, "p">; params: unknown; fs: number }> = ({ kind, props, params, fs }) => {
   const as = <P,>(): DrawProps<P> => ({ ...props, p: params as P });
@@ -64,6 +66,8 @@ export const PrimeKind: React.FC<{ kind: string; props: Omit<DrawProps<unknown>,
       return <Playa {...as<PlayaP>()} />;
     case "glacier":
       return <Glacier {...as<GlacierP>()} />;
+    case "causeway":
+      return <Causeway {...as<CausewayP>()} />;
     default:
       return null;
   }
