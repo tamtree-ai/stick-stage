@@ -1,8 +1,10 @@
 # StickStage
 
 **StickStage is an open-source stick figure video generator: write a premise, get a captioned,
-lip-synced 9:16 comedy short** for YouTube Shorts, TikTok or Reels. No account and no API key:
-voices, lip sync and rendering all run offline on your own computer, built on Remotion.
+lip-synced 9:16 short** (comedy skits and science explainers) for YouTube Shorts, TikTok or Reels.
+By default, voices come from Kokoro on your own computer, with no account and no API key; switch
+to Gemini TTS when a video needs more expressive voices. Lip sync and rendering always run
+locally, built on Remotion.
 
 [![CI](https://github.com/tamtree-ai/stick-stage/actions/workflows/ci.yml/badge.svg)](https://github.com/tamtree-ai/stick-stage/actions/workflows/ci.yml)
 [![quickstart](https://github.com/tamtree-ai/stick-stage/actions/workflows/quickstart.yml/badge.svg)](https://github.com/tamtree-ai/stick-stage/actions/workflows/quickstart.yml)
@@ -11,18 +13,18 @@ voices, lip sync and rendering all run offline on your own computer, built on Re
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/tamtree-ai/stick-stage)
 
 <p align="center">
-  <img src="docs/media/hero.gif" alt="Two stick figures argue about a group chat, ending on the punchline: your mom sent the thumbs up" width="300">
+  <img src="docs/media/fermi-paradox.gif" alt="Two characters under a starry sky. Gus says aliens must be everywhere; Vera explains we've listened since 1960 without one clear signal, and FERMI PARADOX slams onto the screen" width="300">
 </p>
 
-<p align="center"><i>One of the bundled skits, rendered by <code>pnpm render group-chat</code>.
-<a href="docs/media/group-chat.mp4">Watch it with sound</a>.</i></p>
+<p align="center"><i>A science short on the Fermi paradox, rendered by <code>pnpm render fermi-paradox</code>.
+<a href="docs/media/fermi-paradox.mp4">Watch it with sound</a>.</i></p>
 
 You write the premise and the lines. StickStage handles the rest: timing, listener reactions, shots
 and cuts (two-shots, punch-ins, emotion close-ups), subtitles, sound effects, and frame-by-frame
 rendering with [Remotion](https://www.remotion.dev). Characters are original, and the sets are
 drawn entirely in code.
 
-- **Runs locally.** Voices come from [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) on your CPU. Rendering never touches the network.
+- **Runs locally.** Voices come from [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) on your CPU by default. Need more expression? [Gemini TTS](https://ai.google.dev/gemini-api/docs/speech-generation) (through OpenRouter) takes an acting note for each line, like "say this excitedly". Rendering never touches the network.
 - **Everything is data.** A skit is one JSON file. Characters, sets, props and poses are JSON too, so adding one is a data change, not a rewrite.
 - **Three looks.** Stick figures, toon characters, and a shape cast for narrated stories.
 - **Works with Claude Code.** Five bundled [skills](skills/) turn "make a video about X" into a finished file.
@@ -62,7 +64,16 @@ pnpm try my-cat-ignores-me       # voices it with Kokoro on this computer and re
 
 Voices come from [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0), run in-process
 on the CPU. Its weights download once (~90 MB) to `~/.cache/stickstage/kokoro`. They are flatter
-than cloud voices on sarcasm; Tamtree's cloud TTS is the quality path.
+than cloud voices on sarcasm, so when a line needs more feeling, switch to Gemini TTS:
+
+```sh
+export OPENROUTER_API_KEY=...    # from your shell, never committed
+pnpm voice:openrouter my-cat-ignores-me --voices=voices.json
+```
+
+`voices.json` maps each character to a Gemini voice: `{ "model": "...", "gus": { "voice": "..." } }`.
+It's the same request the production Tamtree `voice` step makes, so local renders sound like the
+published shorts.
 
 ### Your own model (optional)
 
@@ -84,7 +95,7 @@ shape is [`schemas/writer-reply.schema.json`](schemas/writer-reply.schema.json).
 
 | Comedy skit (stick) | Science short (toon) | Story (shape cast) |
 |---|---|---|
-| <img src="docs/media/hero.gif" width="200" alt="Stick-figure comedy skit"> | <img src="docs/media/science-short.gif" width="200" alt="Science short about coin flips"> | <img src="docs/media/story.gif" width="320" alt="Narrated story about a lost balloon"> |
+| <img src="docs/media/comedy-skit.gif" width="200" alt="Stick-figure comedy skit"> | <img src="docs/media/science-short.gif" width="200" alt="Science short about coin flips"> | <img src="docs/media/story.gif" width="320" alt="Narrated story about a lost balloon"> |
 | `group-chat` | `coin-due` | `lost-balloon` |
 
 The skits above are in [`public/skits/`](public/skits/), so `pnpm render <name>` makes them on your machine.
@@ -108,7 +119,8 @@ Open the repo in [Claude Code](https://claude.com/claude-code) and ask for what 
 
 ```sh
 pnpm new myskit --template=exchange   # stage a premise.json; write the lines, then run again
-pnpm voice:tts myskit                 # local voices (Kokoro); voice:say uses macOS say; Tamtree does this in production
+pnpm voice:tts myskit                 # local voices (Kokoro); voice:say uses macOS say
+pnpm voice:openrouter myskit --voices=voices.json   # optional: Gemini TTS for more expressive voices
 pnpm direct myskit                    # validate → prep → compile → self-check → contact sheet → MP4
 ```
 
@@ -176,7 +188,8 @@ builds the Linux image (Chrome Headless Shell + Rhubarb). API: [docs/render-serv
 The engine and the render service never call a TTS or an LLM, and no provider keys live in them.
 In production the Tamtree harness writes `public/skits/<id>/voice/<line>.wav` and `voice.json`
 (audio plus optional word timings); see [docs/voice-contract.md](docs/voice-contract.md). On your
-own machine, the dev scripts fill the same contract: `pnpm voice:tts` (Kokoro in-process, or any
+own machine, the dev scripts fill the same contract: `pnpm voice:openrouter` (Gemini TTS through
+OpenRouter, with per-line acting directions), `pnpm voice:tts` (Kokoro in-process, or any
 OpenAI-compatible `/audio/speech` at `LOCAL_TTS_BASE_URL`) and `pnpm voice:say` (macOS). `pnpm prep`
 then aligns words to the script and runs Rhubarb, cached by content hash. Rendering needs no
 network access.
@@ -210,7 +223,8 @@ Motion is reviewed as video, not stills. Rendering is frame-pure: every visual i
 ## FAQ
 
 **Does StickStage need an API key or an internet connection?**
-No. Voices come from Kokoro running on your CPU, and rendering never touches the network. The
+No. Voices come from Kokoro running on your CPU, and rendering never touches the network. Gemini
+TTS is optional and needs an `OPENROUTER_API_KEY` only if you choose it. The
 first run downloads a few tools once: `pnpm bootstrap` fetches Rhubarb Lip Sync and Remotion's
 headless Chrome, and Kokoro's weights (~90 MB) download on first use. A language model is
 optional (see [Your own model](#your-own-model-optional)).
