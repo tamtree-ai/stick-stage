@@ -219,6 +219,7 @@ import { HeadlineParams, LakeParams } from "./paramsNyos";
 import { PlayaParams } from "./paramsStones";
 import { GlacierParams } from "./paramsGlacier";
 import { CausewayParams } from "./paramsCauseway";
+import { PulsarParams } from "./paramsPulsar";
 import { BurstParams, EquationParams, FinePrintParams, GalaxyParams, HistogramParams, ImageParams, MoleculeParams, NumberLineParams, ProgressParams } from "./paramsMore";
 
 export const FIGURE_PARAMS = {
@@ -280,6 +281,7 @@ export const FIGURE_PARAMS = {
   playa: PlayaParams,
   glacier: GlacierParams,
   causeway: CausewayParams,
+  pulsar: PulsarParams,
 } as const;
 export type FigureKind = keyof typeof FIGURE_PARAMS;
 export const FIGURE_KINDS = Object.keys(FIGURE_PARAMS) as FigureKind[];

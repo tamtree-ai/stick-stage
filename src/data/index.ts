@@ -134,6 +134,7 @@ import shortDawn from "./sets/short-dawn.json";
 import shortPlaya from "./sets/short-playa.json";
 import shortGlacier from "./sets/short-glacier.json";
 import shortCauseway from "./sets/short-causeway.json";
+import shortPulsar from "./sets/short-pulsar.json";
 import shortTide from "./sets/short-tide.json";
 import shortCosmos from "./sets/short-cosmos.json";
 import shortLab from "./sets/short-lab.json";
@@ -192,7 +193,7 @@ export const sets: Record<string, SetDef> = createSets([
   kitchenNight, cardVault, ledgerRoom, cafeNight, lostAndFound, evidenceBoard, bookshopMorning,
   void1, blueprint1, space1, space2, lab1,
   scienceDawn, scienceTide, scienceCosmos, scienceLab,
-  shortDawn, shortTide, shortCosmos, shortLab, shortPlaya, shortGlacier, shortCauseway,
+  shortDawn, shortTide, shortCosmos, shortLab, shortPlaya, shortGlacier, shortCauseway, shortPulsar,
   explainerDawn, explainerTide, explainerCosmos, explainerLab, explainerCipher, explainerCipherEmber, explainerCipherForest, explainerCipherOcean, explainerCipherPlum,
   crewTrainBay, crewTrainStation, crewTrainStationCarts, crewMeetingRoom, crewBackyardBbq,
   ...STORY_SETS,

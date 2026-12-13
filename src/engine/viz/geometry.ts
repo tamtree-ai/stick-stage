@@ -9,6 +9,7 @@ import { PlayaParams } from "./paramsStones";
 import { playaAnchors } from "./playaGeom";
 import { glacierAnchors } from "./glacierGeom";
 import { causewayAnchors } from "./causewayGeom";
+import { pulsarAnchors } from "./pulsarGeom";
 
 /** Figure px per px of the 1080 reference: the frame's short side, so 16:9 text isn't 1.8× too big. */
 export const figureUnit = (width: number, height: number) => Math.min(width, height) / 1080;
@@ -96,6 +97,8 @@ export const localAnchors = (
   if (f.kind === "glacier") Object.assign(out, glacierAnchors(w, h));
   // Camera targets (series 012): wave, pillars, cliff, ireland, staffa, gap, centre, front, field.
   if (f.kind === "causeway") Object.assign(out, causewayAnchors(w, h));
+  // Camera targets (series 013): star, chart, field, first, second, core, pulsar, earth, centre, pen, note.
+  if (f.kind === "pulsar") Object.assign(out, pulsarAnchors(w, h));
   if (f.kind === "equation" && f.typeset) {
     const fit = equationFit(f.typeset, w, h);
     for (const part of f.typeset.parts) {

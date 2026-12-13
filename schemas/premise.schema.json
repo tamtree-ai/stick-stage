@@ -158,7 +158,8 @@
               "headline",
               "playa",
               "glacier",
-              "causeway"
+              "causeway",
+              "pulsar"
             ]
           },
           "at": {
@@ -903,7 +904,8 @@
                     "headline",
                     "playa",
                     "glacier",
-                    "causeway"
+                    "causeway",
+                    "pulsar"
                   ]
                 },
                 "at": {
