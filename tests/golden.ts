@@ -21,7 +21,9 @@ export const GOLDEN_FILE = path.join(import.meta.dirname, "golden/compile.json")
 
 export type GoldenEntry = { program?: string; warnings?: string; check?: string; error?: string };
 
-const hash = (v: unknown) => crypto.createHash("sha256").update(JSON.stringify(v)).digest("hex").slice(0, 16);
+/** Numbers round to 12 significant digits first: libm differs in the last bit across platforms (a dB→gain `volume` hashed differently on Linux CI). */
+const stable = (_k: string, x: unknown) => (typeof x === "number" && !Number.isInteger(x) ? Number(x.toPrecision(12)) : x);
+const hash = (v: unknown) => crypto.createHash("sha256").update(JSON.stringify(v, stable)).digest("hex").slice(0, 16);
 
 /** A stable voice: about 1 s per 3 words, so timing never depends on a local TTS run. */
 const voiceFor = (skit: unknown) =>

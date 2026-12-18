@@ -40,9 +40,10 @@ describe("legacy resolver names what the built-in switches already do", () => {
     ["costco-margins", ["explainer"]],
     ["the-drawer", ["explainer"]],
     ["coin-due", ["science"]],
-    ["tlt-lengthening-day-long", ["explainer", "science"]],
     ["split-evenly", ["verdict"]],
   ])("%s → %j", (id, want) => expect(legacyFormatsOf(parseSkit(skitOf(id)))).toEqual(want));
+  // No tracked skit is both; a science skit set to the explainer format stands in.
+  it("an explainer that is also science → both", () => expect(legacyFormatsOf(parseSkit({ ...skitOf("coin-due"), format: "explainer" }))).toEqual(["explainer", "science"]));
 });
 
 describe("format plugins", () => {
