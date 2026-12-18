@@ -23,7 +23,7 @@ export type Project = {
   pronunciations?: readonly Pronunciation[];
   /** Format plugins (`src/formats`) skits may name in `format`. */
   formats?: readonly FormatPlugin[];
-  /** Where figure packs are fetched from (`STICKSTAGE_PACK_STORE`); unset → only built-in kinds and packs already in `generated/packs.json`. */
+  /** Where figure packs are fetched from (`packStoreFromEnv`: this repo's `pack-store/` on `main` unless `STICKSTAGE_PACK_STORE` says otherwise); unset → only built-in kinds and packs already in `generated/packs.json`. */
   packStore?: PackStore;
 };
 

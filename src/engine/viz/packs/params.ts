@@ -49,7 +49,7 @@ export const packSchemaFor = (
     return fail(
       "figure-pack-missing",
       `figure pack ${ref} was not fetched for this skit`,
-      "set STICKSTAGE_PACK_STORE and run `pnpm packs fetch <skitId>` (the server and `pnpm render` fetch it themselves), or check the name and version",
+      "run `pnpm packs fetch <skitId>` (the server and `pnpm render` fetch it themselves), check the pack is published to the store (`pnpm packs index`), or check the name and version",
     );
   const bad = packMismatch(pack);
   if (bad) return fail("figure-pack-engine", bad);

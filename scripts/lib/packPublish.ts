@@ -84,6 +84,50 @@ const TYPES: Record<string, string> = {
   ".json": "application/json",
 };
 
+/** The files of a built version whose bytes differ from (or are missing in) the store's copy. */
+const changedFiles = async (builtDir: string, store: StoreWriter, dir: string, files: string[]) => {
+  const out: string[] = [];
+  for (const f of files) {
+    const have = await store.read(`${dir}/${f}`);
+    if (!have || !have.equals(fs.readFileSync(path.join(builtDir, f)))) out.push(f);
+  }
+  return out;
+};
+
+export type CheckResult = { ref: string; problem?: string };
+
+/**
+ * Read-only: is this built version in the store with the same bytes, and listed in the index?
+ * `pnpm packs check` runs it over every pack in `packs/` against `pack-store/`.
+ */
+export const checkPack = async (builtDir: string, store: StoreWriter): Promise<CheckResult> => {
+  const manifest = PackManifestSchema.parse(
+    JSON.parse(fs.readFileSync(path.join(builtDir, "manifest.json"), "utf8")),
+  );
+  const ref = `${manifest.name}@${manifest.version}`;
+  const dir = packDir(manifest.name, manifest.version);
+  if (!(await store.read(`${dir}/manifest.json`)))
+    return { ref, problem: `${ref} is not published: run \`pnpm packs publish\`` };
+  const files = [
+    ...new Set(Object.values(manifest.kinds).map((k) => k.schema)),
+    manifest.code.file,
+  ];
+  const changed = await changedFiles(builtDir, store, dir, ["manifest.json", ...files]);
+  if (changed.length)
+    return {
+      ref,
+      problem: `${ref} differs from its published copy (${changed.join(", ")}): published versions are immutable, bump "version" in pack.json and publish`,
+    };
+  const raw = await store.read(PACK_INDEX_PATH);
+  const index = raw ? PackIndexSchema.parse(JSON.parse(raw.toString("utf8"))) : undefined;
+  if (!index?.packs[manifest.name]?.versions[manifest.version])
+    return {
+      ref,
+      problem: `${ref} is missing from ${PACK_INDEX_PATH}: run \`pnpm packs publish\``,
+    };
+  return { ref };
+};
+
 export type PublishResult = { ref: string; status: "published" | "unchanged" };
 
 export const publishPack = async (
@@ -97,20 +141,17 @@ export const publishPack = async (
   const dir = packDir(manifest.name, manifest.version);
 
   const existing = await store.read(`${dir}/manifest.json`);
+  const files = [
+    ...new Set(Object.values(manifest.kinds).map((k) => k.schema)),
+    manifest.code.file,
+  ];
   if (existing) {
-    const prev = PackManifestSchema.parse(JSON.parse(existing.toString("utf8")));
-    if (
-      prev.code.sha256 !== manifest.code.sha256 ||
-      JSON.stringify(prev.kinds) !== JSON.stringify(manifest.kinds)
-    )
+    const changed = await changedFiles(builtDir, store, dir, ["manifest.json", ...files]);
+    if (changed.length)
       throw new Error(
-        `${ref} is already published with different content. Published versions are immutable: bump "version" in pack.json.`,
+        `${ref} is already published with different content (${changed.join(", ")}). Published versions are immutable: bump "version" in pack.json.`,
       );
   } else {
-    const files = [
-      ...new Set(Object.values(manifest.kinds).map((k) => k.schema)),
-      manifest.code.file,
-    ];
     for (const f of files)
       await store.write(
         `${dir}/${f}`,

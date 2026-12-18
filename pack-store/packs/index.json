@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "packs": {
+    "explainers": {
+      "latest": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "engineApi": 1,
+          "publishedAt": "2026-12-18T12:24:16.646Z",
+          "kinds": {
+            "tally": {
+              "description": "Tally marks counting up in groups of five, with an optional caption: counts of days, attempts or events (tween `count`)."
+            }
+          }
+        }
+      }
+    }
+  }
+}

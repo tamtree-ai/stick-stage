@@ -136,3 +136,13 @@ export const buildPack = async (src: string, outRoot: string): Promise<BuiltPack
   fs.writeFileSync(path.join(dir, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
   return { dir, manifest };
 };
+
+/** Every pack source folder (one holding a `pack.json`) directly under `root`, sorted. */
+export const packSources = (root: string): string[] =>
+  fs.existsSync(root)
+    ? fs
+        .readdirSync(root, { withFileTypes: true })
+        .filter((d) => d.isDirectory() && fs.existsSync(path.join(root, d.name, "pack.json")))
+        .map((d) => path.join(root, d.name))
+        .sort()
+    : [];

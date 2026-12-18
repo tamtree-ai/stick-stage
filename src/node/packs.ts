@@ -76,9 +76,22 @@ export const packStore = (base: string): PackStore => {
   };
 };
 
-/** `STICKSTAGE_PACK_STORE` as a store, or `undefined`. */
-export const packStoreFromEnv = (env: NodeJS.ProcessEnv = process.env): PackStore | undefined =>
-  env.STICKSTAGE_PACK_STORE ? packStore(env.STICKSTAGE_PACK_STORE) : undefined;
+/**
+ * The default pack store: this repo's `pack-store/` folder on `main`, read over raw GitHub. A pack
+ * merged to `main` is live within minutes; nothing is rebuilt or redeployed.
+ */
+export const DEFAULT_PACK_STORE =
+  "https://raw.githubusercontent.com/tamtree-ai/stick-stage/main/pack-store";
+
+/**
+ * `STICKSTAGE_PACK_STORE` as a store: a URL (S3, R2, another branch's raw folder) or a local folder.
+ * Unset → {@link DEFAULT_PACK_STORE}; `off` → no store (built-in kinds and already-fetched packs only).
+ */
+export const packStoreFromEnv = (env: NodeJS.ProcessEnv = process.env): PackStore | undefined => {
+  const v = env.STICKSTAGE_PACK_STORE?.trim();
+  if (v === "off") return undefined;
+  return packStore(v || DEFAULT_PACK_STORE);
+};
 
 export const sha256 = (b: Buffer | string) => createHash("sha256").update(b).digest("hex");
 
