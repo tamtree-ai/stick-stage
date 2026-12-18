@@ -1,11 +1,12 @@
 /**
  * The format-plugins golden snapshot (planning/2026-11-13-format-plugins, gate F1).
- * Compiles and self-checks every skit in `public/skits` with a deterministic voice and hashes
+ * Compiles and self-checks every git-tracked skit in `public/skits` with a deterministic voice and hashes
  * the result. A refactor that moves format code must leave every hash unchanged.
  *
  * `pnpm golden` checks; `pnpm golden --update` rewrites `tests/golden/compile.json`.
  * Nothing is written into the skit folders.
  */
+import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -28,11 +29,23 @@ const voiceFor = (skit: unknown) =>
 
 const equationsFor = (skit: unknown) => Object.fromEntries(texOfSkit(skit as Parameters<typeof texOfSkit>[0]).map((tex) => [tex, typeset(tex)]));
 
-export const goldenIds = (): string[] =>
-  fs
+/** Skits whose `skit.json` is in git, so local work-in-progress (gitignored) never shifts the snapshot. Null outside a checkout. */
+const trackedIds = (): Set<string> | null => {
+  try {
+    const out = execFileSync("git", ["ls-files", "--", "*/skit.json"], { cwd: SKITS, encoding: "utf8" });
+    return new Set(out.split("\n").filter(Boolean).map((f) => f.split("/")[0]!));
+  } catch {
+    return null;
+  }
+};
+
+export const goldenIds = (): string[] => {
+  const tracked = trackedIds();
+  return fs
     .readdirSync(SKITS)
-    .filter((id) => !id.startsWith("_") && fs.existsSync(path.join(SKITS, id, "skit.json")))
+    .filter((id) => !id.startsWith("_") && fs.existsSync(path.join(SKITS, id, "skit.json")) && (!tracked || tracked.has(id)))
     .sort();
+};
 
 export const goldenEntry = (id: string): GoldenEntry => {
   const skit = JSON.parse(fs.readFileSync(path.join(SKITS, id, "skit.json"), "utf8"));

@@ -237,10 +237,7 @@ export const SkitSchema = z
     overlay: z
       .strictObject({
         pov: z.string().max(80).optional(),
-        /**
-         * Narrated shorts (`meta.length: "short"`): the top card leaves at this time (ms from the start),
-         * when the hook's kinetic titles take over, so only one text is on screen at a time.
-         */
+        /** Narrated shorts (`meta.length: "short"`): the top card leaves at this ms, when the hook's kinetic titles take over (one text at a time). */
         povUntilMs: z.number().int().min(300).max(15000).optional(),
         /** `poster`: the top card in Big Shoulders Display Black (a heavy condensed sans) instead of the lettering's title face. */
         povFace: z.enum(["title", "poster"]).optional(),
@@ -319,5 +316,4 @@ export type Skit = Omit<SkitDoc, "set" | "place" | "beats" | "scenes"> & { set: 
 
 /** Is this beat a voice-over (spoken by the skit's narrator)? */
 export { docBeats, isNarration, voiceOf } from "./speakers";
-
 export { ReactionTableSchema, SfxManifestSchema, type ReactionTable, type SfxManifest } from "./librarySchemas";

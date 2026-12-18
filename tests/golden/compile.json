@@ -19,20 +19,80 @@
   "warnings": "4f53cda18c2baa0c",
   "check": "29dc8814d75aa95c"
  },
+ "crew-act-busy": {
+  "program": "1bce334c336a1eef",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "d6069f6585a618ca"
+ },
+ "crew-fridge-lasagne": {
+  "program": "1e8476a670d4728b",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "cbeee000da2e46e8"
+ },
  "crew-honey-trapped": {
   "program": "d6221407a92e733d",
   "warnings": "4f53cda18c2baa0c",
   "check": "0465a0b375eebfcf"
+ },
+ "crew-hr-heads-up": {
+  "program": "bde571a2bf5be316",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "670093072fa8ba1c"
+ },
+ "crew-hr-heads-up-2": {
+  "program": "f6ffeff21acc6dd8",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "f0d4d66b851d1707"
  },
  "crew-millionaire-at-94": {
   "program": "d86e0bacc4f53123",
   "warnings": "4f53cda18c2baa0c",
   "check": "1d88a0d237e07324"
  },
+ "crew-on-mute": {
+  "program": "09847aa1a16b819d",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "7d910b8ca02bdead"
+ },
  "crew-outlook-down": {
   "program": "101cacda611abd72",
   "warnings": "4f53cda18c2baa0c",
   "check": "ec722d9746520a51"
+ },
+ "crew-quick-chat": {
+  "program": "f94f4c79b86d3f11",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "a2245b1887a899d8"
+ },
+ "crew-recap-email": {
+  "program": "66b94c202da5c00e",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "fe0c9759e281a01d"
+ },
+ "crew-recap-email-2": {
+  "program": "4f5d9d0ccb13e920",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "01c0fb15e7971d8f"
+ },
+ "crew-rehire-the-boss": {
+  "program": "6f10a1966136913d",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "b56a957199a517df"
+ },
+ "crew-share-price": {
+  "program": "9227456c4fc3dcfc",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "abe0ec6d55ef837d"
+ },
+ "crew-train-the-replacement": {
+  "program": "684131ce6dac38e8",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "40b1ab56a553010b"
+ },
+ "crew-trained-on-ollie": {
+  "program": "aa745073cd1a42de",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "301689ea5745c8b9"
  },
  "crew-we-launch-monday": {
   "program": "f10f283cdc0dd5d8",
@@ -231,151 +291,6 @@
   "program": "21d870c54a341750",
   "warnings": "4f53cda18c2baa0c",
   "check": "e14438798daa9b2e"
- },
- "tlt-2026-11-12-01-dinosaur-day": {
-  "program": "2e7533f73d631db1",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "e8bada0b43b53199"
- },
- "tlt-2026-11-12-02-moon-leaving": {
-  "program": "1e8eab4576976726",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-03-sixty-one-seconds": {
-  "program": "87519c70d88c5171",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-04-shortest-day": {
-  "program": "8f0004171423a6fd",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "ce237c134be87aaf"
- },
- "tlt-2026-11-12-05-tide-brake": {
-  "program": "aac5d4f8f707dbbb",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-06-wrong-eclipse": {
-  "program": "89797d1671dd082e",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-07-gps-einstein": {
-  "program": "61e5176d3aeba8f6",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "32696c100e542188"
- },
- "tlt-2026-11-12-08-melting-ice": {
-  "program": "769f748015675691",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-09-coral-calendar": {
-  "program": "7164d08a4b858c3f",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-10-leap-crash": {
-  "program": "dc17cbd9ac6c814a",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-11-quake-day": {
-  "program": "c006347b1a6f1b11",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-12-day-tug-of-war": {
-  "program": "a4cc069c7e335209",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-12-summer-myth": {
-  "program": "94f2087992f1e7c7",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "32696c100e542188"
- },
- "tlt-2026-11-12-13-caesium-second": {
-  "program": "98034a83535ee533",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-14-deep-day": {
-  "program": "405d6c11c602bf87",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "32696c100e542188"
- },
- "tlt-2026-11-19-01-ussher-4004": {
-  "program": "d3ea2dd3b7c7d418",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-19-02-kelvin-tea": {
-  "program": "3e083d23e2dbcb32",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-19-03-perry-flaw": {
-  "program": "2333b48c7216f97c",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-19-04-uranium-clock": {
-  "program": "d1c1c37870667856",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-19-05-meteorite-age": {
-  "program": "0615daaf0a7bf5ed",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "f5121f4bca748da9"
- },
- "tlt-2026-11-19-06-lead-in-his-hair": {
-  "program": "51f5a8dcf25686ea",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "e8bada0b43b53199"
- },
- "tlt-2026-11-19-07-petrol-2021": {
-  "program": "de97dab2b40437be",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-19-08-oldest-crystal": {
-  "program": "804906c693862fd7",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-age-of-the-earth-cover": {
-  "program": "772ef65ff97b2aed",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "09b310c3bd1ec56a"
- },
- "tlt-age-of-the-earth-long": {
-  "program": "6e83b2cf49120c8b",
-  "warnings": "496a5f9ec7f2bfb5",
-  "check": "0307dbf85093e504"
- },
- "tlt-lengthening-day-cover": {
-  "program": "23f515dbb2653f84",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "bf088c6a91183fa5"
- },
- "tlt-lengthening-day-long": {
-  "program": "e4b1cc88070cbc83",
-  "warnings": "ae4d86b2889903b3",
-  "check": "4379f7debd00c79c"
- },
- "tlt-mirror-molecules-cover": {
-  "program": "49a550ec0a20c68e",
-  "warnings": "dac86459c56c22c0",
-  "check": "476546d4205c06b5"
- },
- "tlt-mirror-molecules-long": {
-  "program": "7c82fbccc5af7a7c",
-  "warnings": "554db476ba0760c3",
-  "check": "cbde8f8681feb803"
  },
  "triolab": {
   "program": "b0679753a51f8699",

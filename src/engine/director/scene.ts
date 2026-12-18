@@ -65,13 +65,7 @@ const checkIds = (skit: Skit, input: CompileInput, diags: Diagnostic[]) => {
   const setDef = sets[skit.set];
   if (setDef?.retired) diags.push({ level: "warning", code: "set-retired", path: "set", message: `"${setDef.id}" is retired: ${setDef.retired}` });
   if (setDef && setDef.aspect !== skit.meta.aspect && !setDef.anyAspect)
-    diags.push({
-      level: "error",
-      code: "aspect-set",
-      path: "set",
-      message: `"${setDef.id}" is a ${setDef.aspect} background; this skit is ${skit.meta.aspect}`,
-      expected: `a ${skit.meta.aspect} set`,
-    });
+    diags.push({ level: "error", code: "aspect-set", path: "set", message: `"${setDef.id}" is a ${setDef.aspect} background; this skit is ${skit.meta.aspect}`, expected: `a ${skit.meta.aspect} set` });
   const dup = (xs: string[], path: string, what: string) =>
     xs.forEach((x, i) => xs.indexOf(x) !== i && diags.push({ level: "error", code: "duplicate-id", path: `${path}[${i}].id`, message: `duplicate ${what} id "${x}"` }));
   dup(castIds, "cast", "cast");
