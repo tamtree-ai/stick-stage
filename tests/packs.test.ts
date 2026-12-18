@@ -222,7 +222,7 @@ describe("figure packs: compile and draw", () => {
         "svg",
         null,
         React.createElement(Draw, {
-          p: { count: 7, color: "ink", seed: "x", caption: "days" },
+          p: { count: 7, max: 20, color: "ink", seed: "x", caption: "days" },
           w: 600,
           h: 300,
           theme,

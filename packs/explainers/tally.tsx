@@ -1,11 +1,12 @@
 /** `tally`: hand-drawn tally marks in groups of five (the fifth strikes through), counting up as `count` tweens. */
 import { clamp, f2, rand, resolveColor, Txt, type PackDrawProps } from "@stickstage/pack";
 
-type TallyP = { count: number; color: string; caption?: string; seed: string };
+type TallyP = { count: number; max: number; color: string; caption?: string; seed: string };
 
 const Tally = ({ p, w, h, unit, theme, reveal, fontFamily, fs }: PackDrawProps<TallyP>) => {
-  const n = clamp(p.count, 0, 60) * reveal;
-  const groups = Math.max(1, Math.ceil(Math.max(n, 1) / 5));
+  const n = clamp(p.count, 0, p.max) * reveal;
+  // Laid out for `max`, not the current count, so marks never slide while `count` tweens.
+  const groups = Math.max(1, Math.ceil(p.max / 5));
   const gw = Math.min(w / groups, h * 0.9);
   const markH = Math.min(h * (p.caption ? 0.62 : 0.8), gw * 1.3);
   const top = (h - markH) / 2 - (p.caption ? fs * 0.6 : 0);
