@@ -11,7 +11,8 @@ export const STORY_SUBTITLE = { y: 0.88, fontSize: 58 } as const;
 /** Caption height and size for a timeline's directing style. */
 export const subtitleSpec = (directing?: { id: string }): { y: number; fontSize: number } =>
   directing?.id === "story" || directing?.id === "explainer" ? STORY_SUBTITLE : { y: SUBTITLE.y, fontSize: SUBTITLE.fontSize };
-export const POV = { fontSize: 52, lineHeight: 1.18, fill: "#16161a", card: "#ffffff" } as const;
+/** `heldFontSize`: the frame-0 card of a narrated short (held from frame 0), sized to read in under a second (Nyos day 0: 52 px read as a corner label). */
+export const POV = { fontSize: 52, heldFontSize: 96, lineHeight: 1.18, fill: "#16161a", card: "#ffffff" } as const;
 /**
  * "Who's wrong?" meter (`VerdictMeter`): header + two-colour bar just inside the top safe edge.
  * `band` is the share of frame height it takes, so face shots frame below it.

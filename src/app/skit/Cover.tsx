@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Freeze } from "remotion";
 import { library, safeArea, sets } from "../../data";
 import { Skit, WIDE_SAFE_AREA, withProgramAssets } from "../../engine";
+import { PackGate } from "./PackGate";
 import { fontFor, letteringFont } from "../../engine/text/fonts";
 import { SLAM } from "../../engine/text/layout";
 import { TEXT_FONT } from "../fonts";
@@ -13,7 +14,13 @@ const familyOf = (language: string | undefined): string => {
 };
 
 /** Punchline reaction, title in slam type, optional episode badge. `thumb` fits that still into 16:9. */
-export const CoverStill: React.FC<SkitCompositionProps & { thumb?: boolean }> = ({ program, showLabels, thumb }) => {
+export const CoverStill: React.FC<SkitCompositionProps & { thumb?: boolean }> = (props) => (
+  <PackGate packs={props.packs}>
+    <CoverBody {...props} />
+  </PackGate>
+);
+
+const CoverBody: React.FC<SkitCompositionProps & { thumb?: boolean }> = ({ program, showLabels, thumb }) => {
   if (!program) throw new Error("Cover: program missing (calculateMetadata did not run)");
   const cover = program.cover ?? { scene: 0, frame: 0, title: program.title };
   const scene = program.scenes[cover.scene] ?? program.scenes[0];

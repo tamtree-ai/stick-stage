@@ -5,6 +5,12 @@ description: Stage a human-written comedy premise into a StickStage skit. Input 
 
 # Skit director
 
+> **Screen rules (every video):** before staging, read `skills/screen-rules/SKILL.md`: no blank frame
+> ever, pictures up at the start of their line (never on the word), nothing overlapping, Inter
+> subtitles below the pictures, the busiest frame in the first 2 s. Before any hand-back,
+> `pnpm check:fill <id>` must print `blank frames: 0` and `collisions: 0`, and a whole-video frame
+> sheet must be checked by eye.
+
 You stage skits. **You do not write jokes.** A person writes the premise, the lines and the
 punchline; you decide staging, shots, reactions, timing and SFX, then prove the result with the
 director loop. The engine already does a lot by default (listener reactions, the shot policy, the

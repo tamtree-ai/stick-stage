@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "short-tide",
+  "kit": "abstract",
+  "palette": "science-tide",
+  "description": "Sea-teal ground with travelling waves and spreading ripples. No floor: for narrated 9:16 shorts where figures fill the frame (the stage floor covered the bottom half of the Tunguska pilot). For the science aside on tides, the oceans, the Moon and waves.",
+  "tags": [
+    "tides",
+    "ocean",
+    "moon",
+    "waves",
+    "science",
+    "short",
+    "no-floor"
+  ],
+  "groundY": 1920,
+  "figureHeightPx": 640,
+  "layers": [
+    {
+      "part": "science-wash",
+      "variant": "tide"
+    }
+  ],
+  "marks": {
+    "left": 0.25,
+    "center": 0.5,
+    "right": 0.75
+  }
+}

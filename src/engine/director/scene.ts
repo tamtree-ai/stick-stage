@@ -65,13 +65,7 @@ const checkIds = (skit: Skit, input: CompileInput, diags: Diagnostic[]) => {
   const setDef = sets[skit.set];
   if (setDef?.retired) diags.push({ level: "warning", code: "set-retired", path: "set", message: `"${setDef.id}" is retired: ${setDef.retired}` });
   if (setDef && setDef.aspect !== skit.meta.aspect && !setDef.anyAspect)
-    diags.push({
-      level: "error",
-      code: "aspect-set",
-      path: "set",
-      message: `"${setDef.id}" is a ${setDef.aspect} background; this skit is ${skit.meta.aspect}`,
-      expected: `a ${skit.meta.aspect} set`,
-    });
+    diags.push({ level: "error", code: "aspect-set", path: "set", message: `"${setDef.id}" is a ${setDef.aspect} background; this skit is ${skit.meta.aspect}`, expected: `a ${skit.meta.aspect} set` });
   const dup = (xs: string[], path: string, what: string) =>
     xs.forEach((x, i) => xs.indexOf(x) !== i && diags.push({ level: "error", code: "duplicate-id", path: `${path}[${i}].id`, message: `duplicate ${what} id "${x}"` }));
   dup(castIds, "cast", "cast");
@@ -292,7 +286,10 @@ export const compileScene = (skitIn: Skit, input: CompileInput): { timeline: Tim
     pov: !topCard
       ? undefined
       : skit.overlay.pov
-        ? { text: topCard, from: 4, to: durationInFrames }
+        ? skit.meta.length === "short"
+          ? // Narrated shorts: the top card is the hook, so it is up, full size, on frame 0 (packaging rule).
+            { text: topCard, from: 0, to: skit.overlay.povUntilMs ? Math.min(msToFrame(skit.overlay.povUntilMs, fps), durationInFrames) : durationInFrames, held: true, ...(skit.overlay.povFace ? { face: skit.overlay.povFace } : {}) }
+          : { text: topCard, from: 4, to: durationInFrames }
         : { text: topCard, from: 0, to: spoken[0] ? msToFrame(spoken[0].zeroMs + spoken[0].line!.durationMs, fps) : durationInFrames },
     // A slam belongs to its shot: it ends at the next cut.
     slams: slams
@@ -309,6 +306,7 @@ export const compileScene = (skitIn: Skit, input: CompileInput): { timeline: Tim
     ...(skit.narrator ? { narratorCaption: skit.narrator.captionStyle } : {}),
     ...(figs.tracks.length ? { figures: figs.tracks } : {}),
     ...(figs.credits.length ? { credits: figs.credits.map((c) => ({ ...c, to: Math.min(c.to, durationInFrames) })) } : {}),
+    ...(skit.overlay.creditAt === "top" ? { creditAt: "top" as const } : {}),
     directing: { id: style.id, closeupBudgetMs: style.closeupBudgetMs, minPunchGapMs: style.minPunchGapMs, minCloseupMs: style.minCloseupMs, oneThingFrames: style.oneThingFrames, length: style.length, ...(style.voicePace === "fast" ? { pace: "fast" as const } : {}) },
     ...(skit.meta.language ? { language: skit.meta.language, direction: fontFor(skit.meta.language).direction } : {}),
     ...cinemaTimelineFields(cine),

@@ -7,7 +7,7 @@ import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { catalogVersion, planSegments, slug, SkitError, type Program, type SegmentPlan } from "../engine/core";
-import { checkSkitIn, compileSkitIn, writePostFiles, type Project, type RenderBackend } from "../node";
+import { checkSkitIn, compileSkitIn, PackError, prepPacksIn, writePostFiles, type Project, type RenderBackend } from "../node";
 import { JobFailure, type HookVariant, type Job, type JobOutput, type JobRun } from "./jobs";
 
 /** Segments are cut at scene changes and at most this long (1 min at 30 fps), the unit a fan-out renders. */
@@ -86,6 +86,14 @@ export const renderPipeline =
     }
 
     update({ stage: "compile", warnings });
+    // Figure packs the skit names: fetched (hash-checked) into generated/packs.json, so compile and the render read them locally.
+    try {
+      await prepPacksIn(o.project, id);
+    } catch (e) {
+      if (e instanceof PackError) throw new JobFailure(e.code, e.message);
+      throw e;
+    }
+    aborted();
     const compile = (coldOpen?: HookVariant) => {
       try {
         return compileSkitIn(o.project, id, { lang: job.options.lang, ...(coldOpen ? { coldOpen } : {}) });
@@ -237,6 +245,7 @@ const concatMp4 = (root: string, parts: string[], out: string, trimFirstBodySec:
 export const renderSegments = async (o: { project: Project; backend: RenderBackend; prep: PrepRunner; skitIdOf: (jobId: string) => string }, job: Job, dir: string, hashes: readonly string[], signal: AbortSignal): Promise<Record<string, string>> => {
   const id = o.skitIdOf(job.id);
   await o.prep(id, signal);
+  await prepPacksIn(o.project, id);
   const { program } = compileSkitIn(o.project, id, { lang: job.options.lang });
   const plan = segmentsOf(o.project, dir, id, program);
   const cache = cacheOf(dir);

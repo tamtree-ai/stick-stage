@@ -194,6 +194,8 @@ export const LabelParams = z.strictObject({
    * (Bricolage), "digits" (Plex Mono, for kickers, dates and chips) or "hand" (Kalam annotations).
    */
   font: z.enum(["title", "display", "digits", "hand"]).optional(),
+  /** 0…1: an amber marker swipe draws on behind the text (Look 2.0 key-word highlight; tween it). */
+  swipe: z.number().min(0).max(1).optional(),
 });
 
 export const CalloutParams = z.strictObject({
@@ -210,6 +212,14 @@ export const CalloutParams = z.strictObject({
 import { BarsParams, CounterParams, LineParams, MapParams } from "./paramsData";
 import { CrowdParams, EvidenceParams, FlapParams, MayaParams, NickelParams, PhoneParams, PhraseParams, PropParams, StampParams } from "./paramsNight";
 import { ClockParams, DecayParams, DeepTimeParams, EarthMoonParams, GlobeParams, GrowthParams } from "./paramsTime";
+import { CryostatParams, DocParams, EnvelopesParams, MailParams } from "./paramsObjects";
+import { CalendarParams, CityParams, DoorsParams, FactorParams, FishingParams, LatticeParams, ModClockParams, PadlockParams, PrimesParams, SudokuParams } from "./paramsPrimes";
+import { AirburstParams, TaigaParams } from "./paramsTunguska";
+import { HeadlineParams, LakeParams } from "./paramsNyos";
+import { PlayaParams } from "./paramsStones";
+import { GlacierParams } from "./paramsGlacier";
+import { CausewayParams } from "./paramsCauseway";
+import { PulsarParams } from "./paramsPulsar";
 import { BurstParams, EquationParams, FinePrintParams, GalaxyParams, HistogramParams, ImageParams, MoleculeParams, NumberLineParams, ProgressParams } from "./paramsMore";
 
 export const FIGURE_PARAMS = {
@@ -250,6 +260,28 @@ export const FIGURE_PARAMS = {
   earthmoon: EarthMoonParams,
   decay: DecayParams,
   deeptime: DeepTimeParams,
+  modclock: ModClockParams,
+  factor: FactorParams,
+  lattice: LatticeParams,
+  primes: PrimesParams,
+  padlock: PadlockParams,
+  sudoku: SudokuParams,
+  calendar: CalendarParams,
+  fishing: FishingParams,
+  city: CityParams,
+  doors: DoorsParams,
+  doc: DocParams,
+  mail: MailParams,
+  cryostat: CryostatParams,
+  envelopes: EnvelopesParams,
+  taiga: TaigaParams,
+  airburst: AirburstParams,
+  lake: LakeParams,
+  headline: HeadlineParams,
+  playa: PlayaParams,
+  glacier: GlacierParams,
+  causeway: CausewayParams,
+  pulsar: PulsarParams,
 } as const;
 export type FigureKind = keyof typeof FIGURE_PARAMS;
 export const FIGURE_KINDS = Object.keys(FIGURE_PARAMS) as FigureKind[];

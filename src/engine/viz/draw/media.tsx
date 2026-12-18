@@ -6,6 +6,7 @@ import type { EquationP, ImageP } from "../params";
 import { resolveColor } from "../theme";
 import type { Typeset } from "../typeset";
 import { phase, type DrawProps } from "./common";
+import { BleedImage } from "./bleed";
 
 /**
  * A typeset equation, fitted into its box. Parts appear in order (`show`), tagged terms can
@@ -98,10 +99,12 @@ export const ImageFigure: React.FC<
     id: string;
     progress: number;
   }
-> = ({ p, w, h, theme, reveal, unit, image, id, progress }) => {
+> = ({ p, w, h, theme, reveal, unit, image, id, progress, fontFamily, t }) => {
   const src = image ? staticFile(image.src) : "";
   holdForImage(src);
   if (!image) return null;
+  if (p.frame === "bleed")
+    return <BleedImage {...{ p, w, h, theme, reveal, unit, fontFamily, t, src, image, id, progress }} />;
   const u = Math.min(1, Math.max(0, progress));
   const zoom = p.from.zoom + (p.to.zoom - p.from.zoom) * u;
   const cx = p.from.x + (p.to.x - p.from.x) * u;

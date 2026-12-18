@@ -5,6 +5,11 @@
 import { clamp } from "../lib/math";
 import type { FigureTrack, PxRect } from "./track";
 import type { Typeset } from "./typeset";
+import { PlayaParams } from "./paramsStones";
+import { playaAnchors } from "./playaGeom";
+import { glacierAnchors } from "./glacierGeom";
+import { causewayAnchors } from "./causewayGeom";
+import { pulsarAnchors } from "./pulsarGeom";
 
 /** Figure px per px of the 1080 reference: the frame's short side, so 16:9 text isn't 1.8× too big. */
 export const figureUnit = (width: number, height: number) => Math.min(width, height) / 1080;
@@ -44,7 +49,7 @@ export const GENERIC_ANCHORS = ["center", "top", "bottom", "left", "right"] as c
 
 /** Named points on a figure, box-local px. */
 export const localAnchors = (
-  f: Pick<FigureTrack, "kind" | "rect" | "base" | "typeset">,
+  f: Pick<FigureTrack, "kind" | "rect" | "base" | "typeset" | "pack" | "anchors">,
   unit: number,
 ): Record<string, { x: number; y: number }> => {
   const { w, h } = f.rect;
@@ -55,6 +60,11 @@ export const localAnchors = (
     left: { x: 0, y: h / 2 },
     right: { x: w, y: h / 2 },
   };
+  // A pack kind's anchors come from its manifest; the built-in branches below are for built-in kinds only.
+  if (f.pack) {
+    for (const [name, [fx, fy]] of Object.entries(f.anchors ?? {})) out[name] = { x: fx * w, y: fy * h };
+    return out;
+  }
   const fs = figureFontSize(f.rect, unit);
   const p = f.base;
   if (f.kind === "orbit") {
@@ -72,6 +82,28 @@ export const localAnchors = (
     const oy = fr.y0 + ((clamp(0, yr[0], yr[1]) - yr[0]) / (yr[1] - yr[0])) * (fr.y1 - fr.y0);
     out.origin = { x: ox, y: oy };
   }
+  if (f.kind === "lake") {
+    // Camera targets for `focus` (series 009): the crater lake, the village and the rim (valley); magma and surface (section).
+    if (p.view === "section") {
+      out.magma = { x: w * 0.5, y: h * 0.9 };
+      out.surface = { x: w * 0.5, y: h * 0.22 };
+    } else {
+      out.lake = { x: w * 0.25, y: h * 0.34 };
+      out.village = { x: w * 0.72, y: h * 0.66 };
+      out.rim = { x: w * 0.44, y: h * 0.3 };
+    }
+  }
+  if (f.kind === "playa") {
+    // Camera targets for `focus` (series 010): the hero rock, the middle of its trail, the whole bed, the sky.
+    const pp = PlayaParams.safeParse(p);
+    if (pp.success) Object.assign(out, playaAnchors(pp.data, w, h));
+  }
+  // Camera targets for `focus` (series 011): outlet, cliff, base, channel, lake, top, field.
+  if (f.kind === "glacier") Object.assign(out, glacierAnchors(w, h));
+  // Camera targets (series 012): wave, pillars, cliff, ireland, staffa, gap, centre, front, field.
+  if (f.kind === "causeway") Object.assign(out, causewayAnchors(w, h));
+  // Camera targets (series 013): star, chart, field, first, second, core, pulsar, earth, centre, pen, note.
+  if (f.kind === "pulsar") Object.assign(out, pulsarAnchors(w, h));
   if (f.kind === "equation" && f.typeset) {
     const fit = equationFit(f.typeset, w, h);
     for (const part of f.typeset.parts) {
@@ -85,7 +117,7 @@ export const localAnchors = (
 
 /** A figure anchor in stage px (`undefined` when the figure has no such point). */
 export const figureAnchor = (
-  f: Pick<FigureTrack, "kind" | "rect" | "base" | "typeset">,
+  f: Pick<FigureTrack, "kind" | "rect" | "base" | "typeset" | "pack" | "anchors">,
   name: string | undefined,
   unit: number,
 ): { x: number; y: number } | undefined => {

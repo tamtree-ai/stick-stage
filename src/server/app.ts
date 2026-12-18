@@ -4,7 +4,7 @@
  *
  *   GET    /healthz                  liveness + tools (no auth)
  *   GET    /sets                     set catalog (id, description, tags, seated marks) for premise writers
- *   GET    /catalog                  characters, sets, templates, expressions, props + the registry's content version
+ *   GET    /catalog                  characters, sets, templates, expressions, props, figure kinds (built-in + pack index) + the registry's content version
  *   POST   /write/prompt            { mode: "draft", brief } | { mode: "revise", skit, note } → the model's prompt
  *   POST   /validate                 { premise } | { skit } | { reply, brief } | { reply, skit } → skit + lines + verdict
  *   POST   /render                   multipart skit + voice + audio files → 202 job
@@ -16,14 +16,14 @@
  */
 import http from "node:http";
 import path from "node:path";
-import { buildCatalog, setCatalog } from "../engine/core";
+import { buildCatalog, catalogFigures, FIGURE_KINDS, setCatalog } from "../engine/core";
 import { castNotes } from "../data";
-import type { Project } from "../node";
+import { fetchPacks, PackError, packIndexReader, type Project } from "../node";
 import { requireBearer } from "./auth";
 import { HttpError, readForm, readJson, router, type Ctx } from "./http";
 import { JOB_ID, jobPublic, type Job, type JobQueue } from "./jobs";
 import { parseSubmission, writeSubmission } from "./submit";
-import { projectCatalogVersion, validate } from "./validate";
+import { packRefsInBody, projectCatalogVersion, validate } from "./validate";
 import { writePrompt } from "./write";
 
 export type ServiceOptions = {
@@ -68,11 +68,34 @@ export const createService = (o: ServiceOptions) => {
   r.get("/sets", () => ({ json: { sets: setCatalog(o.project.sets) } }));
 
   const catalog = buildCatalog(o.project);
-  r.get("/catalog", () => ({ json: catalog }));
+  // Figure kinds are read from the pack index on each request (cached a minute), so a published pack
+  // reaches the stager without a restart. `version` stays the registry's: a skit pins pack versions itself.
+  const packIndex = packIndexReader(o.project.packStore);
+  r.get("/catalog", async () => {
+    let index;
+    let packWarning: string | undefined;
+    try {
+      index = await packIndex();
+    } catch (e) {
+      packWarning = `pack index unavailable: ${(e as Error).message}`;
+    }
+    return { json: { ...catalog, figures: { ...catalogFigures(FIGURE_KINDS, index), ...(packWarning ? { warning: packWarning } : {}) } } };
+  });
 
   r.post("/write/prompt", async ({ req }) => ({ json: writePrompt(o.project, await readJson(req, jsonLimit), castNotes) }));
 
-  r.post("/validate", async ({ req }) => ({ json: validate(o.project, await readJson(req, jsonLimit), castNotes) }));
+  r.post("/validate", async ({ req }) => {
+    const body = await readJson(req, jsonLimit);
+    // Pack schemas first (the check is synchronous); a pack the store doesn't have is the client's error.
+    let packs;
+    try {
+      packs = await fetchPacks(o.project.packStore, { figures: packRefsInBody(body).map((pack) => ({ pack })) }, { code: false });
+    } catch (e) {
+      if (e instanceof PackError) throw new HttpError(e.code === "pack-store" ? 502 : 422, e.code, e.message);
+      throw e;
+    }
+    return { json: validate(o.project, body, castNotes, packs) };
+  });
 
   const accept = async (req: Ctx["req"], mode?: "prepare") => {
     const submission = await parseSubmission(await readForm(req, uploadLimit));

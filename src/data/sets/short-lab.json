@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "short-lab",
+  "kit": "abstract",
+  "palette": "science-lab",
+  "description": "Lime ground with a faint hex grid and rising bubbles. No floor: for narrated 9:16 shorts where figures fill the frame (the stage floor covered the bottom half of the Tunguska pilot). For the science aside on chemistry, molecules, biology and clocks.",
+  "tags": [
+    "chemistry",
+    "biology",
+    "molecules",
+    "atoms",
+    "science",
+    "short",
+    "no-floor"
+  ],
+  "groundY": 1920,
+  "figureHeightPx": 640,
+  "layers": [
+    {
+      "part": "science-wash",
+      "variant": "lab"
+    }
+  ],
+  "marks": {
+    "left": 0.25,
+    "center": 0.5,
+    "right": 0.75
+  }
+}

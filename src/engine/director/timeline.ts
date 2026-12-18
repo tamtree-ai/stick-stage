@@ -145,7 +145,8 @@ export type Timeline = {
   focus?: FocusKey[];
   audio: AudioClip[];
   sfx: SfxEvent[];
-  pov?: { text: string; from: number; to: number };
+  /** `held`: on screen at full size from `from` (no pop-in): narrated shorts, so frame 0 carries the card. */
+  pov?: { text: string; from: number; to: number; held?: boolean; face?: "title" | "poster" };
   slams: SlamEvent[];
   lists: ListEvent[];
   card?: CardEvent;
@@ -157,6 +158,8 @@ export type Timeline = {
   figures?: FigureTrack[];
   /** Image credits burned in while a NASA / ESA image is up. */
   credits?: CreditEvent[];
+  /** Where the credit line sits on a vertical frame (default bottom of the safe area). */
+  creditAt?: "bottom" | "top";
   /** The skit's subtitle spot (`overlay.captions`), over the directing style's. */
   captionSpot?: { y?: number; fontSize?: number; look?: "bold" | "plain" };
   /** Picture aspect inside black bars (`overlay.letterbox`). */
@@ -216,6 +219,8 @@ export type Program = {
   cover?: { scene: number; frame: number; title: string; badge?: string };
   /** `explainer`: long-form rules apply in QA (`qa/variety.ts`). */
   format?: "explainer";
+  /** `meta.length: "short"`: the 30–50 s band, enforced as an error (`qa/story.ts`). */
+  length?: "short";
   /** YouTube chapters (explainers): a title per scene start, the first at frame 0. */
   chapters?: { title: string; frame: number }[];
   /** Sets composed from described places (`place`), by id. The renderer looks here before the catalog. */

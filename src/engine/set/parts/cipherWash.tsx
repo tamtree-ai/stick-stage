@@ -56,8 +56,10 @@ export const CipherWash: PartComponent = ({ palette: pal, W, H, prefix, seed, fr
   return (
     <g>
       <defs>
-        <radialGradient id={`${id}-base`} cx="0.5" cy="0.5" r="0.75">
+        {/* Wide and soft: a short radius drew a visible oval on the brighter chapter inks. */}
+        <radialGradient id={`${id}-base`} cx="0.5" cy="0.45" r="1.05">
           <stop offset="0" stopColor={pal.wallB} />
+          <stop offset="0.45" stopColor={pal.wallA} />
           <stop offset="1" stopColor={pal.shade} />
         </radialGradient>
         <radialGradient id={`${id}-warm`}>
@@ -76,9 +78,9 @@ export const CipherWash: PartComponent = ({ palette: pal, W, H, prefix, seed, fr
         <mask id={`${id}-mask`} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
           <rect width={W} height={H} fill={`url(#${id}-edge)`} />
         </mask>
-        <radialGradient id={`${id}-vig`} cx="0.5" cy="0.5" r="0.72">
-          <stop offset="0.55" stopColor="#000" stopOpacity="0" />
-          <stop offset="1" stopColor="#000" stopOpacity="0.55" />
+        <radialGradient id={`${id}-vig`} cx="0.5" cy="0.5" r="0.9">
+          <stop offset="0.5" stopColor="#000" stopOpacity="0" />
+          <stop offset="1" stopColor="#000" stopOpacity="0.4" />
         </radialGradient>
         <filter id={`${id}-grain`} x="0" y="0" width="100%" height="100%">
           <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={grainSeed} stitchTiles="stitch" />

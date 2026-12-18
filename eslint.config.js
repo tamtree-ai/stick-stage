@@ -34,7 +34,7 @@ const engineRules = {
 };
 
 export default [
-  { ignores: ["out/**", "node_modules/**", "public/**", "**/.venv/**"] },
+  { ignores: ["out/**", "node_modules/**", "public/**", "**/.venv/**", "dist/**", "pack-store/**"] },
   ...remotion,
   { files: ["src/engine/**/*.{ts,tsx}"], rules: engineRules },
   // Format plugins: same purity as the core, and only the core's public entries.

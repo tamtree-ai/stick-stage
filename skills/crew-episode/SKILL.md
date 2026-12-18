@@ -5,6 +5,12 @@ description: Write, stage and render an episode of the relatable three-person ch
 
 # Crew episode (Same Three People)
 
+> **Screen rules (every video):** before staging, read `skills/screen-rules/SKILL.md`: no blank frame
+> ever, pictures up at the start of their line (never on the word), nothing overlapping, Inter
+> subtitles below the pictures, the busiest frame in the first 2 s. Before any hand-back,
+> `pnpm check:fill <id>` must print `blank frames: 0` and `collisions: 0`, and a whole-video frame
+> sheet must be checked by eye.
+
 Three friends who commute together talk about something everyone does. It is funny, and the last
 line leaves the viewer thinking. The audience test is a share: "this is literally us", "tag your
 Mitch". If a viewer can't picture a friend who does this, the premise is wrong.

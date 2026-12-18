@@ -115,6 +115,15 @@ describe("narrator (voice-over)", () => {
     expect(r.findings.find((f) => f.check === "length")!.message).toContain("explainers target 30–60 s");
     expect(check(withNarrator(story)).findings.some((f) => f.check === "narrator-dominant")).toBe(false);
   });
+  it("meta.length short: over 50 s is a length error and fails the check; inside the band is quiet", () => {
+    const r = withNarrator(story);
+    const at = (sec: number): CheckReport => check({ ...r, program: { ...r.program, length: "short", durationInFrames: Math.round(sec * r.program.fps) } });
+    const over = at(84);
+    expect(over.findings.find((f) => f.check === "length")).toMatchObject({ level: "error" });
+    expect(over.ok).toBe(false);
+    expect(at(45).findings.some((f) => f.check === "length")).toBe(false);
+    expect(at(20).findings.find((f) => f.check === "length")).toMatchObject({ level: "info" });
+  });
   it("POST /validate gives narrator lines the narrator's voice hint", () => {
     const { skit } = skitOf(story, { narrator });
     const res = validate(PROJECT, { skit });

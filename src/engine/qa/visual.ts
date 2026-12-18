@@ -13,7 +13,7 @@ import { getPalette } from "../set/palettes";
 import type { SetDef } from "../set/schema";
 import { faceRect } from "../shots/framing";
 import { pageAt } from "../text/captions";
-import { cardLayout, inside, LIST, subtitleSpec, listLayout, overlaps, povRect, slamRect, SLAM, SUBTITLE, subtitleRect } from "../text/layout";
+import { cardLayout, inside, LIST, subtitleSpec, listLayout, overlaps, POV, povRect, slamRect, SLAM, SUBTITLE, subtitleRect } from "../text/layout";
 import { safeRect, type Rect, type SafeArea } from "../text/safeArea";
 import type { Finding } from "./types";
 
@@ -42,6 +42,9 @@ export const sampleFrames = (tl: Timeline): number[] => {
 };
 
 type Ctx = { tl: Timeline; lib: Library; set: SetDef; safeArea: SafeArea };
+
+/** The size the card is measured at: the poster face (Big Shoulders, condensed) runs ~0.78x the width of the default face. */
+const povMeasureSize = (pov: { held?: boolean; face?: "title" | "poster" }) => (pov.held ? POV.heldFontSize : POV.fontSize) * (pov.face === "poster" ? 0.78 : 1);
 
 export const visualChecks = ({ tl, lib, set, safeArea }: Ctx): Finding[] => {
   const out: Finding[] = [];
@@ -86,7 +89,7 @@ export const visualChecks = ({ tl, lib, set, safeArea }: Ctx): Finding[] => {
       if (lines > 2) once(`sublines-${page.startMs}`, { check: "overlay-fit", level: "warning", frame, message: `subtitle page "${page.text.trim()}" wraps to ${lines} lines` });
     }
     if (tl.pov && frame >= tl.pov.from && frame < tl.pov.to && !FACE.includes(shot.framing)) {
-      const { rect } = povRect(tl.pov.text, W, H, safeArea);
+      const { rect } = povRect(tl.pov.text, W, H, safeArea, povMeasureSize(tl.pov));
       for (const f of faces)
         if (overlaps(rect, f.rect)) once(`pov-${shot.frame}-${f.id}`, { check: "overlay-collision", level: "warning", frame, message: `POV card covers ${f.id}'s face at ${at(frame)}` });
     }
@@ -100,7 +103,7 @@ export const visualChecks = ({ tl, lib, set, safeArea }: Ctx): Finding[] => {
   }
   out.push(...explainerChecks(tl, safeArea, frameFaces(tl, lib, set)));
   if (tl.pov) {
-    const { lines } = povRect(tl.pov.text, W, H, safeArea);
+    const { lines } = povRect(tl.pov.text, W, H, safeArea, povMeasureSize(tl.pov));
     if (lines > 2) out.push({ check: "overlay-fit", level: "warning", message: `POV card wraps to ${lines} lines; shorten it` });
   }
   out.push(...contrastChecks(tl, lib, set));

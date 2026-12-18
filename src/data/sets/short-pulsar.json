@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "short-pulsar",
+  "kit": "abstract",
+  "palette": "science-cosmos",
+  "description": "Floorless 9:16 night ground for a narrated short with two characters standing in the radio-antenna field of the `pulsar` figure (series 013: Otto and Fern under the first pulsar). groundY sits at 0.87 and the cast is 520 px, so their faces stay inside the 9:16 safe area (bottom 0.70) and the poster tags above their heads stay clear.",
+  "tags": [
+    "space",
+    "radio",
+    "night",
+    "short",
+    "no-floor",
+    "cast"
+  ],
+  "groundY": 1670,
+  "figureHeightPx": 520,
+  "layers": [
+    {
+      "part": "science-wash",
+      "variant": "cosmos"
+    }
+  ],
+  "marks": {
+    "left": 0.24,
+    "center": 0.5,
+    "right": 0.7
+  }
+}

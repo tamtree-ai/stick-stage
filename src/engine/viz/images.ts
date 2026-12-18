@@ -7,7 +7,7 @@ import { z } from "zod";
 
 /**
  * `nasa-pd`: NASA media, generally not copyrighted (credit still required; no insignia).
- * `cc-by-4.0`: ESA/Webb, ESA/Hubble. `cc-by-sa-3.0-igo`: many other ESA images.
+ * `cc-by-4.0`: ESA/Webb, ESA/Hubble. `cc-by-3.0`: attribution only, no share-alike (e.g. ICTP photos). `cc-by-sa-3.0-igo`: many other ESA images.
  * `public-domain`: out of copyright (e.g. a photographer dead 80+ years) or released as such by a
  * museum; `cc0`: given to the public domain by its author. Both are safe for a monetised channel.
  * The "ESA Standard Licence" is deliberately absent until someone has read it for a monetised channel.
@@ -15,6 +15,7 @@ import { z } from "zod";
 export const IMAGE_LICENCES = [
   "nasa-pd",
   "cc-by-4.0",
+  "cc-by-3.0",
   "cc-by-sa-3.0-igo",
   "public-domain",
   "cc0",

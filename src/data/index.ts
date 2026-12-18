@@ -130,11 +130,23 @@ import scienceDawn from "./sets/science-dawn.json";
 import scienceTide from "./sets/science-tide.json";
 import scienceCosmos from "./sets/science-cosmos.json";
 import scienceLab from "./sets/science-lab.json";
+import shortDawn from "./sets/short-dawn.json";
+import shortPlaya from "./sets/short-playa.json";
+import shortGlacier from "./sets/short-glacier.json";
+import shortCauseway from "./sets/short-causeway.json";
+import shortPulsar from "./sets/short-pulsar.json";
+import shortTide from "./sets/short-tide.json";
+import shortCosmos from "./sets/short-cosmos.json";
+import shortLab from "./sets/short-lab.json";
 import explainerDawn from "./sets/explainer-dawn.json";
 import explainerTide from "./sets/explainer-tide.json";
 import explainerCosmos from "./sets/explainer-cosmos.json";
 import explainerLab from "./sets/explainer-lab.json";
 import explainerCipher from "./sets/explainer-cipher.json";
+import explainerCipherEmber from "./sets/explainer-cipher-ember.json";
+import explainerCipherForest from "./sets/explainer-cipher-forest.json";
+import explainerCipherOcean from "./sets/explainer-cipher-ocean.json";
+import explainerCipherPlum from "./sets/explainer-cipher-plum.json";
 import crewTrainBay from "./sets/crew-train-bay.json";
 import crewTrainStation from "./sets/crew-train-station.json";
 import crewTrainStationCarts from "./sets/crew-train-station-carts.json";
@@ -181,7 +193,8 @@ export const sets: Record<string, SetDef> = createSets([
   kitchenNight, cardVault, ledgerRoom, cafeNight, lostAndFound, evidenceBoard, bookshopMorning,
   void1, blueprint1, space1, space2, lab1,
   scienceDawn, scienceTide, scienceCosmos, scienceLab,
-  explainerDawn, explainerTide, explainerCosmos, explainerLab, explainerCipher,
+  shortDawn, shortTide, shortCosmos, shortLab, shortPlaya, shortGlacier, shortCauseway, shortPulsar,
+  explainerDawn, explainerTide, explainerCosmos, explainerLab, explainerCipher, explainerCipherEmber, explainerCipherForest, explainerCipherOcean, explainerCipherPlum,
   crewTrainBay, crewTrainStation, crewTrainStationCarts, crewMeetingRoom, crewBackyardBbq,
   ...STORY_SETS,
 ]);

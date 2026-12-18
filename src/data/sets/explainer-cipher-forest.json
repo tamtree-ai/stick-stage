@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "explainer-cipher-forest",
+  "aspect": "16:9",
+  "kit": "abstract",
+  "palette": "explainer-cipher-forest",
+  "description": "Look 2.0 ground, deep green with mint and violet light: locks, safety, the fix. Same wash as explainer-cipher (pools, grain, vignette, digit rain). Pair with lettering \"modern\".",
+  "tags": [
+    "explainer",
+    "widescreen",
+    "dark",
+    "modern",
+    "maths",
+    "numbers",
+    "codes",
+    "cryptography",
+    "internet",
+    "forest"
+  ],
+  "groundY": 1080,
+  "figureHeightPx": 560,
+  "layers": [
+    {
+      "part": "cipher-wash"
+    }
+  ],
+  "marks": {
+    "left": 0.25,
+    "center": 0.5,
+    "right": 0.75
+  }
+}

@@ -36,8 +36,9 @@ export const withSymbolFallbacks = (family: string): string => [family, ...SYMBO
  * Skit lettering for titles, cards and figure labels.
  * `hand`: Kalam Bold (OFL), hand-lettered to sit with drawn stick figures (subtitles stay on the text font).
  * `modern`: Look 2.0 (2026-12). Every text voice has one job and nothing carries an outline:
- * Fraunces titles, Bricolage Grotesque body and subtitles, IBM Plex Mono numbers, Kalam only for
- * hand annotations. See `MODERN_FONTS`.
+ * Fraunces titles, Bricolage Grotesque display text (cards, figure labels), Inter subtitles, IBM Plex
+ * Mono numbers, Kalam only for hand annotations. See `MODERN_FONTS`. Owner 2026-12-06: subtitles are a
+ * plain reading face, never a display face.
  */
 export const LETTERINGS = ["sans", "hand", "modern"] as const;
 export type Lettering = (typeof LETTERINGS)[number];
@@ -48,10 +49,20 @@ export const MODERN_FONTS = {
   title: { family: "StickStage Title", file: "fonts/Fraunces-Variable.ttf", italic: "fonts/Fraunces-Italic-Variable.ttf", weight: "100 900" },
   display: { family: "StickStage Display", file: "fonts/BricolageGrotesque-Variable.ttf", weight: "200 800" },
   digits: { family: "StickStage Digits", file: "fonts/IBMPlexMono-SemiBold.ttf", weight: "600" },
+  /** Subtitles only: Inter, a quiet reading face. */
+  text: { family: "StickStage Reading", file: "fonts/Inter-Variable.ttf", weight: "100 900" },
 } as const;
 
+/**
+ * Opt-in poster face for kinetic titles and the held frame-0 card (TLT narrated shorts, 2026-12-11: the owner
+ * asked for a more solid title face than Fraunces). Big Shoulders Display (OFL), a heavy condensed sans, at 900.
+ * Only used where a skit asks for it (`headline` `face: "poster"`, `overlay.povFace: "poster"`); no default changes.
+ */
+export const POSTER_FONT = { family: "StickStage Poster", file: "fonts/BigShouldersDisplay-Variable.ttf", weight: "100 900" } as const;
+export const posterFont = (base: string): string => `"${POSTER_FONT.family}", ${base}`;
+
 /** A text voice under `lettering: "modern"`. */
-export type TypeRole = "title" | "display" | "digits" | "hand";
+export type TypeRole = "title" | "display" | "digits" | "hand" | "text";
 
 /** The `font-family` for a Look 2.0 voice; glyphs a face lacks fall through to `base`. */
 export const roleFont = (role: TypeRole, base: string): string =>

@@ -1,111 +1,171 @@
 {
  "biscuit-shell": {
-  "program": "b5c70a37a0949d7b",
+  "program": "5260598edd9594e6",
   "warnings": "4f53cda18c2baa0c",
   "check": "08121ed076e823d8"
  },
  "biscuit-shell-expressive": {
-  "program": "b5c70a37a0949d7b",
+  "program": "5260598edd9594e6",
   "warnings": "4f53cda18c2baa0c",
   "check": "08121ed076e823d8"
  },
  "coin-due": {
-  "program": "0aa225f08b658bd7",
+  "program": "951d86a6ad045f84",
   "warnings": "03e8bc313e262162",
   "check": "08121ed076e823d8"
  },
  "costco-margins": {
-  "program": "54059d3081f218e4",
+  "program": "d6705b536bd17dba",
   "warnings": "4f53cda18c2baa0c",
   "check": "29dc8814d75aa95c"
  },
+ "crew-act-busy": {
+  "program": "cdc4dff3abf64507",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "d6069f6585a618ca"
+ },
+ "crew-fridge-lasagne": {
+  "program": "92b19f17d4c39ad1",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "cbeee000da2e46e8"
+ },
  "crew-honey-trapped": {
-  "program": "d6221407a92e733d",
+  "program": "7253932da6f17ffe",
   "warnings": "4f53cda18c2baa0c",
   "check": "0465a0b375eebfcf"
  },
+ "crew-hr-heads-up": {
+  "program": "934fc0ccf75458ce",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "670093072fa8ba1c"
+ },
+ "crew-hr-heads-up-2": {
+  "program": "57b12f55ef878a4e",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "f0d4d66b851d1707"
+ },
  "crew-millionaire-at-94": {
-  "program": "d86e0bacc4f53123",
+  "program": "7a2be2f22d3d2b0a",
   "warnings": "4f53cda18c2baa0c",
   "check": "1d88a0d237e07324"
  },
+ "crew-on-mute": {
+  "program": "4af96c4c05922638",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "7d910b8ca02bdead"
+ },
  "crew-outlook-down": {
-  "program": "101cacda611abd72",
+  "program": "25cc1d2495fc70f5",
   "warnings": "4f53cda18c2baa0c",
   "check": "ec722d9746520a51"
  },
+ "crew-quick-chat": {
+  "program": "53c6e54ed04e0155",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "a2245b1887a899d8"
+ },
+ "crew-recap-email": {
+  "program": "aba2fe378bd17f4f",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "fe0c9759e281a01d"
+ },
+ "crew-recap-email-2": {
+  "program": "6d7ee3822d112a94",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "01c0fb15e7971d8f"
+ },
+ "crew-rehire-the-boss": {
+  "program": "32beea0d8e6c2bfb",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "b56a957199a517df"
+ },
+ "crew-share-price": {
+  "program": "0a087bbcc52b82ba",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "abe0ec6d55ef837d"
+ },
+ "crew-train-the-replacement": {
+  "program": "e0867946dfae9197",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "40b1ab56a553010b"
+ },
+ "crew-trained-on-ollie": {
+  "program": "21e426a02302a602",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "301689ea5745c8b9"
+ },
  "crew-we-launch-monday": {
-  "program": "f10f283cdc0dd5d8",
+  "program": "bb2a144b7f7394a4",
   "warnings": "4f53cda18c2baa0c",
   "check": "caa6d149f9011bdd"
  },
  "endowment-effect": {
-  "program": "1b61e651f98ea123",
+  "program": "870c2625e6a35d60",
   "warnings": "4f53cda18c2baa0c",
   "check": "d42f482d803f1b1b"
  },
  "exchange-lab": {
-  "program": "58a340b2359ef0e0",
+  "program": "c8dfb3b7c9779994",
   "warnings": "4f53cda18c2baa0c",
   "check": "e14438798daa9b2e"
  },
  "explainerlab": {
-  "program": "68f3780f64e47cb3",
+  "program": "2a918d59eb2b8c24",
   "warnings": "4f53cda18c2baa0c",
   "check": "11ac6076e746ef2b"
  },
  "fablelab": {
-  "program": "c50b87d5df3c6a41",
+  "program": "81e44e87eab70711",
   "warnings": "5e465fcbb2ef837f",
   "check": "5c85f92f597d64cd"
  },
  "family-meeting": {
-  "program": "24f26270aa628f3a",
+  "program": "df4ba24aec013004",
   "warnings": "4f53cda18c2baa0c",
   "check": "3c34af5dfc2eafec"
  },
  "familylab": {
-  "program": "b4f016754070c2ed",
+  "program": "49a586e4f24bd368",
   "warnings": "4f53cda18c2baa0c",
   "check": "ae17a333561a980f"
  },
  "fermi-paradox": {
-  "program": "e8be16e90dbbb903",
+  "program": "38c3a46c9457d7a8",
   "warnings": "496a5f9ec7f2bfb5",
   "check": "4dedd054901fe578"
  },
  "fine": {
-  "program": "9916947348ba3d40",
+  "program": "77647aa167cb5532",
   "warnings": "4f53cda18c2baa0c",
   "check": "669402bbfe7cfd69"
  },
  "fine-print": {
-  "program": "4a43eb6f0b88a714",
+  "program": "118a81b1e119aada",
   "warnings": "496a5f9ec7f2bfb5",
   "check": "1564daf2d793f4b2"
  },
  "glyph-check": {
-  "program": "cfe676336e7aa54a",
+  "program": "b2dfeed816b02b23",
   "warnings": "03e8bc313e262162",
   "check": "e9f3ae5184ccb26f"
  },
  "group-chat": {
-  "program": "96d68b6c7f0771c2",
+  "program": "fc7860f9b6a01547",
   "warnings": "4f53cda18c2baa0c",
   "check": "6880c8d3e6c9d4df"
  },
  "heavy-fall": {
-  "program": "2157edcfc8c66a4f",
+  "program": "b71f868a75b5d9b7",
   "warnings": "496a5f9ec7f2bfb5",
   "check": "0d9124025a40e469"
  },
  "interview-lab": {
-  "program": "686fd9d007d35f7b",
+  "program": "2e0b29f8ad737047",
   "warnings": "4f53cda18c2baa0c",
   "check": "0836bb1e325fc494"
  },
  "introvert": {
-  "program": "8ca90b209e9c4af7",
+  "program": "03a1633e6f8337c1",
   "warnings": "4f53cda18c2baa0c",
   "check": "c986840222c0e209"
  },
@@ -113,272 +173,127 @@
   "error": "36bc4b3ed5be803f"
  },
  "lost-balloon": {
-  "program": "1742571b665eda58",
+  "program": "87aa1d9cde570b45",
   "warnings": "4f53cda18c2baa0c",
   "check": "e1a28bf3511c6065"
  },
  "me-vs-me-lab": {
-  "program": "aa5734dbf6a29eb4",
+  "program": "9bb922d7093b91a5",
   "warnings": "4f53cda18c2baa0c",
   "check": "5cd2ccb04336b20e"
  },
  "menu-lab": {
-  "program": "2cff2ec6bd8db817",
+  "program": "17c49363600ac26c",
   "warnings": "4f53cda18c2baa0c",
   "check": "f5a28bba024a2442"
  },
  "moveslab": {
-  "program": "89b75e597630195f",
+  "program": "69810d7455abe7e9",
   "warnings": "4f53cda18c2baa0c",
   "check": "0ccbe05091bfc7d7"
  },
  "musiclab": {
-  "program": "401163f021fe19a0",
+  "program": "1c21ddd3037a282b",
   "warnings": "4f53cda18c2baa0c",
   "check": "e14438798daa9b2e"
  },
  "narratorlab": {
-  "program": "cf6c05a8a743cfa7",
+  "program": "4a425f6aaacad05e",
   "warnings": "4f53cda18c2baa0c",
   "check": "c32f63dc3c31d470"
  },
  "old-light": {
-  "program": "5899b5cc9ce763eb",
+  "program": "ee434960fcc2ff1d",
   "warnings": "496a5f9ec7f2bfb5",
   "check": "06770b6a7261422f"
  },
  "pov-monologue-lab": {
-  "program": "9c52d5d86cd6e04a",
+  "program": "1a4e1bede84c1a3a",
   "warnings": "4f53cda18c2baa0c",
   "check": "0f575d355e58d77d"
  },
  "props-lab": {
-  "program": "e1298f49a0c6b513",
+  "program": "ef5d6f150c27056c",
   "warnings": "4f53cda18c2baa0c",
   "check": "57aa0751b8fd5a0e"
  },
  "proto-flow": {
-  "program": "44022849a107121b",
+  "program": "d51e4fb7fd8eacf7",
   "warnings": "3810167613b3ba39",
   "check": "034add6ab6ff3d78"
  },
  "proto-handed": {
-  "program": "60a09192df5cf903",
+  "program": "91118b4baa1db916",
   "warnings": "3810167613b3ba39",
   "check": "034add6ab6ff3d78"
  },
  "sceneslab": {
-  "program": "8e8ccda65b97b111",
+  "program": "cf9a7550032bb515",
   "warnings": "4f53cda18c2baa0c",
   "check": "5467eed9bc39b1a1"
  },
  "serieslab": {
-  "program": "a28a8d91e3515ddf",
+  "program": "837945f1c8b7cc85",
   "warnings": "4f53cda18c2baa0c",
   "check": "e0ee8ffe9efefbd1"
  },
  "signlab": {
-  "program": "e54cb210144aa93c",
+  "program": "1de603e5dc4139a0",
   "warnings": "4f53cda18c2baa0c",
   "check": "9d64d183b1b43764"
  },
  "slow-electrons": {
-  "program": "2ecf4a7a35401c78",
+  "program": "fd4e5b0a5629dcf3",
   "warnings": "496a5f9ec7f2bfb5",
   "check": "d33e65cbeb0aaf1c"
  },
  "split-evenly": {
-  "program": "96bb065ccd001123",
+  "program": "106d548d60a6db4b",
   "warnings": "4f53cda18c2baa0c",
   "check": "b7fc20b6b37122bf"
  },
  "terms-and-conditions": {
-  "program": "f10dc11dcea081f5",
+  "program": "243e14196c1ae592",
   "warnings": "4f53cda18c2baa0c",
   "check": "4546e6d902b40d29"
  },
  "text-slam-lab": {
-  "program": "0c63aeb13c00ef4e",
+  "program": "39d3a26f5bbc1637",
   "warnings": "4f53cda18c2baa0c",
   "check": "0f575d355e58d77d"
  },
  "the-drawer": {
-  "program": "cc7b000252f20db3",
+  "program": "8c2383f73a41e634",
   "warnings": "4f53cda18c2baa0c",
   "check": "fff37b23977e88b0"
  },
  "the-drawer-cover": {
-  "program": "aa70d426f8c6772c",
+  "program": "0bdb1f634cdb910a",
   "warnings": "4f53cda18c2baa0c",
   "check": "88a48565563d679a"
  },
  "the-drawer-short": {
-  "program": "1ca51b5f2bd20e9d",
+  "program": "a74b0e6d1c455aa7",
   "warnings": "4f53cda18c2baa0c",
   "check": "27505e9101ad8a37"
  },
  "the-drawer-short-cover": {
-  "program": "f8141bc2d08f9921",
+  "program": "428eda1d3081cc7c",
   "warnings": "4f53cda18c2baa0c",
   "check": "85243ecbd14aae63"
  },
  "the-list-s01e01": {
-  "program": "edb4d80cfa244712",
+  "program": "24a68577c287e7d5",
   "warnings": "4f53cda18c2baa0c",
   "check": "9a34567e9ffcb171"
  },
  "thoughtlab": {
-  "program": "21d870c54a341750",
+  "program": "5b26b13394e0ee1c",
   "warnings": "4f53cda18c2baa0c",
   "check": "e14438798daa9b2e"
  },
- "tlt-2026-11-12-01-dinosaur-day": {
-  "program": "2e7533f73d631db1",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "e8bada0b43b53199"
- },
- "tlt-2026-11-12-02-moon-leaving": {
-  "program": "1e8eab4576976726",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-03-sixty-one-seconds": {
-  "program": "87519c70d88c5171",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-04-shortest-day": {
-  "program": "8f0004171423a6fd",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "ce237c134be87aaf"
- },
- "tlt-2026-11-12-05-tide-brake": {
-  "program": "aac5d4f8f707dbbb",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-06-wrong-eclipse": {
-  "program": "89797d1671dd082e",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-07-gps-einstein": {
-  "program": "61e5176d3aeba8f6",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "32696c100e542188"
- },
- "tlt-2026-11-12-08-melting-ice": {
-  "program": "769f748015675691",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-09-coral-calendar": {
-  "program": "7164d08a4b858c3f",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-10-leap-crash": {
-  "program": "dc17cbd9ac6c814a",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-11-quake-day": {
-  "program": "c006347b1a6f1b11",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-12-day-tug-of-war": {
-  "program": "a4cc069c7e335209",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-12-summer-myth": {
-  "program": "94f2087992f1e7c7",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "32696c100e542188"
- },
- "tlt-2026-11-12-13-caesium-second": {
-  "program": "98034a83535ee533",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-12-14-deep-day": {
-  "program": "405d6c11c602bf87",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "32696c100e542188"
- },
- "tlt-2026-11-19-01-ussher-4004": {
-  "program": "d3ea2dd3b7c7d418",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-19-02-kelvin-tea": {
-  "program": "3e083d23e2dbcb32",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-19-03-perry-flaw": {
-  "program": "2333b48c7216f97c",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-19-04-uranium-clock": {
-  "program": "d1c1c37870667856",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-19-05-meteorite-age": {
-  "program": "0615daaf0a7bf5ed",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "f5121f4bca748da9"
- },
- "tlt-2026-11-19-06-lead-in-his-hair": {
-  "program": "51f5a8dcf25686ea",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "e8bada0b43b53199"
- },
- "tlt-2026-11-19-07-petrol-2021": {
-  "program": "de97dab2b40437be",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-2026-11-19-08-oldest-crystal": {
-  "program": "804906c693862fd7",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "08121ed076e823d8"
- },
- "tlt-age-of-the-earth-cover": {
-  "program": "772ef65ff97b2aed",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "09b310c3bd1ec56a"
- },
- "tlt-age-of-the-earth-long": {
-  "program": "6e83b2cf49120c8b",
-  "warnings": "496a5f9ec7f2bfb5",
-  "check": "0307dbf85093e504"
- },
- "tlt-lengthening-day-cover": {
-  "program": "23f515dbb2653f84",
-  "warnings": "4f53cda18c2baa0c",
-  "check": "bf088c6a91183fa5"
- },
- "tlt-lengthening-day-long": {
-  "program": "e4b1cc88070cbc83",
-  "warnings": "ae4d86b2889903b3",
-  "check": "4379f7debd00c79c"
- },
- "tlt-mirror-molecules-cover": {
-  "program": "49a550ec0a20c68e",
-  "warnings": "dac86459c56c22c0",
-  "check": "476546d4205c06b5"
- },
- "tlt-mirror-molecules-long": {
-  "program": "7c82fbccc5af7a7c",
-  "warnings": "554db476ba0760c3",
-  "check": "cbde8f8681feb803"
- },
  "triolab": {
-  "program": "b0679753a51f8699",
+  "program": "057bdfab9a5800e1",
   "warnings": "4f53cda18c2baa0c",
   "check": "8c71448289329605"
  }

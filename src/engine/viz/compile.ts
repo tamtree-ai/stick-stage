@@ -10,6 +10,8 @@ import { resolveMapViews } from "./map";
 import { slotRect } from "./slots";
 import { figureAnchor, figureUnit } from "./geometry";
 import { FIGURE_PARAMS, type FigureKind } from "./params";
+import type { ResolvedPack } from "./packs/contract";
+import { packSchemaFor } from "./packs/params";
 import type { Figure, FigureCue, Reveal } from "./schema";
 import { mergeParams, type FigureKey, type FigureTrack, type Params } from "./track";
 import type { Typeset } from "./typeset";
@@ -18,6 +20,8 @@ export type FigureLib = {
   /** TeX → typeset SVG (from prep's `generated/equations.json`). */
   equations?: Readonly<Record<string, Typeset>>;
   images?: Readonly<Record<string, ImageDef>>;
+  /** Figure packs prep fetched for this skit (`generated/packs.json`), by ref. */
+  packs?: Readonly<Record<string, ResolvedPack>>;
 };
 
 /** A cue with its resolved frame and JSON path. */
@@ -70,8 +74,10 @@ export const compileFigures = (args: {
         message: `duplicate figure id "${id}"`,
       }),
   );
-  const checkParams = (kind: string, raw: Params, at: string): Params | undefined => {
-    const r = FIGURE_PARAMS[kind as FigureKind].safeParse(raw);
+  const checkParams = (fig: Pick<Figure, "kind" | "pack">, raw: Params, at: string, figAt: string): Params | undefined => {
+    const schema = fig.pack ? packSchemaFor(fig.pack, fig.kind, lib.packs, `${figAt}.pack`, diags) : FIGURE_PARAMS[fig.kind as FigureKind];
+    if (!schema) return undefined;
+    const r = schema.safeParse(raw);
     if (r.success) return r.data as Params;
     diags.push(...issuesToDiags(r.error.issues, at));
     return undefined;
@@ -98,18 +104,11 @@ export const compileFigures = (args: {
       });
     const start = splitLabel(fig.state ? (states[fig.state] ?? {}) : {});
     let raw = mergeParams(fig.params, start.params);
-    const base = checkParams(
-      fig.kind,
-      raw,
-      fig.state ? `${at}.states.${fig.state}` : `${at}.params`,
-    );
-    for (const [name, patch] of Object.entries(states))
-      if (name !== fig.state)
-        checkParams(
-          fig.kind,
-          mergeParams(fig.params, splitLabel(patch).params),
-          `${at}.states.${name}`,
-        );
+    const base = checkParams(fig, raw, fig.state ? `${at}.states.${fig.state}` : `${at}.params`, at);
+    // One pack diagnostic per figure is enough: a pack figure's other states are checked once its pack resolved.
+    if (base || !fig.pack)
+      for (const [name, patch] of Object.entries(states))
+        if (name !== fig.state) checkParams(fig, mergeParams(fig.params, splitLabel(patch).params), `${at}.states.${name}`, at);
     if (!base) return;
     const box = fig.slot ? slotRect(fig.slot, width, height) : fig.at;
     const rect = {
@@ -121,6 +120,7 @@ export const compileFigures = (args: {
     const track: FigureTrack = {
       id: fig.id,
       kind: fig.kind,
+      ...(fig.pack ? { pack: fig.pack, anchors: lib.packs?.[fig.pack]?.manifest.kinds[fig.kind]?.anchors } : {}),
       rect,
       layer: fig.layer,
       base,
@@ -133,13 +133,13 @@ export const compileFigures = (args: {
     const revealFrames = (style: Reveal, ms?: number) => {
       if (ms !== undefined) return msToFrame(ms, fps);
       const n =
-        fig.kind === "equation" && track.typeset ? Math.max(1, track.typeset.parts.length) : 1;
+        !fig.pack && fig.kind === "equation" && track.typeset ? Math.max(1, track.typeset.parts.length) : 1;
       return msToFrame(
-        REVEAL_MS[style] * (fig.kind === "equation" ? Math.min(3, 0.35 * n + 0.3) : 1),
+        REVEAL_MS[style] * (!fig.pack && fig.kind === "equation" ? Math.min(3, 0.35 * n + 0.3) : 1),
         fps,
       );
     };
-    if (fig.kind === "equation") {
+    if (!fig.pack && fig.kind === "equation") {
       const tex = base.tex as string;
       const ts = lib.equations?.[tex];
       // No cache at all (an in-process check): a warning; a cache without this TeX (a render): an error.
@@ -162,7 +162,7 @@ export const compileFigures = (args: {
             expected: "a second equation figure, shown on a cue",
           });
     }
-    if (fig.kind === "image") {
+    if (!fig.pack && fig.kind === "image") {
       const img = lib.images?.[base.image as string];
       if (!img)
         diags.push({
@@ -233,11 +233,7 @@ export const compileFigures = (args: {
         style = cue.style;
       } else patch = bind(cue.params, `${path}.params`);
       raw = mergeParams(raw, patch);
-      const params = checkParams(
-        fig.kind,
-        raw,
-        cue.do === "set" ? `${path}.params` : `${at}.states.${cue.do === "state" ? cue.state : ""}`,
-      );
+      const params = checkParams(fig, raw, cue.do === "set" ? `${path}.params` : `${at}.states.${cue.do === "state" ? cue.state : ""}`, at);
       if (!params) continue;
       track.keys.push({
         frame: f,
@@ -269,7 +265,7 @@ export const compileFigures = (args: {
   // Callouts that point at another figure's anchor ("orbit.perihelion").
   const unit = figureUnit(width, height);
   for (const t of tracks) {
-    if (t.kind !== "callout" || typeof t.base.target !== "string") continue;
+    if (t.pack || t.kind !== "callout" || typeof t.base.target !== "string") continue;
     const [fid, anchor] = (t.base.target as string).split(".");
     const target = tracks.find((x) => x.id === fid);
     const pt = target ? figureAnchor(target, anchor, unit) : undefined;

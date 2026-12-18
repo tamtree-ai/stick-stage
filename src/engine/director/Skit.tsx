@@ -1,10 +1,10 @@
 import React from "react";
-import { subtitleSpec } from "../text/layout";
+import { POV, subtitleSpec } from "../text/layout";
 import { AbsoluteFill, Html5Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import type { Library } from "../rig/actorState";
 import type { SetDef } from "../set/schema";
 import type { Finish } from "../shots/finishKinds";
-import { letteringFont, roleFont, type Lettering } from "../text/fonts";
+import { letteringFont, posterFont, roleFont, type Lettering } from "../text/fonts";
 import { Stage } from "../shots/Stage";
 import { OtsShoulder } from "../shots/OtsShoulder";
 import { CastLabels } from "../text/CastLabels";
@@ -46,14 +46,19 @@ export type SkitProps = {
 export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fontFamily, showLabels, audio = true, finish, lettering, views }) => {
   const frame = useCurrentFrame();
   const titleFont = letteringFont(lettering, fontFamily);
-  // Look 2.0: subtitles and body text move to the display face; nothing carries an outline.
+  // Look 2.0: body text moves to the display face, subtitles to the reading face; nothing carries an outline.
   const modern = lettering === "modern";
   const bodyFont = modern ? roleFont("display", fontFamily) : fontFamily;
+  const captionFont = modern ? roleFont("text", fontFamily) : fontFamily;
   const { width: W, height: H, fps } = tl;
   const actors = stageActorsAt(lib, tl.cast, set, frame, fps, W);
   const camera = cameraAt(tl, frame);
   const shot = shotAt(tl, frame);
   const slamUp = tl.slams.some((s) => frame >= s.from - 4 && frame < s.to);
+  // A kinetic `headline` is the caption while it is up (series 009 hook): subtitles step aside so no word shows twice.
+  // A narrated short's held top card is the only text while it is up.
+  const povHeld = !!tl.pov?.held && frame >= tl.pov.from && frame < tl.pov.to;
+  const headlineUp = (tl.figures ?? []).some((f) => f.kind === "headline" && f.spans.some((s) => frame >= s.show.frame && (!s.hide || frame < s.hide.frame)));
   // The POV card sits where a face close-up puts the head, so it steps aside on face shots.
   const faceShot = FACE_FRAMINGS.includes(shot.framing);
   // Over the shoulder: the listener leaves the stage and comes back as the foreground shoulder.
@@ -90,7 +95,7 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
         minY={safeArea.top * H}
         fontFamily={fontFamily}
       />
-      {tl.pov && !faceShot ? <PovCard text={tl.pov.text} frame={frame} from={tl.pov.from} to={tl.pov.to} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} /> : null}
+      {tl.pov && !faceShot ? <PovCard text={tl.pov.text} frame={frame} from={tl.pov.from} to={tl.pov.to} held={tl.pov.held} {...(tl.pov.held ? { fontSize: POV.heldFontSize } : {})} {...(tl.pov.face === "poster" ? { weight: 900 } : {})} width={W} height={H} safeArea={safeArea} fontFamily={tl.pov.face === "poster" ? posterFont(fontFamily) : titleFont} direction={direction} /> : null}
       {tl.card ? <CardText card={tl.card} title={tl.card.lines.join("\n")} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} modern={modern} /> : null}
       {tl.lists.map((l, i) => (
         <ListText key={`list-${i}`} list={l} frame={frame} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} modern={modern} />
@@ -100,11 +105,11 @@ export const Skit: React.FC<SkitProps> = ({ timeline: tl, lib, set, safeArea, fo
       {/* Black under the overlays: title cards and series views are meant to sit on black. */}
       <Blackout tl={tl} frame={frame} />
       <Overlays events={tl.overlays} views={views} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} fontFamily={fontFamily} titleFont={titleFont} picture={{ top: bar, height: H - 2 * bar }} />
-      <Subtitles hidden={slamUp} {...subtitleSpec(tl.directing)} {...(modern ? { look: "modern" as const } : {})} {...tl.captionSpot} pages={tl.pages} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} style={{ fontFamily: bodyFont }} narratorStyle={tl.narratorCaption} direction={tl.direction} />
+      <Subtitles hidden={slamUp || headlineUp || povHeld} {...subtitleSpec(tl.directing)} {...(modern ? { look: "modern" as const } : {})} {...tl.captionSpot} pages={tl.pages} frame={frame} fps={fps} width={W} height={H} safeArea={safeArea} style={{ fontFamily: captionFont }} narratorStyle={tl.narratorCaption} direction={tl.direction} />
       {tl.slams.map((s, i) => (
         <SlamText key={i} seed={`${tl.title}-${i}`} text={s.text} frame={frame} from={s.from} to={s.to} width={W} height={H} safeArea={safeArea} fontFamily={titleFont} direction={direction} modern={modern} />
       ))}
-      {credits.length ? <CreditLine text={credits.join(" · ")} width={W} height={H} safeArea={safeArea} fontFamily={modern ? roleFont("digits", fontFamily) : fontFamily} modern={modern} /> : null}
+      {credits.length ? <CreditLine text={credits.join(" · ")} top={tl.creditAt === "top"} width={W} height={H} safeArea={safeArea} fontFamily={modern ? roleFont("digits", fontFamily) : fontFamily} modern={modern} /> : null}
       {showLabels ? <QaOverlay tl={tl} lib={lib} set={set} safeArea={safeArea} camera={camera} frame={frame} /> : null}
       {showLabels ? <SkitLabel tl={tl} frame={frame} /> : null}
     </AbsoluteFill>
