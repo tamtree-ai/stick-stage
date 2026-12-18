@@ -12,6 +12,7 @@ import type { SafeArea } from "../text/safeArea";
 import { PreparedVoiceSchema } from "../voice/schema";
 import { EquationCacheSchema } from "../viz/typeset";
 import type { ImageDef } from "../viz/images";
+import { PackCacheSchema, packRefsOf, type ResolvedPack } from "../viz/packs/contract";
 
 /** Props of the skit composition the consumer registers (`skit` = folder under their skits dir). */
 export const skitCompositionSchema = z.object({
@@ -22,6 +23,8 @@ export const skitCompositionSchema = z.object({
   omitHook: z.boolean().optional(),
   /** BCP 47 dub (`skit.i18n`) to compile. */
   lang: z.string().min(2).max(16).optional(),
+  /** Figure packs the skit names, with their code (set by `calculateMetadata` from `generated/packs.json`). */
+  packs: z.custom<ResolvedPack[]>().optional(),
 });
 export type SkitCompositionProps = z.infer<typeof skitCompositionSchema>;
 
@@ -60,9 +63,14 @@ export const calculateStickStageMetadata =
     const voice = voiceJson === undefined ? undefined : PreparedVoiceSchema.parse(voiceJson);
     const eqJson = await ctx.load(`${base}/generated/equations.json`);
     const equations = eqJson === undefined ? {} : EquationCacheSchema.parse(eqJson).equations;
-    const compiled = compileSkit({ skit, voice, lib: ctx.lib, sets: ctx.sets, sfx: ctx.sfx, music: ctx.music, reactions: ctx.reactions, safeArea: ctx.safeArea, series: ctx.series, lang: props.lang, figures: { equations, images: ctx.images }, formats: ctx.formats });
+    // Figure packs: prep fetched them into the skit folder; only the ones this skit names ride along.
+    const refs = packRefsOf(skit);
+    const packJson = refs.length ? await ctx.load(`${base}/generated/packs.json`) : undefined;
+    const cached = packJson === undefined ? {} : PackCacheSchema.parse(packJson).packs;
+    const packs = refs.flatMap((r) => (cached[r] ? [cached[r]] : []));
+    const compiled = compileSkit({ skit, voice, lib: ctx.lib, sets: ctx.sets, sfx: ctx.sfx, music: ctx.music, reactions: ctx.reactions, safeArea: ctx.safeArea, series: ctx.series, lang: props.lang, figures: { equations, images: ctx.images, packs: cached }, formats: ctx.formats });
     if (compiled.warnings.length) console.warn(formatDiagnostics(compiled.warnings));
     const hook = compiled.program.hook;
     const program = props.omitHook && hook ? { ...compiled.program, hook: undefined, durationInFrames: compiled.program.durationInFrames - hook.prefixFrames + hook.transitionFrames } : compiled.program;
-    return { durationInFrames: program.durationInFrames, fps: program.fps, width: program.width, height: program.height, props: { ...props, program } };
+    return { durationInFrames: program.durationInFrames, fps: program.fps, width: program.width, height: program.height, props: { ...props, program, ...(packs.length ? { packs } : {}) } };
   };

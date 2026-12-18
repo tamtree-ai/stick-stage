@@ -49,7 +49,7 @@ export const GENERIC_ANCHORS = ["center", "top", "bottom", "left", "right"] as c
 
 /** Named points on a figure, box-local px. */
 export const localAnchors = (
-  f: Pick<FigureTrack, "kind" | "rect" | "base" | "typeset">,
+  f: Pick<FigureTrack, "kind" | "rect" | "base" | "typeset" | "pack" | "anchors">,
   unit: number,
 ): Record<string, { x: number; y: number }> => {
   const { w, h } = f.rect;
@@ -60,6 +60,11 @@ export const localAnchors = (
     left: { x: 0, y: h / 2 },
     right: { x: w, y: h / 2 },
   };
+  // A pack kind's anchors come from its manifest; the built-in branches below are for built-in kinds only.
+  if (f.pack) {
+    for (const [name, [fx, fy]] of Object.entries(f.anchors ?? {})) out[name] = { x: fx * w, y: fy * h };
+    return out;
+  }
   const fs = figureFontSize(f.rect, unit);
   const p = f.base;
   if (f.kind === "orbit") {
@@ -112,7 +117,7 @@ export const localAnchors = (
 
 /** A figure anchor in stage px (`undefined` when the figure has no such point). */
 export const figureAnchor = (
-  f: Pick<FigureTrack, "kind" | "rect" | "base" | "typeset">,
+  f: Pick<FigureTrack, "kind" | "rect" | "base" | "typeset" | "pack" | "anchors">,
   name: string | undefined,
   unit: number,
 ): { x: number; y: number } | undefined => {

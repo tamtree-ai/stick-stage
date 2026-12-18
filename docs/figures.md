@@ -7,6 +7,8 @@ credited NASA / ESA images. They sit on the stage next to the cast, under the sa
 Code: `src/engine/viz/`. Lab: `pnpm render VizLab out/VizLab.mp4` (every kind, with its cues).
 Watch it as video; motion is the point.
 
+Kinds that aren't built in come from **figure packs**: a figure names one as `"pack": "explainers@1.0.0"` and the engine loads it per render, no rebuild. See `docs/figure-packs.md`.
+
 ## Where they go
 
 A scene lists its figures (a single-scene skit puts `figures` at the top level):

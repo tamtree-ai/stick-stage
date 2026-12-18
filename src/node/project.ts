@@ -4,6 +4,7 @@ import path from "node:path";
 import { applyLanguage, checkSkit, compileSkit, parseSkit, placeholderVoice, PreparedVoiceSchema, skitLines, type CheckReport, type CompileResult, type Fingerprint, type Library, type MusicManifest, type Program, type ReactionTable, type SafeArea, type SeriesStyle, type SetDef, type SfxManifest, type Timeline, type ImageDef, type Pronunciation, type FormatPlugin } from "../engine/core";
 import type { Workspace } from "./workspace";
 import { prepEquations } from "./figures";
+import { loadPacks, prepPacks, type PackStore } from "./packs";
 
 export type Project = {
   ws: Workspace;
@@ -22,6 +23,8 @@ export type Project = {
   pronunciations?: readonly Pronunciation[];
   /** Format plugins (`src/formats`) skits may name in `format`. */
   formats?: readonly FormatPlugin[];
+  /** Where figure packs are fetched from (`STICKSTAGE_PACK_STORE`); unset → only built-in kinds and packs already in `generated/packs.json`. */
+  packStore?: PackStore;
 };
 
 export const isSkit = (p: Project, id: string) => fs.existsSync(path.join(p.ws.skitDir(id), "skit.json"));
@@ -39,11 +42,14 @@ export const compileSkitIn = (p: Project, id: string, extra?: { lang?: string; c
       : undefined;
   // Equations are typeset here too (hash-cached), so a compile never waits on a separate prep.
   const { equations } = prepEquations(dir, skit);
-  const r = compileSkit({ skit, voice, lib: p.lib, sets: p.sets, sfx: p.sfx, music: p.music, reactions: p.reactions, safeArea: p.safeArea, series: p.series, lang: extra?.lang, figures: { equations, images: p.images }, formats: p.formats });
+  const r = compileSkit({ skit, voice, lib: p.lib, sets: p.sets, sfx: p.sfx, music: p.music, reactions: p.reactions, safeArea: p.safeArea, series: p.series, lang: extra?.lang, figures: { equations, images: p.images, packs: loadPacks(dir) }, formats: p.formats });
   fs.mkdirSync(path.join(dir, "generated"), { recursive: true });
   fs.writeFileSync(path.join(dir, "generated/timeline.json"), JSON.stringify(r.program));
   return r;
 };
+
+/** Fetch the figure packs `skit.json` names into `generated/packs.json` (before compile; async, unlike it). */
+export const prepPacksIn = (p: Project, id: string) => prepPacks(p.ws.skitDir(id), p.packStore);
 
 /** Self-check a compiled skit; writes `generated/check.json`. */
 export const checkSkitIn = (p: Project, id: string, result: CompileResult, history?: readonly Fingerprint[]): CheckReport => {

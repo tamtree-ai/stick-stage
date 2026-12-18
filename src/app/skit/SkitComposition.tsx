@@ -1,5 +1,6 @@
 import React from "react";
 import { SkitProgram } from "../../engine";
+import { PackGate } from "./PackGate";
 import { library, safeArea, sets } from "../../data";
 import { formatViews } from "../../formats/views";
 import { WIDE_SAFE_AREA } from "../../engine/text/safeArea";
@@ -13,7 +14,11 @@ const familyOf = (language: string | undefined): string => {
 };
 
 /** A skit from `public/skits/<id>/skit.json`, compiled in `calculateSkitMetadata`. */
-export const SkitComposition: React.FC<SkitCompositionProps> = ({ program, showLabels }) => {
+export const SkitComposition: React.FC<SkitCompositionProps> = ({ program, showLabels, packs }) => {
   if (!program) throw new Error("Skit: program missing (calculateMetadata did not run)");
-  return <SkitProgram program={program} sets={sets} lib={library} safeArea={program.width > program.height ? WIDE_SAFE_AREA : safeArea} fontFamily={familyOf(program.scenes[0]?.timeline.language)} showLabels={showLabels} views={formatViews} />;
+  return (
+    <PackGate packs={packs}>
+      <SkitProgram program={program} sets={sets} lib={library} safeArea={program.width > program.height ? WIDE_SAFE_AREA : safeArea} fontFamily={familyOf(program.scenes[0]?.timeline.language)} showLabels={showLabels} views={formatViews} />
+    </PackGate>
+  );
 };

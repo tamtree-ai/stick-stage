@@ -329,3 +329,14 @@ Plan: `../planning/2026-10-02-toon-characters/plan.md` (owner approved the v2 lo
 - New moods `lowkey` and `window` carry a screen-space key-light pool; existing moods are unchanged.
 - Every new field is optional and absent from old timelines: the golden snapshot is unchanged for
   every skit but `serieslab`, which was rewritten.
+
+## 2026-12-18: figure packs (kinds outside the engine; doc: docs/figure-packs.md)
+
+- **A figure names its pack at an exact version** (`"pack": "explainers@1.4.0"`). No ranges and no `latest`: an old skit renders the code it was made with, forever, and published versions are immutable (same version with different bytes is refused at publish).
+- **The engine learns kinds per job, not per build.** `FIGURE_PARAMS` stays the built-in set. A pack kind's params are checked against its published JSON Schema (`z.fromJSONSchema`), with the same diagnostics paths, and its drawer is registered when the pack's code is imported. `kind` without `pack` must still be built-in.
+- **Core rule 3 holds for the browser.** Node fetches packs (prep: `prepPacks`, before compile, in the service, Lambda, fan-out workers and `pnpm render`/`compile`), checks the code's SHA-256 against the manifest and writes `generated/packs.json`. The composition imports the code from that local copy (`data:` URL), so a render tab makes no request and the bucket needs no CORS. `/validate` fetches schemas only.
+- **`ENGINE_API` (now 1) is the figure contract**: `PackDrawProps` + the `@stickstage/pack` helpers. The manifest records it, and fetch, validate, compile and import all refuse a mismatch before the render starts. `/catalog` offers only the newest version of each pack this engine can draw.
+- **Packs never bundle React or engine code.** The build maps `react`, `react/jsx-runtime` and `@stickstage/pack` onto a host object the engine sets before import, so a pack draws with the rendering engine's React and helpers; importing `remotion` or `stickstage` fails the build.
+- **The load gate is app code** (`src/app/skit/PackGate.tsx`): Remotion's `delayRender` + state hold, kept out of `src/engine`, which has no state hooks. A pack that fails to load cancels the render; a pack figure without its drawer throws. Never a blank figure.
+- **`/catalog` gains `figures`** (built-in kinds + the pack index, re-read each minute). The registry `version` is unchanged by packs: the skit pins pack versions itself.
+- Not built: a separate packs repo and a live store. `packs/explainers` (kind `tally`) lives here as the starter and the test fixture; the CI workflow is a template in the doc. The Lambda needs `STICKSTAGE_PACK_STORE` in its environment before a pack skit renders there.

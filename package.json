@@ -23,6 +23,7 @@
     "voice:openrouter": "tsx scripts/voice-openrouter.ts",
     "prep": "tsx scripts/prep.ts",
     "compile": "tsx scripts/compile.ts",
+    "packs": "tsx scripts/packs.ts",
     "check": "tsx scripts/check.ts",
     "direct": "tsx scripts/direct.ts",
     "batch": "tsx scripts/batch.ts",

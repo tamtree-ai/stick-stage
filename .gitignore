@@ -12,3 +12,6 @@ __pycache__/
 
 # Thin Lines Theory channel content: built from the private planning library, never committed
 public/skits/tlt-*/
+
+# Built figure packs (pnpm packs build)
+/dist/

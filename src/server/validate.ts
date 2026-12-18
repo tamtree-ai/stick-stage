@@ -5,6 +5,7 @@
  */
 import { buildCatalog, catalogVersion, checkDraft, fromPremise, parseBrief, parseSkit, premiseFromReply, repairPrompt, ReplyError, skitFromReply, SkitError, voiceOf, writerWorld, type CheckReport, type Diagnostic, type skitLines } from "../engine/core";
 import type { Project } from "../node";
+import type { ResolvedPack } from "../engine/core";
 import { typesetForCheck } from "./typesetCheck";
 import { deliveryFor, performedText, pronunciationsFor, type Pronunciation } from "../engine/core";
 
@@ -58,7 +59,7 @@ const pin = (version: string, got: unknown) => {
 };
 
 /** `{ premise }` or `{ skit }` as before, or `{ reply, brief }` / `{ reply, skit }` for a model's words. */
-export const validate = (p: Project, body: unknown, notes: Readonly<Record<string, string>> = {}): ValidateResult => {
+export const validate = (p: Project, body: unknown, notes: Readonly<Record<string, string>> = {}, packs: Readonly<Record<string, ResolvedPack>> = {}): ValidateResult => {
   const input = (body ?? {}) as { premise?: unknown; skit?: unknown; reply?: unknown; brief?: unknown; catalog_version?: unknown };
   const hasReply = typeof input.reply === "string";
   const hasBrief = input.brief !== undefined;
@@ -102,7 +103,7 @@ export const validate = (p: Project, body: unknown, notes: Readonly<Record<strin
       skit = turned.skit;
       corrected = turned.warnings;
     } else if (hasPremise) skit = fromPremise(input.premise, p.lib, p.sets);
-    const d = checkDraft(skit, p, { figures: { equations: typesetForCheck(skit), images: p.images }, formats: p.formats, music: p.music });
+    const d = checkDraft(skit, p, { figures: { equations: typesetForCheck(skit), images: p.images, packs }, formats: p.formats, music: p.music });
     return {
       ok: d.ok,
       catalogVersion: version,
@@ -129,4 +130,14 @@ export const validate = (p: Project, body: unknown, notes: Readonly<Record<strin
     if (e instanceof SkitError) throw new HttpError(422, "invalid-skit", "the skit or premise has errors", { diagnostics: e.diagnostics });
     throw e;
   }
+};
+
+/**
+ * Every figure-pack ref anywhere in a request body, including inside a model's reply text (whose JSON
+ * is still a string here, quotes escaped). Over-matching only fetches a schema that goes unused.
+ */
+export const packRefsInBody = (body: unknown): string[] => {
+  const text = JSON.stringify(body ?? null);
+  const re = /\\*"pack\\*"\s*:\s*\\*"([a-z][a-z0-9-]{0,39}@\d+\.\d+\.\d+)\\*"/g;
+  return [...new Set([...text.matchAll(re)].map((m) => m[1]!))].sort();
 };

@@ -44,6 +44,7 @@ import type {
   WaveP,
 } from "./params";
 import type { VizTheme } from "./theme";
+import { PackFigure } from "./packs/runtime";
 import { activeSpan, evalFigure, strikeRedraw, type FigureTrack, type Params } from "./track";
 
 export type FiguresProps = {
@@ -76,6 +77,7 @@ const Body: React.FC<{
   const fs = fontSize(f, unit);
   const common = { w, h, theme, reveal, t, fontFamily, unit };
   const as = <P,>(): DrawProps<P> => ({ ...common, p: params as P });
+  if (f.pack) return <PackFigure {...common} pack={f.pack} kind={f.kind} params={params} fs={fs} id={f.id} frame={frame} fps={fps} />;
   switch (f.kind) {
     case "plot":
       return <Plot {...as<PlotP>()} fs={fs} />;

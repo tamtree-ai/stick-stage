@@ -15,7 +15,8 @@
     "isolatedModules": true,
     "noEmit": true,
     "lib": ["DOM", "ES2022"],
-    "types": ["node"]
+    "types": ["node"],
+    "paths": { "@stickstage/pack": ["./src/engine/viz/packs/authoring.ts"] }
   },
-  "include": ["src", "scripts", "tests", "lambda", "remotion.config.ts", "vitest.config.ts", "eslint.config.js"]
+  "include": ["src", "packs", "scripts", "tests", "lambda", "remotion.config.ts", "vitest.config.ts", "eslint.config.js"]
 }

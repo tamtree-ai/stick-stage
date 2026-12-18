@@ -8,7 +8,7 @@
  * Self-check errors are reported as warnings, because frame timing only exists once the real
  * voices do, and the render checks again then.
  */
-import type { Project } from "../src/node";
+import { fetchPacks, PackError, type Project } from "../src/node";
 import { HttpError } from "../src/server/http";
 import { parseSubmission } from "../src/server/submit";
 import { validate } from "../src/server/validate";
@@ -47,9 +47,11 @@ export const checkOnly = async (project: Project, input: { skit?: unknown; voice
   }
   let draft;
   try {
-    draft = validate(project, { skit: input.skit });
+    const packs = await fetchPacks(project.packStore, input.skit, { code: false });
+    draft = validate(project, { skit: input.skit }, {}, packs);
   } catch (e) {
     if (e instanceof HttpError) return checked(refusal(e));
+    if (e instanceof PackError) return checked([{ level: "error", message: e.message, check: e.code, path: "items[0].json.skit" }]);
     throw e;
   }
   const warnings = toFindings(draft.warnings.map((d) => ({ ...d, path: d.path ? `skit.${d.path}` : undefined })));

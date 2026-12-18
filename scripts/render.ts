@@ -15,7 +15,7 @@ import fs from "node:fs";
 import { approvalStatus, isScienceSkit, parseSkit } from "../src/engine/core";
 import path from "node:path";
 import { prepIfVoiced, renderSkitMp4 } from "./lib/render";
-import { compileSkitDir, isSkit, summarize } from "./lib/skit";
+import { compileSkitDir, isSkit, prepPacksDir, summarize } from "./lib/skit";
 import { kindFlag, workDir } from "./lib/outPath";
 import { ROOT } from "./lib/tools";
 
@@ -41,6 +41,7 @@ if (flag("post") !== undefined) {
 }
 for (const w of prepIfVoiced(id)) console.warn(`WARNING: ${w}`);
 const lang = flag("lang");
+await prepPacksDir(id);
 console.log(summarize(compileSkitDir(id, { lang }).program));
 const frames = flag("frames")?.split("-").map(Number) as [number, number] | undefined;
 const out = await renderSkitMp4(id, { debug: flag("debug") !== undefined, frames: frames?.length === 2 ? frames : undefined, out: outArg, lang, quality: flag("quality") === "draft" ? "draft" : undefined, timeoutMs: flag("timeout") ? Number(flag("timeout")) * 1000 : undefined, concurrency: flag("concurrency") ? Number(flag("concurrency")) : undefined, kind: kindFlag(args) });

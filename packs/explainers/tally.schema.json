@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "count": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 60,
+      "default": 5,
+      "description": "Marks drawn (fractions draw the next mark part-way: tween it)."
+    },
+    "color": {
+      "type": "string",
+      "default": "ink",
+      "description": "A theme slot (ink, accent, a1…a5, highlight) or #hex."
+    },
+    "caption": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "seed": { "type": "string", "default": "tally" }
+  }
+}

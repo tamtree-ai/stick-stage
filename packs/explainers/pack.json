@@ -1,0 +1,11 @@
+{
+  "name": "explainers",
+  "version": "1.0.0",
+  "description": "Figure kinds for narrated explainers that live outside the engine.",
+  "kinds": {
+    "tally": {
+      "description": "Tally marks counting up in groups of five, with an optional caption: counts of days, attempts or events (tween `count`).",
+      "anchors": { "first": [0.12, 0.5], "last": [0.88, 0.5] }
+    }
+  }
+}

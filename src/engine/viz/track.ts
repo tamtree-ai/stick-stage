@@ -24,6 +24,10 @@ export type FigureKey = {
 export type FigureTrack = {
   id: string;
   kind: string;
+  /** The figure pack that draws `kind` (`name@1.4.0`); absent for built-in kinds. */
+  pack?: string;
+  /** A pack kind's named points, as fractions of the box (from its manifest). */
+  anchors?: Record<string, [number, number]>;
   rect: PxRect;
   layer: "back" | "front" | "screen";
   /** Params before any key. */
