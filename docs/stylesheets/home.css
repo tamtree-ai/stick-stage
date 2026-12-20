@@ -32,11 +32,14 @@
 }
 .ss-gallery {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* minmax(0, …) so a video's own 540 px width can't widen its column. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
   align-items: start;
 }
 .ss-gallery figure {
+  /* Material sizes figures to fit-content, which a <video> stretches. */
+  width: auto;
   margin: 0;
 }
 .ss-gallery .ss-wide {
@@ -45,6 +48,7 @@
 }
 .ss-gallery img,
 .ss-gallery video {
+  display: block;
   width: 100%;
   border-radius: 10px;
   box-shadow: var(--md-shadow-z1);
@@ -75,7 +79,7 @@
     font-size: 2rem;
   }
   .ss-gallery {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .ss-gallery .ss-wide {
     grid-column: 1 / -1;
