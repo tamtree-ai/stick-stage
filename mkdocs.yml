@@ -1,0 +1,83 @@
+# The docs site: docs/ built with MkDocs Material and published to GitHub Pages by
+# .github/workflows/docs.yml. Build it locally with `pnpm docs:build`, or preview it with
+# `pnpm docs:serve`. Both need uv; mkdocs is fetched per run and is not a project dependency.
+# When you add a page to docs/, add it to `nav` below and to docs/README.md.
+site_name: StickStage
+site_url: https://tamtree-ai.github.io/stick-stage/
+site_description: Open-source stick figure video generator. Write a premise, get a captioned, lip-synced 9:16 short.
+docs_dir: docs
+repo_url: https://github.com/tamtree-ai/stick-stage
+repo_name: tamtree-ai/stick-stage
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: black
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - content.action.edit
+    - content.code.copy
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.footer
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - toc.follow
+
+extra:
+  generator: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+# docs/README.md is the home page. The three groups match its three sections.
+# getting-started.md is left out on purpose: it is a short form of set-up.md, kept for old links.
+nav:
+  - Home: README.md
+  - Making a video:
+      - What you are making: what-you-are-making.md
+      - Your first video: your-first-video.md
+      - Writing the joke: writing-the-joke.md
+      - People, rooms, and shapes: cast-rooms-and-shapes.md
+      - Watch it and change it: watch-and-change.md
+      - The files you hand over: files-you-hand-over.md
+      - Story episodes: stories.md
+      - Explainers: explainer.md
+      - Science shorts: science-channel.md
+  - Setting up:
+      - Set up the machine: set-up.md
+      - One video, end to end: end-to-end.md
+      - The skit file: skits.md
+      - Voices: voice-contract.md
+      - The render service: render-service.md
+  - Writing code:
+      - For developers: developers.md
+      - Creating characters: creating-characters.md
+      - Creating backgrounds: creating-backgrounds.md
+      - Creating props: creating-props.md
+      - Figures: figures.md
+      - Figure packs: figure-packs.md
+      - Programmatic guide: programmatic.md

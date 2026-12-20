@@ -17,12 +17,13 @@ Start here even if someone else set the computer up.
 5. [Watch it and change it](watch-and-change.md). What to look for, and how to ask for a new line without losing the staging.
 6. [The files you hand over](files-you-hand-over.md). The video, the captions, the post text, and who posts them.
 7. [Story episodes](stories.md). Narrated 16:9 cartoons with the flat shape cast: characters as specs, places as descriptions, and what to do when the catalog can't draw something.
-   [Explainers](explainer.md). Narrated 16:9 data stories: charts, maps and counters bound to datasets, spoken numbers checked against the data, chapters, and the variety rules.
+8. [Explainers](explainer.md). Narrated 16:9 data stories: charts, maps and counters bound to datasets, spoken numbers checked against the data, chapters, and the variety rules.
+9. [Science shorts](science-channel.md). The science channel's cast, sets and its main format, the misconception dialog.
 
 ## If you are setting the machine up, or connecting another program
 
-8. [Set up the machine](set-up.md). Install, preview, the render service, Docker, and the errors you will actually see.
-9. [One video, end to end](end-to-end.md). Every file and every command from a topic to the posting bundle, then the same path over HTTP.
+10. [Set up the machine](set-up.md). Install, preview, the render service, Docker, and the errors you will actually see.
+11. [One video, end to end](end-to-end.md). Every file and every command from a topic to the posting bundle, then the same path over HTTP.
 
 After that, the field lists:
 
@@ -38,7 +39,9 @@ Start here when you are changing Stick Stage, or calling it from another program
 2. [Creating characters](creating-characters.md). The character document, the rig, poses, faces, and accessories.
 3. [Creating backgrounds](creating-backgrounds.md). Sets, parts, palettes, seats, and a new drawing.
 4. [Creating props](creating-props.md). Hand props, the five coded drawings, and a prop drawn from JSON.
-5. [Programmatic guide](programmatic.md). The package entry points, compile, check, Remotion, and Node.
+5. [Figures](figures.md). Diagrams, equations and images: graphs that draw themselves, orbits, histograms, credited space images.
+6. [Figure packs](figure-packs.md). Figure kinds that live outside the engine, are published to `pack-store/`, and load at render time.
+7. [Programmatic guide](programmatic.md). The package entry points, compile, check, Remotion, and Node.
 
 ## Words used in every page
 
