@@ -32,7 +32,7 @@ drawn entirely in code.
 
 The manual, written so a new person can follow it and so an engineer can trace one video from a
 topic to the posted files: [tamtree-ai.github.io/stick-stage](https://tamtree-ai.github.io/stick-stage/)
-(the same pages are in [docs/](docs/README.md)).
+(the same pages are in [docs/](docs/manual.md)).
 
 ## Quickstart
 

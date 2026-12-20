@@ -12,7 +12,7 @@ everything is data, no network at render time). Repository: https://github.com/t
 ## Start here
 
 - [README](https://raw.githubusercontent.com/tamtree-ai/stick-stage/main/README.md): what it is, quickstart, gallery, FAQ, licences
-- [Manual](https://raw.githubusercontent.com/tamtree-ai/stick-stage/main/docs/README.md): the index of every guide below
+- [Manual](https://raw.githubusercontent.com/tamtree-ai/stick-stage/main/docs/manual.md): the index of every guide below
 - [What you are making](https://raw.githubusercontent.com/tamtree-ai/stick-stage/main/docs/what-you-are-making.md): the finished short, for a newcomer
 - [Your first video](https://raw.githubusercontent.com/tamtree-ai/stick-stage/main/docs/your-first-video.md): top to bottom, sample short then your own
 - [Set up the machine](https://raw.githubusercontent.com/tamtree-ai/stick-stage/main/docs/set-up.md): install, the service, the failures you will see

@@ -1,6 +1,6 @@
 # For developers
 
-These pages are for people changing Stick Stage, or calling it from another program. If you are making a video, start at [the manual](README.md). Field lists for a finished skit stay in [The skit file](skits.md), [Voices](voice-contract.md), and [The render service](render-service.md).
+These pages are for people changing Stick Stage, or calling it from another program. If you are making a video, start at [the manual](manual.md). Field lists for a finished skit stay in [The skit file](skits.md), [Voices](voice-contract.md), and [The render service](render-service.md).
 
 Read these in order when you are adding art or wiring a caller:
 

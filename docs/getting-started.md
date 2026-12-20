@@ -2,7 +2,7 @@
 
 The install steps, the service, and the failures you will actually see are in [Set up the machine](set-up.md).
 
-If the machine is already set up and you want to make a video, start at [the manual](README.md) and follow [Your first video](your-first-video.md).
+If the machine is already set up and you want to make a video, start at [the manual](manual.md) and follow [Your first video](your-first-video.md).
 
 The rest of this page is the short form of that setup.
 
@@ -25,7 +25,7 @@ build. Without Rhubarb, `pnpm demo` and `pnpm try` still render, with estimated 
 Optional:
 
 - Kokoro (`kokoro-js`, installed by `pnpm install`): local voices for `pnpm voice:tts` and `pnpm try`
-- macOS `say`: dev voices for `pnpm voice:say` (real voices come from the tamtree harness)
+- macOS `say`: quick draft voices for `pnpm voice:say`
 - whisper.cpp (`whisper-cli` + `WHISPER_MODEL`): only for lip-syncing to existing audio
 
 ## 2. Preview in the Studio
@@ -50,7 +50,7 @@ authoring guide is [skits.md](skits.md).
 
 ## 3. Run the render service
 
-In the background (what tamtree talks to):
+Only needed when another program sends work over HTTP. In the background:
 
 ```sh
 scripts/start.sh        # 127.0.0.1:8787; prints the URL and the bearer token
@@ -58,7 +58,7 @@ scripts/stop.sh
 ```
 
 `start.sh` generates `STICKSTAGE_API_TOKEN` into `.env.local` (gitignored) the first time and
-reuses it afterwards. Paste the printed token into the tamtree client's credential. Logs go to
+reuses it afterwards. Give the printed token to the program that calls the service. Logs go to
 `out/serve.log`. Set `PORT=9000 scripts/start.sh` to use another port.
 
 In the foreground, for development:

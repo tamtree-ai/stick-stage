@@ -2,9 +2,10 @@
 
 The walk-through of one video over these routes, with curl, is [One video, end to end](end-to-end.md). This page is the reference for every route.
 
-StickStage as an HTTP service, for the tamtree `stickstage` plugin nodes (`validate`,
-`render_submit`, `render_collect`). The service owns timing, lip-sync and rendering. Tamtree owns
-the script LLM, the TTS and the credentials. The service never calls a TTS or LLM API.
+StickStage as an HTTP service, for any program that wants to send skits and get MP4s back. The
+[Tamtree](https://www.tamtree.io) `stickstage` plugin nodes (`validate`, `render_submit`,
+`render_collect`) use it. The service owns timing, lip-sync and rendering. The caller owns the
+script, the voices and its own credentials. The service never calls a TTS or LLM API.
 
 ```
 pnpm serve                       # needs STICKSTAGE_API_TOKEN (or --insecure-local)

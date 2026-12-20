@@ -180,7 +180,7 @@ Every garment takes an optional `shade`, the cel-shade tone on its back side; wi
 darker `fill`. Accessories are stick-only: a toon draws its own hair and glasses. The labs force a
 tier with `build` (`CharacterLabToon`, `FaceLabToon`, `PoseLabVera`, `PoseLabGus`, `PropLabToon`, `StagingLabToon`, `TalkLabToon`),
 so the same character can be compared stick vs toon. Hair, clothes and details are drawn in code,
-so a new kind (a hoodie, a bob) is a few lines in `src/engine/rig/toon/`, then owner review.
+so a new kind (a hoodie, a bob) is a few lines in `src/engine/rig/toon/`, then a review of the rendered video.
 
 ## Voice, personality, energy
 
@@ -193,7 +193,7 @@ so a new kind (a hoodie, a bob) is a few lines in `src/engine/rig/toon/`, then o
 }
 ```
 
-`provider`, `voiceId`, and `settings` are for the tamtree harness. `say` is the macOS voice `pnpm voice:say` uses. Dev voices for the short cast: Daniel (Milo), Samantha (June), Kathy (Lila), Junior (Theo), Fred (Moss), Superstar (Dash). Reed uses Alex.
+`provider`, `voiceId`, and `settings` are for an outside voice service that calls StickStage, such as a Tamtree workflow. `say` is the macOS voice `pnpm voice:say` uses. Dev voices for the short cast: Daniel (Milo), Samantha (June), Kathy (Lila), Junior (Theo), Fred (Moss), Superstar (Dash). Reed uses Alex.
 
 `personality` is a cast note of at most 160 characters. The writer prefers it over the shared notes in `src/data/cast-notes.json` when both exist. Longer direction for the house cast lives in `src/data/characters/<id>.md` and in `cast-notes.json`.
 

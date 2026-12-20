@@ -1,13 +1,13 @@
 # The skit file
 
-This page is the field list for `skit.json`. If you are making your first video, or you are writing lines, use [the manual](README.md) instead. Come here when you need the name of a field.
+This page is the field list for `skit.json`. If you are making your first video, or you are writing lines, use [the manual](manual.md) instead. Come here when you need the name of a field.
 
 A skit is one file: `public/skits/<skitId>/skit.json` (schema: `src/engine/director/schema.ts`).
 Humans write the premise and the lines. The director handles timing, listener reactions,
 shots and cuts. Override it only where the joke needs something specific.
 
 ```
-pnpm voice:say <skitId>     # dev voices (the tamtree harness does this for real)
+pnpm voice:tts <skitId>     # voices with Kokoro, on this computer (voice:say for a macOS draft)
 pnpm compile <skitId>       # validate + show the director's choices (beats, cuts, punch-ins, SFX)
 pnpm render <skitId>        # prep → compile → out/<date>_<kind>_<skitId>/<skitId>.mp4   (--debug burns in labels)
 ```

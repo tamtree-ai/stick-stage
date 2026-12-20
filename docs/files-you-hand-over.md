@@ -52,7 +52,7 @@ Stick Stage does not choose a thumbnail by hand. A render through the service al
 
 | | Draft | Real |
 |---|---|---|
-| Who makes the audio | The Mac, via `pnpm direct my-skit --say` or `pnpm batch my-skit --say` | The tamtree harness, one audio file per spoken line |
+| Who makes the audio | The Mac, via `pnpm direct my-skit --say` or `pnpm batch my-skit --say` | Kokoro (`pnpm voice:tts my-skit`) or Gemini TTS (`pnpm voice:openrouter my-skit --voices=voices.json`), one audio file per spoken line |
 | Where it is written | `public/skits/my-skit/voice/` and `voice.json` | The same paths |
 | Safe to post | No | Yes, after you have watched the new MP4 |
 | How you render | `--say` is enough | `pnpm render my-skit`, then `pnpm batch my-skit` |

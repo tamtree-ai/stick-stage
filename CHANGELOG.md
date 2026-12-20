@@ -1,7 +1,23 @@
 # Changelog
 
-The notable changes to StickStage, newest first. StickStage has no tagged releases yet, so
-changes are grouped by month. The format follows [Keep a Changelog](https://keepachangelog.com/).
+The notable changes to StickStage, newest first, grouped by month. The format follows
+[Keep a Changelog](https://keepachangelog.com/).
+[v0.1.0](https://github.com/tamtree-ai/stick-stage/releases/tag/v0.1.0), released on 20 December
+2026, is the first tagged release. It includes everything here except the Unreleased section.
+
+## Unreleased
+
+### Added
+
+- **A landing page for the docs site.** A video, the three-command quickstart, a gallery and
+  where to go next. The manual's index moved to
+  [Manual](https://tamtree-ai.github.io/stick-stage/manual/).
+
+### Changed
+
+- **The manual now says voices are made on your computer.** Pages that said real voices come
+  only from an outside tool now point to `pnpm voice:tts` (Kokoro) and `pnpm voice:openrouter`
+  (Gemini TTS). Tamtree is described as an optional workflow tool, not a requirement.
 
 ## December 2026
 
