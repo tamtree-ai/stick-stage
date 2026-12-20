@@ -26,3 +26,6 @@ load(POSTER_FONT.family, POSTER_FONT.file, POSTER_FONT.weight);
 load("Catch Display", "fonts/BricolageGrotesque-Variable.ttf", "200 800");
 load("Catch Numbers", "fonts/BigShouldersDisplay-Variable.ttf", "100 900");
 load("Catch Mono", "fonts/IBMPlexMono-SemiBold.ttf", "600");
+
+// Brand fonts for client shorts (`brand.font`), OFL, `public/fonts/`.
+load("Jost", "fonts/Jost-Variable.ttf", "100 900");
