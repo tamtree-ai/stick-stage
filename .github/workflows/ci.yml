@@ -1,9 +1,17 @@
-# Unit tests, types and lint, run by hand (Actions → ci → Run workflow). The quickstart
-# workflow covers the install-and-render path; this one is the fast check.
+# Unit tests, types, lint and the pack-store check, on every pull request and push to main
+# (and by hand from Actions → ci → Run workflow). The quickstart workflow covers the slower
+# install-and-render path and stays manual.
 name: ci
 
 on:
+  pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read

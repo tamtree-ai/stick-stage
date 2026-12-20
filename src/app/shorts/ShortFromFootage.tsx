@@ -285,7 +285,7 @@ export const ShortFromFootage: React.FC<ShortProps> = (props) => {
   const emphasis = useMemo(() => emphasisSet(props.emphasis), [props.emphasis]);
   const { spans, videoFrames, teaserFrames, titleFrames } = props;
   const hookTo = teaserFrames > 0 ? teaserFrames : Math.round((props.brand.hookStyle === "glass" ? 3.2 : 2.5) * fps);
-  const panels = pop ? (props.panels ?? []) : [];
+  const panels = useMemo(() => (pop ? (props.panels ?? []) : []), [pop, props.panels]);
   const penv = useMemo(() => pipBlocks(panels), [panels]).reduce((m, p) => Math.max(m, panelEnvelope(frame, p, !!props.brand.panelCuts)), 0);
   const pip = pipStyles(penv, props.brand.faceY);
   const ink = colours(props.brand).ink;

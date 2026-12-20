@@ -15,3 +15,6 @@ public/skits/tlt-*/
 
 # Built figure packs (pnpm packs build)
 /dist/
+
+# Local shorts work logs
+packages/shorts/work-*.log
