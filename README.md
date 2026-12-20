@@ -31,7 +31,8 @@ drawn entirely in code.
 - **Science shorts.** Myth-flip explainers with figures timed to the words, and claims that need an owner's sign-off.
 
 The manual, written so a new person can follow it and so an engineer can trace one video from a
-topic to the posted files: [docs/README.md](docs/README.md).
+topic to the posted files: [tamtree-ai.github.io/stick-stage](https://tamtree-ai.github.io/stick-stage/)
+(the same pages are in [docs/](docs/README.md)).
 
 ## Quickstart
 

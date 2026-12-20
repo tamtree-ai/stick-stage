@@ -54,7 +54,9 @@
     "format": "prettier --write .",
     "viz:lab": "tsx scripts/viz-lab.ts",
     "approve": "tsx scripts/approve.ts",
-    "golden": "tsx scripts/golden.ts"
+    "golden": "tsx scripts/golden.ts",
+    "docs:build": "uv run --no-project --with \"mkdocs-material>=9.6,<10\" mkdocs build --strict",
+    "docs:serve": "uv run --no-project --with \"mkdocs-material>=9.6,<10\" mkdocs serve"
   },
   "engines": {
     "node": ">=22"

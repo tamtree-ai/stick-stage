@@ -80,7 +80,7 @@ minute. If Rhubarb isn't installed, the service refuses to start; set
 `STICKSTAGE_ALLOW_ESTIMATED_MOUTHS=1` to render with estimated mouths instead.
 
 Other settings (port, host, job TTL, browser, concurrency) are listed at the top of
-[`scripts/serve.ts`](../scripts/serve.ts). The API is in [render-service.md](render-service.md).
+[`scripts/serve.ts`](https://github.com/tamtree-ai/stick-stage/blob/main/scripts/serve.ts). The API is in [render-service.md](render-service.md).
 
 ## 4. Docker
 
