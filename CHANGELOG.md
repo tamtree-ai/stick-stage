@@ -9,6 +9,9 @@ The notable changes to StickStage, newest first, grouped by month. The format fo
 
 ### Added
 
+- **A narrated short on the landing page.** "This Antarctic glacier bleeds red" (Blood Falls)
+  joins the gallery as the example of a one-narrator short.
+
 - **A landing page for the docs site.** A video, the three-command quickstart, a gallery and
   where to go next. The manual's index moved to
   [Manual](https://tamtree-ai.github.io/stick-stage/manual/).

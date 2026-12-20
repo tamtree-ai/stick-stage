@@ -58,6 +58,11 @@ pnpm try my-cat-ignores-me
   <figcaption><strong>Science shorts</strong><br>Myth-flip explainers with diagrams timed to the words.</figcaption>
 </figure>
 
+<figure>
+  <video src="media/blood-falls.mp4" poster="media/blood-falls.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Narrated short: a stick figure explains why Blood Falls in Antarctica runs red"></video>
+  <figcaption><strong>Narrated shorts</strong><br>One narrator, one mystery, a reveal at the end. "This Antarctic glacier bleeds red."</figcaption>
+</figure>
+
 <figure class="ss-wide">
   <img src="media/story.gif" alt="Narrated story about a lost balloon" loading="lazy">
   <figcaption><strong>Story episodes</strong><br>Narrated 16:9 cartoons with a cast of shapes.</figcaption>
@@ -65,7 +70,8 @@ pnpm try my-cat-ignores-me
 
 </div>
 
-Every example is in the repo, so `pnpm render <name>` makes it on your machine.
+The comedy, science and story examples are in the repo, so `pnpm render <name>` makes them on
+your machine. The narrated short is one we published on our science channel.
 
 ## Why StickStage
 
