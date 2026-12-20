@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "title": "His out-of-office has been on since November",
+    "description": "Every office has someone whose out-of-office starts in November. Which one are you? Tag your Mitch.",
+    "hashtags": [
+      "relatable",
+      "stickfigure",
+      "officelife",
+      "outofoffice",
+      "friends"
+    ],
+    "series": {
+      "id": "crew",
+      "season": 1,
+      "episode": 20
+    }
+  },
+  "set": "crew-meeting-room",
+  "style": "snappy",
+  "coldOpen": "pov",
+  "cast": [
+    {
+      "id": "mitch",
+      "character": "crew-mitch",
+      "mark": "center",
+      "seated": true
+    },
+    {
+      "id": "ollie",
+      "character": "crew-ollie",
+      "mark": "left",
+      "seated": true,
+      "facing": "right"
+    },
+    {
+      "id": "maya",
+      "character": "crew-maya",
+      "mark": "right",
+      "seated": true,
+      "facing": "left"
+    }
+  ],
+  "overlay": {
+    "pov": "POV: out-of-office on since November",
+    "subtitles": true
+  },
+  "scenes": [
+    {
+      "id": "out-of-office",
+      "beats": [
+        {
+          "id": "l1",
+          "speaker": "ollie",
+          "line": "Mitch's out-of-office has been on since November.",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l2",
+          "speaker": "maya",
+          "line": "November.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l3",
+          "speaker": "mitch",
+          "line": "Sets expectations, mate. Nobody emails me. Bliss.",
+          "expression": "happy",
+          "shot": {
+            "framing": "medium",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l4",
+          "speaker": "ollie",
+          "line": "The boss emailed you anyway. Your review. Today at four.",
+          "expression": "worried",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l5",
+          "speaker": "mitch",
+          "line": "He'll get my auto-reply. \"Back in January.\" Legend.",
+          "expression": "smug",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l6",
+          "speaker": "ollie",
+          "line": "He replied to your auto-reply!",
+          "expression": "shocked",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l7",
+          "speaker": "mitch",
+          "line": "See? Respect. He's reading my work.",
+          "expression": "happy",
+          "shot": {
+            "framing": "close",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l8",
+          "speaker": "ollie",
+          "line": "He's attached something. Maya, read it.",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l9",
+          "speaker": "maya",
+          "line": "Good news. He's made your out-of-office permanent.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "close",
+            "on": "maya"
+          },
+          "pauseBeforeMs": 300,
+          "punchline": true
+        },
+        {
+          "id": "l10",
+          "speaker": "maya",
+          "line": "Six weeks of out-of-office. First time anyone read it.",
+          "expression": "neutral",
+          "shot": {
+            "framing": "wide"
+          },
+          "pauseBeforeMs": 300,
+          "punchline": false
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "leadInMs": 200,
+    "gapMs": 120,
+    "tailMs": 1400
+  }
+}
