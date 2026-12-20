@@ -43,6 +43,10 @@ Start here when you are changing Stick Stage, or calling it from another program
 6. [Figure packs](figure-packs.md). Figure kinds that live outside the engine, are published to `pack-store/`, and load at render time.
 7. [Programmatic guide](programmatic.md). The package entry points, compile, check, Remotion, and Node.
 
+## What changed
+
+The notable changes, newest first: [Changelog](changelog.md).
+
 ## Words used in every page
 
 | Word | Meaning |

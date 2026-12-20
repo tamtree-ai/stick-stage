@@ -22,6 +22,9 @@ pnpm test && pnpm typecheck && pnpm lint
 CI runs the same three. If you changed how something looks or moves, render it and look at the
 video, because motion is reviewed as video, not stills. Say what you rendered in the pull request.
 
+If your change is one a user would notice, add a line to [CHANGELOG.md](CHANGELOG.md) under the
+current month, in plain words, with the pull request number.
+
 ## Ground rules
 
 These are enforced by tests and lint, and explained in [AGENTS.md](AGENTS.md):

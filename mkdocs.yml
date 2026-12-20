@@ -52,6 +52,10 @@ markdown_extensions:
       permalink: true
   - pymdownx.highlight
   - pymdownx.superfences
+  # docs/changelog.md pulls in the root CHANGELOG.md, so it has one source.
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
 
 # docs/README.md is the home page. The three groups match its three sections.
 # getting-started.md is left out on purpose: it is a short form of set-up.md, kept for old links.
@@ -81,3 +85,4 @@ nav:
       - Figures: figures.md
       - Figure packs: figure-packs.md
       - Programmatic guide: programmatic.md
+  - Changelog: changelog.md
