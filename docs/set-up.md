@@ -8,7 +8,7 @@ You are done when `pnpm direct fine --say` prints `mp4: out/fine.mp4` and that f
 
 Stick Stage is a Node project. The preview is Remotion Studio. The thing other programs call is an HTTP service on port 8787. Rendering uses Chrome Headless Shell, which Remotion downloads on first use, and Rhubarb, which turns each line's audio into mouth shapes.
 
-Stick Stage does not call a text-to-speech API. Draft voices on a Mac use the built-in `say` command. Voices you would post are written into the skit folder by the tamtree harness.
+Voices are made on your own computer by Kokoro (`pnpm voice:tts`), with no account and no key. A Mac's built-in `say` command also works for a quick draft. Gemini TTS (`pnpm voice:openrouter`) is optional, for lines that need more expression, and needs your own OpenRouter key. Rendering itself never touches the network.
 
 Remotion is free for individuals and for companies of up to three people. A larger company needs a Remotion company license. Part-time people and contractors count toward that three.
 
@@ -79,7 +79,7 @@ Stop the studio with Ctrl-C in that terminal.
 
 ## 4. Start the render service
 
-This is what the tamtree plugin calls. In the background:
+Another program, such as a [Tamtree](https://www.tamtree.io) workflow, sends work to this service over HTTP. You don't need it to make videos yourself. In the background:
 
 ```sh
 scripts/start.sh

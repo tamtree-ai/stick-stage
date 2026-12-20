@@ -1,8 +1,8 @@
 # Explainers: narrated 16:9 data stories
 
 An explainer is a skit with `"format": "explainer"`: an 8–12 minute narrated widescreen video built
-from figures, with no cast on stage. Everything else (voice contract, prep, compile, check, render,
-Tamtree's check-only step) works as for any skit. Worked example: `public/skits/costco-margins/`
+from figures, with no cast on stage. Everything else (voice contract, prep, compile, check, render)
+works as for any skit. Worked example: `public/skits/costco-margins/`
 (a 38 s look sample with made-up numbers).
 
 What the format changes:
@@ -77,8 +77,8 @@ Give a figure `"slot"` instead of `at`. Slots keep the bottom band free for capt
 }
 ```
 
-The first column is the key. Tamtree's data nodes fill these; the writer never types a number into
-a figure. Figure params reference them:
+The first column is the key. Fill these from your data (a script, a spreadsheet export, or a workflow
+step); the writer never types a number into a figure. Figure params reference them:
 
 - `"@margins.gross_pct"`: the column as `[[key, value], …]` (a series, bars, a choropleth).
 - `"@margins.gross_pct[Costco]"`: one number (a counter's `value`).
@@ -133,7 +133,7 @@ against one of them, or opens with the same figures as one of the last five.
 ## Long renders
 
 An 8-minute video is 14,400 frames: more than one 15-minute Lambda. The render cuts the program
-into segments at scene changes, at most a minute each. On Lambda the invocation Tamtree calls
+into segments at scene changes, at most a minute each. On Lambda one invocation
 fans them out over up to 8 copies of itself and joins the pieces (`lambda/fanout.ts`, setup in
 `lambda/README.md`). Locally and in `pnpm serve` they render one after another and are cached, so
 editing one scene re-renders only that scene.

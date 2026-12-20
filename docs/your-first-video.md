@@ -38,7 +38,7 @@ Open the video:
 open out/fine.mp4
 ```
 
-Watch it once at full frame, then once with the window narrowed to a phone width. You are checking that you can hear the lines, read the words, and see both faces. The voices are the Mac. They are for this preview. A video you post gets real voices later, from the harness, and is rendered again.
+Watch it once at full frame, then once with the window narrowed to a phone width. You are checking that you can hear the lines, read the words, and see both faces. The voices are the Mac. They are for this preview. For a video you post, voice it properly with `pnpm voice:tts my-skit` (Kokoro, on this computer) or `pnpm voice:openrouter` (Gemini TTS), and render again.
 
 Also open `out/fine-sheet.png`. It is a strip of frames from the whole short. Faces should be readable. Words should not sit on top of a face.
 
@@ -171,7 +171,7 @@ Watch `out/running-late.mp4` and answer three questions.
 2. Does the last line land, and can you read the face after it?
 3. Would you post this joke if the voices were better?
 
-If the joke is wrong, change the lines. That is [Watch it and change it](watch-and-change.md). If the joke is right and you want it posted, the voices still have to be replaced. Draft voices are the Mac. Tell whoever runs the harness which skit id to voice, then they render again. You do not paste a voice key into this folder.
+If the joke is wrong, change the lines. That is [Watch it and change it](watch-and-change.md). If the joke is right and you want it posted, the voices still have to be replaced. Draft voices are the Mac. Run `pnpm voice:tts my-skit` for Kokoro voices, made on this computer with no key, then render again. If someone else makes your voices, give them the skit id instead.
 
 ## If a command complains
 

@@ -21,7 +21,7 @@ Milo and June are the default pair. Use the others when the joke needs them.
 - A fable: `fable`. Dash first, then Moss. Room: `park-1`. Dash leaves. Moss says the true line.
 - Three people in a room: `trio`. Room: `living-1`.
 
-Dev voices, for previews on a Mac, are Daniel (Milo), Samantha (June), Kathy (Lila), Junior (Theo), Fred (Moss), and Superstar (Dash). Posting uses voices chosen by the harness.
+Dev voices, for previews on a Mac, are Daniel (Milo), Samantha (June), Kathy (Lila), Junior (Theo), Fred (Moss), and Superstar (Dash). Posted videos use Kokoro or Gemini TTS voices, chosen per character.
 
 ## The rooms
 

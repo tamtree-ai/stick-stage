@@ -1,8 +1,7 @@
 # Making a science short
 
 The science channel runs on the same engine as the comedy channel, with a different cast, sets
-and one main format: the **misconception dialog** (`myth-flip`). The plan is
-`../planning/2026-09-29-science-channel/plan.md`.
+and one main format: the **misconception dialog** (`myth-flip`).
 
 ## The format
 
@@ -30,10 +29,10 @@ Lines without a role follow that order. A myth-flip needs a `myth` and a `takeaw
 pnpm new heat-myth --template=myth-flip   # writes premise.json from src/data/templates/myth-flip.json
 # write the lines, claims and figures in premise.json
 pnpm new heat-myth                        # stage it into skit.json
-pnpm voice:say heat-myth                  # dev voices (the harness does the real ones)
+pnpm voice:tts heat-myth                  # voices with Kokoro (voice:say for a quick macOS draft)
 pnpm render heat-myth                     # prep (voices, equations) → compile → out/heat-myth.mp4
 pnpm approve heat-myth --check            # what still needs checking
-pnpm approve heat-myth --by=<owner>       # sign-off, pinned to the content
+pnpm approve heat-myth --by=<reviewer>    # sign-off, pinned to the content
 pnpm render heat-myth --post              # a render for posting: refused unless approved and unchanged
 ```
 

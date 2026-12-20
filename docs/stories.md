@@ -161,9 +161,8 @@ things.
 | draw | A small object: draw it once as a drawn prop (`pnpm story prop`). |
 | cheat | A pose or action that can't be drawn: narrate it, cut away, or hold a reaction. |
 
-A drawn prop lives in the story's `props` until the owner approves it on video. Then
-`pnpm story promote <id> <prop>` moves it into `src/data/props/` (the catalog hash changes, so
-t-shoot needs a re-vendor).
+A drawn prop lives in the story's `props` until someone has approved it on video. Then
+`pnpm story promote <id> <prop>` moves it into `src/data/props/` (the catalog hash changes).
 
 ## Labs
 

@@ -51,7 +51,7 @@ Look for the [`good first issue`](https://github.com/tamtree-ai/stick-stage/labe
 
 The pages in `docs/` are also published as a website, https://tamtree-ai.github.io/stick-stage/,
 rebuilt on every merge to `main` that touches them. To add a page, list it in `nav` in
-`mkdocs.yml` and in [docs/README.md](docs/README.md). Links must stay inside `docs/`: link to a
+`mkdocs.yml` and in [docs/manual.md](docs/manual.md). Links must stay inside `docs/`: link to a
 file elsewhere in the repo by its GitHub URL. Check with `pnpm docs:build` (needs
 [uv](https://docs.astral.sh/uv/)); it fails on a broken link, and so does the docs check on your
 pull request. `pnpm docs:serve` previews the site at http://127.0.0.1:8000.

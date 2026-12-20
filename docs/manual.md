@@ -57,5 +57,6 @@ The notable changes, newest first: [Changelog](changelog.md).
 | Beat | One moment in the video. Usually one spoken line. A silent beat is a pause with no words. |
 | Hook | The first thing a stranger understands, inside the first second. |
 | Punchline | The last spoken line, unless you mark a different one. The camera treats it as the joke. |
-| Draft voices | The Mac speaking the lines. Fine for a preview. A video you post uses real text-to-speech from the tamtree harness. |
-| Harness | The tamtree program that calls the language model, makes the real voices, and posts. Stick Stage does none of those three. |
+| Voices | Kokoro on your own computer by default (`pnpm voice:tts`). The Mac's `say` gives a quick draft. Gemini TTS (`pnpm voice:openrouter`) is optional, for more expression. |
+| Harness | Whatever makes the voices you post and posts the video: you, running `pnpm voice:tts` and uploading the files, or a workflow tool such as Tamtree. Stick Stage itself never posts. |
+| Tamtree | An optional workflow tool that can call Stick Stage as one step, over HTTP. You don't need it to make videos. |

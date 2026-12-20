@@ -118,6 +118,6 @@ The joke, the length, and the pictures have passed a person. Two things are stil
 - The voices in that MP4 are the Mac, unless the harness has already written `voice.json`.
 - Nothing has been uploaded.
 
-Tell the person who runs the harness the skit id. They generate real audio for each spoken line, write `voice.json`, and run `pnpm render my-skit` and then `pnpm batch my-skit`. You watch that second MP4 once, because real speech moves the slams and the captions onto the real word times. Draft timing is an estimate.
+Make the real audio for each spoken line with `pnpm voice:tts my-skit` (or `pnpm voice:openrouter` for Gemini TTS), or give the skit id to whoever makes your voices. That writes `voice.json`. Then run `pnpm render my-skit` and then `pnpm batch my-skit`. You watch that second MP4 once, because real speech moves the slams and the captions onto the real word times. Draft timing is an estimate.
 
 Next: [The files you hand over](files-you-hand-over.md).

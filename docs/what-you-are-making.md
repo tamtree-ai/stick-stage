@@ -34,11 +34,11 @@ Stick Stage decides the timing between lines, where people look, the listener's 
 
 You write a camera instruction only when the joke fails without one. The same goes for gestures. One gesture on the word it belongs to is enough. Two people should not gesture on the same frame.
 
-Mouths come from the audio. Stick Stage does not invent a performance on top of a silent script. Until real voices exist, the Mac reads the lines so you can watch a timed preview.
+Mouths come from the audio. Stick Stage does not invent a performance on top of a silent script. Voices are made first, on your own computer with Kokoro by default, and the mouths follow them.
 
 ## What this is not
 
-Stick Stage will not call a language model, will not call a text-to-speech service, and will not post. Those stay in the tamtree harness. No provider keys live in this folder.
+Stick Stage does not post anything, and it needs no account or API key. Voices come from Kokoro on your own computer unless you choose Gemini TTS for a line that needs more feeling (`pnpm voice:openrouter`, your own key). A language model is optional too: write the lines yourself, use the Claude Code skills, or point `pnpm write` at your own model.
 
 It will not fetch anything while it renders. Voices and mouth shapes are prepared first and saved on disk. A second render of the same audio skips that work.
 
