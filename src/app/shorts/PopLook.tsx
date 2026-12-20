@@ -89,7 +89,7 @@ export const PopCaptions: React.FC<{ pages: readonly CaptionPage[]; frame: numbe
               display: "inline-block",
               opacity: shown ? Math.min(1, s * 1.6) : 0,
               transform: `translateY(${((1 - s) * 30).toFixed(1)}px) scale(${scale.toFixed(3)}) rotate(${active && emph ? -2 : 0}deg)`,
-              color: active ? c.paper : emph ? c.accent : c.paper,
+              color: active ? c.paper : emph ? c.accentText : c.paper,
               WebkitTextStroke: active ? undefined : `${Math.round(size * 0.12)}px ${c.ink}`,
               paintOrder: "stroke fill",
               textShadow: active ? undefined : `0 ${Math.round(size * 0.07)}px 0 ${c.ink}`,
@@ -146,7 +146,7 @@ export const PopHook: React.FC<{ text: string; frame: number; fps: number; to: n
             {words.map((w, i) => {
               const s = sp(frame - 3 - i * 2.5, fps, 11, 0.5);
               return (
-                <span key={i} style={{ display: "inline-block", opacity: s, transform: `translateY(${((1 - s) * 30).toFixed(1)}px)`, color: isEmphasis(w, emphasis) ? c.accent : c.paper, textShadow: "0 3px 12px #0008" }}>
+                <span key={i} style={{ display: "inline-block", opacity: s, transform: `translateY(${((1 - s) * 30).toFixed(1)}px)`, color: isEmphasis(w, emphasis) ? c.accentText : c.paper, textShadow: "0 3px 12px #0008" }}>
                   {w}
                 </span>
               );
@@ -174,7 +174,7 @@ export const PopHook: React.FC<{ text: string; frame: number; fps: number; to: n
           {words.map((w, i) => {
             const s = sp(frame - 3 - i * 2.5, fps, 11, 0.5);
             return (
-              <span key={i} style={{ display: "inline-block", opacity: s, transform: `translateY(${((1 - s) * 40).toFixed(1)}px)`, color: isEmphasis(w, emphasis) ? c.accent : c.paper }}>
+              <span key={i} style={{ display: "inline-block", opacity: s, transform: `translateY(${((1 - s) * 40).toFixed(1)}px)`, color: isEmphasis(w, emphasis) ? c.accentText : c.paper }}>
                 {w}
               </span>
             );

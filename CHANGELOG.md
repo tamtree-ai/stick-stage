@@ -42,12 +42,21 @@ The notable changes to StickStage, newest first, grouped by month. The format fo
   dolly, crane and pull-back moves, over-the-shoulder shots, letterboxing and depth of field.
   Episodes render to `out/episodes/<show>/`.
   ([#13](https://github.com/tamtree-ai/stick-stage/pull/13))
+- **Short colours for dark brand accents.** A short's brand can set `accentText` (the accent used
+  as text on dark) and `onAccent` (text on accent fills), so a deep accent like a wine red stays
+  readable. Brands that set neither look the same as before.
 
 ### Changed
 
 - **Every pull request is checked.** Tests, typecheck, lint and the figure pack check run on
   every pull request and every push to `main`. They used to run only when started by hand.
   ([#16](https://github.com/tamtree-ai/stick-stage/pull/16))
+
+### Fixed
+
+- **Smooth stripes behind short panels.** The striped backdrop behind list and versus panels had a
+  vertical seam and jumped back every 2.5 seconds, so each panel looked like it restarted. It now
+  drifts evenly across the whole short.
 
 ## November 2026
 

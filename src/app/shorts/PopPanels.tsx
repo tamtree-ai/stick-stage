@@ -60,17 +60,29 @@ export const pipStyles = (e: number, faceY = FACE_Y): { outer: React.CSSProperti
   return { outer: { clipPath: inset }, inner: { transform: `translateY(${ty.toFixed(1)}px) scale(${scale.toFixed(4)})` } };
 };
 
+/** Stripe repeat of the panel backdrop, measured across the stripes. */
+const STRIPE_PERIOD = 120;
+
 /** Behind the shrunken footage: the brand ink, an accent glow and slowly drifting stripes. */
 export const PanelBackdrop: React.FC<{ e: number; frame: number; brand: Brand }> = ({ e, frame, brand }) => {
   if (e <= 0) return null;
   const c = popColours(brand);
-  const drift = (frame * 1.6) % 120;
+  // Stripes on one oversized layer moved along the stripe axis (135deg: down-right). Moving by exactly
+  // one period (STRIPE_PERIOD) looks identical, so the wrap is invisible and there is no tile seam.
+  // `frame` is the short's frame, so the drift carries on across panels instead of restarting.
+  const shift = ((frame * 1.6) % STRIPE_PERIOD) / Math.SQRT2;
+  const pad = STRIPE_PERIOD * 2;
   return (
-    <AbsoluteFill style={{ opacity: e, backgroundColor: c.ink }}>
-      <AbsoluteFill
+    <AbsoluteFill style={{ opacity: e, backgroundColor: c.ink, overflow: "hidden" }}>
+      <div
         style={{
-          backgroundImage: `repeating-linear-gradient(135deg, ${c.paper}08 0 40px, transparent 40px 120px)`,
-          backgroundPosition: `${drift}px 0`,
+          position: "absolute",
+          left: -pad,
+          top: -pad,
+          width: W + pad * 2,
+          height: H + pad * 2,
+          backgroundImage: `repeating-linear-gradient(135deg, ${c.paper}08 0 40px, transparent 40px ${STRIPE_PERIOD}px)`,
+          transform: `translate(${shift.toFixed(2)}px, ${shift.toFixed(2)}px)`,
         }}
       />
       <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 30%, ${c.accent}40 0%, transparent 55%)` }} />
@@ -109,7 +121,7 @@ const Title: React.FC<{ text: string; t: number; fps: number; brand: Brand }> = 
           transform: `translateY(${((1 - s) * -50).toFixed(1)}px) scale(${(0.8 + 0.2 * s).toFixed(3)})`,
           opacity: s,
           backgroundColor: c.accent,
-          color: c.ink,
+          color: c.onAccent,
           fontFamily: popFont(brand),
           fontWeight: 900,
           fontSize: 84,
@@ -157,7 +169,7 @@ const ListPanel: React.FC<{ p: Extract<Panel, { kind: "list" }>; frame: number; 
                   fontFamily: popFont(brand),
                   fontWeight: 900,
                   fontSize: 66,
-                  color: hot ? c.ink : c.accent,
+                  color: hot ? c.onAccent : c.accentText,
                 }}
               >
                 {p.icon ?? "!"}
@@ -169,7 +181,7 @@ const ListPanel: React.FC<{ p: Extract<Panel, { kind: "list" }>; frame: number; 
                   fontSize: 88,
                   lineHeight: 1.0,
                   textTransform: "uppercase",
-                  color: hot ? c.accent : c.paper,
+                  color: hot ? c.accentText : c.paper,
                   opacity: hot ? 1 : 0.82,
                   textShadow: "0 4px 16px #0008",
                 }}
@@ -309,7 +321,7 @@ const SlamPanel: React.FC<{ p: Extract<Panel, { kind: "slam" }>; frame: number; 
           }}
         >
           {tokens.map(({ word, on }, i) => (
-            <span key={i} style={{ color: on ? c.accent : c.paper, WebkitTextStroke: `4px ${c.ink}`, paintOrder: "stroke fill", textShadow: "0 10px 30px #000c" }}>
+            <span key={i} style={{ color: on ? c.accentText : c.paper, WebkitTextStroke: `4px ${c.ink}`, paintOrder: "stroke fill", textShadow: "0 10px 30px #000c" }}>
               {word}
             </span>
           ))}

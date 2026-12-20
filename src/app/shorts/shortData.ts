@@ -45,6 +45,10 @@ export const brandSchema = z
     accent: z.string().optional(),
     ink: z.string().optional(),
     paper: z.string().optional(),
+    /** Pop look: accent used as text on dark (emphasis words, hot list items). Default `accent`. Set a lighter cut when the accent is too dark to read on ink. */
+    accentText: z.string().optional(),
+    /** Pop look: text set on accent fills (panel titles, ticks). Default `ink`. */
+    onAccent: z.string().optional(),
     /** End-card call to action. */
     cta: z.string().optional(),
     /** Host name for the end card ("with …"), pop look only. */
@@ -136,7 +140,9 @@ export type ShortProps = z.infer<typeof shortSchema>;
 /** Pop-look colours for a brand: its palette, with any single colours it sets on top. */
 export const paletteColours = (b: Brand) => {
   const p = PALETTES[b.palette ?? DEFAULT_PALETTE];
-  return { accent: b.accent ?? p.accent, ink: b.ink ?? p.ink, paper: b.paper ?? p.paper };
+  const accent = b.accent ?? p.accent;
+  const ink = b.ink ?? p.ink;
+  return { accent, ink, paper: b.paper ?? p.paper, accentText: b.accentText ?? accent, onAccent: b.onAccent ?? ink };
 };
 
 export const calculateShortMetadata: CalculateMetadataFunction<ShortProps> = ({ props }) => ({
