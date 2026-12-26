@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "title": "Someone's been in the phone booth 3 hours",
+    "description": "Offices are full again and every office has a phone booth squatter. Which one are you? Tag your Maya.",
+    "hashtags": [
+      "relatable",
+      "stickfigure",
+      "officelife",
+      "friends"
+    ],
+    "series": {
+      "id": "crew",
+      "season": 1,
+      "episode": 19
+    }
+  },
+  "set": "crew-meeting-room",
+  "style": "snappy",
+  "coldOpen": "pov",
+  "cast": [
+    {
+      "id": "mitch",
+      "character": "crew-mitch",
+      "mark": "center",
+      "seated": true
+    },
+    {
+      "id": "ollie",
+      "character": "crew-ollie",
+      "mark": "left",
+      "seated": true,
+      "facing": "right"
+    },
+    {
+      "id": "maya",
+      "character": "crew-maya",
+      "mark": "right",
+      "seated": true,
+      "facing": "left"
+    }
+  ],
+  "overlay": {
+    "pov": "POV: the office is full again",
+    "subtitles": true
+  },
+  "scenes": [
+    {
+      "id": "phone-booth",
+      "beats": [
+        {
+          "id": "l1",
+          "speaker": "ollie",
+          "line": "Someone's been in the phone booth for three hours.",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l2",
+          "speaker": "maya",
+          "line": "Three hours.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l3",
+          "speaker": "mitch",
+          "line": "Offices are full again, mate. The booth's the new corner office.",
+          "expression": "happy",
+          "shot": {
+            "framing": "medium",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l4",
+          "speaker": "ollie",
+          "line": "My client call's in four minutes. I've knocked twice.",
+          "expression": "worried",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l5",
+          "speaker": "mitch",
+          "line": "Knock louder. Say it's a fire drill.",
+          "expression": "smug",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l6",
+          "speaker": "ollie",
+          "line": "The light's off in there. What if they've fainted?",
+          "expression": "shocked",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l7",
+          "speaker": "mitch",
+          "line": "Or they've moved in. I saw a pot plant.",
+          "expression": "happy",
+          "shot": {
+            "framing": "close",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l8",
+          "speaker": "ollie",
+          "line": "One minute! Maya, back me up. Where do I take this?",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l9",
+          "speaker": "maya",
+          "line": "Here. Leave my plant alone. I've booked it till Friday.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "close",
+            "on": "maya"
+          },
+          "pauseBeforeMs": 300,
+          "punchline": true
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "leadInMs": 200,
+    "gapMs": 120,
+    "tailMs": 1400
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "ollie",
+      "text": "Mitch's out-of-office has been on since November.",
+      "audio": "voice/l1.wav",
+      "durationMs": 2685
+    },
+    {
+      "id": "l2",
+      "speaker": "maya",
+      "text": "November.",
+      "audio": "voice/l2.wav",
+      "durationMs": 675
+    },
+    {
+      "id": "l3",
+      "speaker": "mitch",
+      "text": "Sets expectations, mate. Nobody emails me. Bliss.",
+      "audio": "voice/l3.wav",
+      "durationMs": 4871
+    },
+    {
+      "id": "l4",
+      "speaker": "ollie",
+      "text": "The boss emailed you anyway. Your review. Today at four.",
+      "audio": "voice/l4.wav",
+      "durationMs": 3727
+    },
+    {
+      "id": "l5",
+      "speaker": "mitch",
+      "text": "He'll get my auto-reply. \"Back in January.\" Legend.",
+      "audio": "voice/l5.wav",
+      "durationMs": 4627
+    },
+    {
+      "id": "l6",
+      "speaker": "ollie",
+      "text": "He replied to your auto-reply!",
+      "audio": "voice/l6.wav",
+      "durationMs": 1892
+    },
+    {
+      "id": "l7",
+      "speaker": "mitch",
+      "text": "See? Respect. He's reading my work.",
+      "audio": "voice/l7.wav",
+      "durationMs": 3513
+    },
+    {
+      "id": "l8",
+      "speaker": "ollie",
+      "text": "He's attached something. Maya, read it.",
+      "audio": "voice/l8.wav",
+      "durationMs": 2647
+    },
+    {
+      "id": "l9",
+      "speaker": "maya",
+      "text": "Good news. He's made your out-of-office permanent.",
+      "audio": "voice/l9.wav",
+      "durationMs": 2772
+    },
+    {
+      "id": "l10",
+      "speaker": "maya",
+      "text": "Six weeks of out-of-office. First time anyone read it.",
+      "audio": "voice/l10.wav",
+      "durationMs": 3723
+    }
+  ]
+}
