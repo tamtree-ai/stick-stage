@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "title": "He drew the CEO for Secret Santa",
+    "description": "Every office has someone who panics over a ten-dollar gift. Which one are you? Tag your Ollie.",
+    "hashtags": [
+      "relatable",
+      "stickfigure",
+      "officelife",
+      "secretsanta",
+      "friends"
+    ],
+    "series": {
+      "id": "crew",
+      "season": 1,
+      "episode": 18
+    }
+  },
+  "set": "crew-meeting-room",
+  "style": "snappy",
+  "coldOpen": "pov",
+  "cast": [
+    {
+      "id": "mitch",
+      "character": "crew-mitch",
+      "mark": "center",
+      "seated": true
+    },
+    {
+      "id": "ollie",
+      "character": "crew-ollie",
+      "mark": "left",
+      "seated": true,
+      "facing": "right"
+    },
+    {
+      "id": "maya",
+      "character": "crew-maya",
+      "mark": "right",
+      "seated": true,
+      "facing": "left"
+    }
+  ],
+  "overlay": {
+    "pov": "POV: you drew the CEO for Secret Santa",
+    "subtitles": true
+  },
+  "scenes": [
+    {
+      "id": "secret-santa",
+      "beats": [
+        {
+          "id": "l1",
+          "speaker": "ollie",
+          "line": "I drew the CEO. Secret Santa. Ten dollar limit.",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l2",
+          "speaker": "maya",
+          "line": "The CEO.",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l3",
+          "speaker": "mitch",
+          "line": "Easy, mate. Get him a mug. \"World's okayest boss.\"",
+          "expression": "happy",
+          "shot": {
+            "framing": "medium",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l4",
+          "speaker": "ollie",
+          "line": "That's a fireable mug. I've made a spreadsheet of his hobbies.",
+          "expression": "worried",
+          "shot": {
+            "framing": "medium",
+            "on": "ollie"
+          }
+        },
+        {
+          "id": "l5",
+          "speaker": "ollie",
+          "line": "He sails. Ten dollars buys one rope.",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l6",
+          "speaker": "mitch",
+          "line": "Wrap the rope. Say it's a metaphor.",
+          "expression": "smug",
+          "shot": {
+            "framing": "medium",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l7",
+          "speaker": "ollie",
+          "line": "For what?",
+          "expression": "shocked",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l8",
+          "speaker": "mitch",
+          "line": "Teamwork. Leadership. Whatever's on the poster.",
+          "expression": "happy",
+          "shot": {
+            "framing": "close",
+            "on": "mitch"
+          }
+        },
+        {
+          "id": "l9",
+          "speaker": "ollie",
+          "line": "Gifts are in two minutes. Maya, who drew me?",
+          "expression": "worried",
+          "shot": {
+            "framing": "wide"
+          }
+        },
+        {
+          "id": "l10",
+          "speaker": "maya",
+          "line": "The CEO. He got you a mug. \"World's okayest employee.\"",
+          "expression": "deadpan",
+          "shot": {
+            "framing": "close",
+            "on": "maya"
+          },
+          "pauseBeforeMs": 300,
+          "punchline": true
+        }
+      ]
+    }
+  ],
+  "timing": {
+    "leadInMs": 200,
+    "gapMs": 120,
+    "tailMs": 1400
+  }
+}

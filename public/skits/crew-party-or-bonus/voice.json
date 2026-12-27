@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "ollie",
+      "text": "Boss says party or bonus. Mitch voted party.",
+      "audio": "voice/l1.wav",
+      "durationMs": 3149
+    },
+    {
+      "id": "l2",
+      "speaker": "maya",
+      "text": "Party.",
+      "audio": "voice/l2.wav",
+      "durationMs": 550
+    },
+    {
+      "id": "l3",
+      "speaker": "mitch",
+      "text": "Hear me out. Free drinks, mate. A bonus is just money.",
+      "audio": "voice/l3.wav",
+      "durationMs": 4674
+    },
+    {
+      "id": "l4",
+      "speaker": "ollie",
+      "text": "Fifty-seven percent want the cash! It's in the news!",
+      "audio": "voice/l4.wav",
+      "durationMs": 3388
+    },
+    {
+      "id": "l5",
+      "speaker": "mitch",
+      "text": "Too late. I've booked karaoke. Paid the deposit.",
+      "audio": "voice/l5.wav",
+      "durationMs": 4386
+    },
+    {
+      "id": "l6",
+      "speaker": "ollie",
+      "text": "Paid it with what?",
+      "audio": "voice/l6.wav",
+      "durationMs": 940
+    },
+    {
+      "id": "l7",
+      "speaker": "mitch",
+      "text": "Company card. Expensed it. Legend.",
+      "audio": "voice/l7.wav",
+      "durationMs": 3693
+    },
+    {
+      "id": "l8",
+      "speaker": "ollie",
+      "text": "The boss just emailed everyone. Maya, read it.",
+      "audio": "voice/l8.wav",
+      "durationMs": 3251
+    },
+    {
+      "id": "l9",
+      "speaker": "maya",
+      "text": "Party it is. Your bonus paid the deposit.",
+      "audio": "voice/l9.wav",
+      "durationMs": 2848
+    },
+    {
+      "id": "l10",
+      "speaker": "maya",
+      "text": "Only five percent wanted a party. He's the five percent.",
+      "audio": "voice/l10.wav",
+      "durationMs": 3647
+    }
+  ]
+}

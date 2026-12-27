@@ -54,10 +54,25 @@
   "warnings": "4f53cda18c2baa0c",
   "check": "7d910b8ca02bdead"
  },
+ "crew-out-of-office": {
+  "program": "2a3452f34b6699eb",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "02d1ed6e9f13c163"
+ },
  "crew-outlook-down": {
   "program": "25cc1d2495fc70f5",
   "warnings": "4f53cda18c2baa0c",
   "check": "ec722d9746520a51"
+ },
+ "crew-party-or-bonus": {
+  "program": "583b1a32ba2d7045",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "254747726b4ea006"
+ },
+ "crew-phone-booth": {
+  "program": "879aa9e7a548fce2",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "0c5363fb1945d106"
  },
  "crew-quick-chat": {
   "program": "53c6e54ed04e0155",
@@ -78,6 +93,11 @@
   "program": "32beea0d8e6c2bfb",
   "warnings": "4f53cda18c2baa0c",
   "check": "b56a957199a517df"
+ },
+ "crew-secret-santa": {
+  "program": "6327a5252e9e4154",
+  "warnings": "4f53cda18c2baa0c",
+  "check": "044087320ca1c734"
  },
  "crew-share-price": {
   "program": "0a087bbcc52b82ba",

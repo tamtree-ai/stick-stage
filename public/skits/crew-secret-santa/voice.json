@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "ollie",
+      "text": "I drew the CEO. Secret Santa. Ten dollar limit.",
+      "audio": "voice/l1.wav",
+      "durationMs": 3755
+    },
+    {
+      "id": "l2",
+      "speaker": "maya",
+      "text": "The CEO.",
+      "audio": "voice/l2.wav",
+      "durationMs": 780
+    },
+    {
+      "id": "l3",
+      "speaker": "mitch",
+      "text": "Easy, mate. Get him a mug. \"World's okayest boss.\"",
+      "audio": "voice/l3.wav",
+      "durationMs": 4413
+    },
+    {
+      "id": "l4",
+      "speaker": "ollie",
+      "text": "That's a fireable mug. I've made a spreadsheet of his hobbies.",
+      "audio": "voice/l4.wav",
+      "durationMs": 3492
+    },
+    {
+      "id": "l5",
+      "speaker": "ollie",
+      "text": "He sails. Ten dollars buys one rope.",
+      "audio": "voice/l5.wav",
+      "durationMs": 2740
+    },
+    {
+      "id": "l6",
+      "speaker": "mitch",
+      "text": "Wrap the rope. Say it's a metaphor.",
+      "audio": "voice/l6.wav",
+      "durationMs": 2788
+    },
+    {
+      "id": "l7",
+      "speaker": "ollie",
+      "text": "For what?",
+      "audio": "voice/l7.wav",
+      "durationMs": 642
+    },
+    {
+      "id": "l8",
+      "speaker": "mitch",
+      "text": "Teamwork. Leadership. Whatever's on the poster.",
+      "audio": "voice/l8.wav",
+      "durationMs": 4055
+    },
+    {
+      "id": "l9",
+      "speaker": "ollie",
+      "text": "Gifts are in two minutes. Maya, who drew me?",
+      "audio": "voice/l9.wav",
+      "durationMs": 2986
+    },
+    {
+      "id": "l10",
+      "speaker": "maya",
+      "text": "The CEO. He got you a mug. \"World's okayest employee.\"",
+      "audio": "voice/l10.wav",
+      "durationMs": 3636
+    }
+  ]
+}
