@@ -9,6 +9,10 @@ The notable changes to StickStage, newest first, grouped by month. The format fo
 
 ### Added
 
+- **ElevenLabs voices.** `pnpm voice:elevenlabs` uses your ElevenLabs voice IDs and adds
+  character-derived word timings to the voice manifest (when supplied by the API).
+  ([#31](https://github.com/tamtree-ai/stick-stage/pull/31))
+
 - **A narrated short on the landing page.** "This Antarctic glacier bleeds red" (Blood Falls)
   joins the gallery as the example of a one-narrator short.
 
