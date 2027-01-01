@@ -122,6 +122,7 @@ Open the repo in [Claude Code](https://claude.com/claude-code) and ask for what 
 pnpm new myskit --template=exchange   # stage a premise.json; write the lines, then run again
 pnpm voice:tts myskit                 # local voices (Kokoro); voice:say uses macOS say
 pnpm voice:openrouter myskit --voices=voices.json   # optional: Gemini TTS for more expressive voices
+pnpm voice:elevenlabs myskit --voices=voices.json   # optional: ElevenLabs with word timings
 pnpm direct myskit                    # validate → prep → compile → self-check → contact sheet → MP4
 ```
 
@@ -190,10 +191,25 @@ The engine and the render service never call a TTS or an LLM, and no provider ke
 In production the Tamtree harness writes `public/skits/<id>/voice/<line>.wav` and `voice.json`
 (audio plus optional word timings); see [docs/voice-contract.md](docs/voice-contract.md). On your
 own machine, the dev scripts fill the same contract: `pnpm voice:openrouter` (Gemini TTS through
-OpenRouter, with per-line acting directions), `pnpm voice:tts` (Kokoro in-process, or any
+OpenRouter, with per-line acting directions), `pnpm voice:elevenlabs` (ElevenLabs with word
+timings), `pnpm voice:tts` (Kokoro in-process, or any
 OpenAI-compatible `/audio/speech` at `LOCAL_TTS_BASE_URL`) and `pnpm voice:say` (macOS). `pnpm prep`
 then aligns words to the script and runs Rhubarb, cached by content hash. Rendering needs no
 network access.
+
+To use your existing ElevenLabs voices, set `ELEVENLABS_API_KEY` in your shell
+(never in the repository) and run:
+
+```sh
+pnpm voice:elevenlabs myskit --voices=voices.json
+```
+
+The voice map uses ElevenLabs voice IDs, e.g.
+`{ "model": "eleven_multilingual_v2", "milo": { "voice": "<voice-id>" } }`.
+Include each speaking cast or narrator ID. The command uses ElevenLabs' speech
+with timing API (which may consume your account credits); it writes one MP3 per
+line and a `voice.json` with the returned word timings when available. Prep
+estimates timings if the API cannot supply a matching alignment.
 
 ## Layout
 

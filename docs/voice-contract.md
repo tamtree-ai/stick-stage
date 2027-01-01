@@ -3,7 +3,8 @@
 How draft voices and real voices fit into a video you would post is in [The files you hand over](files-you-hand-over.md). This page is the file contract any voice tool must match.
 
 Whatever makes the voices writes the same files into the skit folder: `pnpm voice:tts` (Kokoro,
-local), `pnpm voice:say` (macOS), `pnpm voice:openrouter` (Gemini TTS), or another program such as
+local), `pnpm voice:say` (macOS), `pnpm voice:openrouter` (Gemini TTS),
+`pnpm voice:elevenlabs` (ElevenLabs with optional word timings), or another program such as
 a Tamtree workflow. StickStage then handles lip-sync, captions and rendering.
 
 ## Files the voice tool writes
